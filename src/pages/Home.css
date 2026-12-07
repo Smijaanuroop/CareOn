@@ -1,0 +1,190 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #FFFFFF; font-family: 'Lato', sans-serif; display: flex; justify-content: center; }
+.phone { width: 412px; min-width: 412px; max-width: 412px; height: 858px; background: #E4E7F6; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; box-shadow: 0 0 0 2px #C9CEDD, 0 20px 50px rgba(0,0,0,0.15); flex-shrink: 0; }
+.phone-scroll { flex: 1; overflow-y: auto; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.phone-scroll::-webkit-scrollbar { display: none; }
+.top { display: flex; align-items: center; gap: 8px; height: 45px; font-size: 20px; font-weight: 600; color: #101120; padding: 0 8px; }
+
+.search-row {
+  width: 376px; height: 48px;
+ display: flex; gap: 12px; align-items: stretch;
+  margin: 0 auto;
+}
+
+/* Search - W 292 H 48 */
+.search {
+  width: 292px; height: 48px;
+  background: #F3F4F6;
+  border: 1px solid #E0E2E6;
+  border-radius: 16px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+.search-icon { display: flex; align-items: center; }
+.search-icon { font-size: 16px; }
+.search-text {
+  font-family: 'Lato', sans-serif;
+  font-size: 16px; font-weight: 600;
+  line-height: 120%;
+  color: #101120;
+  white-space: nowrap;
+}
+
+/* Ask Care AI - W 72 H 48 */
+.ai {
+  width: 72px; height: 48px;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+              linear-gradient(135deg, #67C1E0, #7C74DA) border-box;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px;
+  line-height: 1.1;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.ask-row {
+  display: flex; align-items: center; gap: 3px;
+  font-family: 'Lato', sans-serif;
+  font-size: 12px; font-weight: 700; color: #101120;
+}
+
+.ai-sparkle { width: 16px; height: 16px; display: block; }
+.ask-line {
+  font-family: 'Lato', sans-serif;
+  font-size: 12px; font-weight: 700; color: #101120;
+}
+.care-line {
+  font-family: 'Lato', sans-serif;
+  font-size: 12px; font-weight: 800; color: #2E6BE6;
+}
+.consult-row{width:380px; display:flex; gap:12px; margin-top:0;}
+.quick-actions{width:380px; height:96px; display:flex; gap:12px; margin-top:0;}
+.consult-card{width:184px;height:108px;border-radius:16px;padding:16px;box-sizing:border-box;display:flex;position:relative;overflow:hidden;}
+.consult-card.in-person{background:linear-gradient(135deg,#EFF4F6 13%,#B3DAEF 84%);}
+.consult-card.video{background:linear-gradient(135deg,#EBF1F6 23%,#B1DBF3 100%);}
+.consult-card p{font-size:14px;font-weight:600;line-height:18px;margin:0;z-index:2;}
+.consult-img{width:70px;height:92px;object-fit:cover;border-radius:12px;position:absolute;right:8px;bottom:0;}
+.quick-item{width:86px;height:96px;background:#fff;border:1px solid rgba(191,195,197,.4);border-radius:16px;padding:10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;}
+.quick-content{width:66px;height:71px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;}
+.quick-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.quick-item p{font-size:11px;line-height:14px;font-weight:500;margin:0;}
+/* .banner{width:380px; box-sizing:border-box; background: linear-gradient(135deg, #1E9E8A, #2AB5A0); color: #fff; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: flex-start; margin-top: 16px;}
+.banner h3 { margin: 0; font-size: 19px; }
+.banner p { margin: 6px 0 10px; font-size: 13px; }
+.banner button { background: #fff; border: none; padding: 7px 14px; border-radius: 20px; font-weight: 700; } */
+.title { font-size: 18px; margin: 0; }
+.tabs { height: 44px; background: rgba(216,217,224,0.7); border-radius: 20px; padding: 4px; display: flex; gap: 8px; }
+.tab { flex: 1; border: none; background: transparent; border-radius: 16px; }
+.tab.on { background: #F2F3F9; border: 1px solid rgba(191,195,197,0.4); font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.spec { background: #F2F5F9; border-radius: 14px; padding: 8px; text-align: center; }
+.spec img { width: 100%; height: 80px; object-fit: cover; border-radius: 10px; }
+.spec p { font-size: 12px; font-weight: 700; margin: 6px 0 0; }
+.qa-head { display: flex; justify-content: space-between; align-items: center; }
+.qa-head h3 { margin: 0; font-size: 19px; }
+.qa-head span { color: #4EA1C4; font-weight: 600; font-size: 14px; }
+.qa { background: #F8FAFE; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.small { font-size: 13px; color: #7E7E88; margin: 0; }
+.big { font-size: 17px; font-weight: 700; line-height: 1.3; margin: 0; }
+.ans { font-weight: 700; font-size: 14px; margin: 0; }
+.foot { display: flex; justify-content: space-between; color: #7E7E88; font-size: 13px; }
+.query { display: flex; gap: 10px; align-items: center; background: #F8FCFF; border-radius: 20px; padding: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+.qicon { width: 44px; height: 44px; background: #EAF6FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.query h4 { margin: 0; font-size: 15px; }
+.query p { margin: 3px 0 0; font-size: 12px; color: #939499; }
+.arrow { width: 29px; height: 27px; background: #18A0DA; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.stats { border: 2px solid #ECECF3; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; }
+.stats b { font-size: 38px; font-weight: 600; font-family: 'Familjen Grotesk', 'Lato', sans-serif; }
+.stats p { font-size: 14px; letter-spacing: 2.8px; font-weight: 600; margin: 4px 0 0; }
+.logo { font-size: 36px; font-weight: 800; color: #25328B; }
+
+
+.promo-slider{
+  display:flex; gap:12px;
+  overflow-x:auto; scroll-snap-type:x mandatory;
+  padding: 0 16px; margin-top: 16px;
+  scrollbar-width:none;
+   flex-shrink: 0; /* ✅ ADD THIS */
+  min-height: 120px; /* ✅ ADD THIS */
+}
+.promo-slider::-webkit-scrollbar{ display:none; }
+
+.promo-card{
+  min-width: 336px; height: 120px;
+    flex-shrink: 0;  
+  border-radius: 16px; padding: 16px;
+  display:flex; justify-content:space-between;
+  scroll-snap-align:center; color:#fff;
+  overflow:hidden;
+}
+.promo-card h3{ font-size:15px; line-height:1.3; margin:0 0 4px; }
+.promo-card p{ font-size:11px; opacity:.9; margin:0 0 8px; line-height:1.4; }
+.promo-card small{ font-size:9px; opacity:.85; display:block; margin-top:6px; }
+.promo-card button{
+  background:#fff; border:0; border-radius:20px;
+  padding:6px 14px; font-size:11px; font-weight:600; color:#040716;
+}
+.promo-teal{ background: linear-gradient(90deg,#1DB5A6,#2EC4E6); }
+.promo-dark{ background: linear-gradient(90deg,#141951,#3646CF); }
+.promo-blue{ background: linear-gradient(90deg,#172FE0,#2E7CF6); }
+.promo-light{ background: linear-gradient(90deg,#4557AD,#8BA0D9); }
+
+.promo-star{ font-size:28px; color:#FFCC00; }
+.careon-pill{ background:#fff; color:#141951; font-size:10px; padding:3px 8px; border-radius:20px; display:inline-block; margin-bottom:6px; }
+.promo-dark img{ width:90px; height:90px; object-fit:cover; border-radius:12px; }
+
+.promo-dots{ display:flex; gap:6px; justify-content:center; margin-top:10px; }
+.dot{ width:8px; height:8px; border-radius:10px; background:#D9D9D9; }
+.dot.active{ width:28px; background:#040716; }
+
+
+/* BOTTOM NAVBAR - FIGMA 376 x 67 */
+.bottom-bar {
+  width: 376px;
+  max-width: 94%;
+  height: 67px;
+  background: #EAEAF2;
+  border: 1.5px solid #FFFFFF;
+  border-radius: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6px;
+  margin: 0 auto 10px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.nav-item {
+  flex: 1;
+  height: 56px;
+  background: transparent;
+  border: none;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #5A5A6A;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.nav-item .nav-icon { font-size: 20px; line-height: 1; }
+
+/* ACTIVE HOME - FIGMA 82 x 56 BLUE PILL */
+.nav-item.active {
+  width: 82px;
+  flex: none;
+  background: #2938C5;
+  color: #FFFFFF;
+  border-radius: 28px;
+  padding: 4px 0;
+}
+.nav .on { color: #25328B; font-weight: 700; background: #EAF6FF; padding: 6px 12px; border-radius: 20px; }

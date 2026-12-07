@@ -1,0 +1,32 @@
+:root {
+  /* PRIMARY - Exact Figma */
+  --primary-50: #F2F5F9;
+  --primary-100: #E4E7F6;
+  --primary-200: #AAB4F2;
+  --primary-300: #8C97EF;
+  --primary-400: #3B3DE3;
+  --primary-500: #1E21E5;
+  --primary-600: #2A2BC5;
+  --primary-700: #2A2FAB;
+  --primary-800: #2A2A8E;
+  --primary-900: #20225B;
+
+  /* ACCENT - Exact Figma */
+  --white: #FFFFFF;
+  --black: #010101;
+  --text-1: #111020;
+  --text-2: #03001E;
+  --search-grey: #858B99;
+  --base-blue: #E4E7F6;
+  --chip-1: #F2F5F9;
+  --chip-00: #E3F5FC;
+  --icon-blue: #1A9FC4;
+
+  /* LINEAR - Exact Figma */
+  --gradient-main: linear-gradient(135deg, #173FE5, #1E21E5);
+  --gradient-soft: linear-gradient(135deg, #8C97EF, #AAB4F2);
+  --gradient-light: linear-gradient(135deg, #C8E8F6, #E3F5FC);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #FFFFFF; color: #111020; font-family: 'Lato', sans-serif; }
