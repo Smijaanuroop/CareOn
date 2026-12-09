@@ -254,24 +254,12 @@ const doctors = {
 
   </div>
 
-      <div className="bottom-bar">
-  <button className="nav-item active">
-    <span className="nav-icon">⌂</span>
-    <span>Home</span>
-  </button>
-  <button className="nav-item">
-    <span className="nav-icon">🩺</span>
-    <span>In-Person</span>
-  </button>
-  <button className="nav-item">
-    <span className="nav-icon">📹</span>
-    <span>Video Consult</span>
-  </button>
-  <button className="nav-item">
-    <span className="nav-icon">👤</span>
-    <span>Account</span>
-  </button>
+<div className="bottom-nav">
+  <button className="nav-item active">🏠 <span>Home</span></button>
+  <button className="nav-item">🩺 <span>In-Person</span></button>
+  <button className="nav-item">📹 <span>Video Consult</span></button>
+  <button className="nav-item">👤 <span>Account</span></button>
 </div>
-    </div>
+</div>
   );
 }

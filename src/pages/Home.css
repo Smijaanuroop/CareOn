@@ -307,7 +307,7 @@ body { margin: 0; background: #FFFFFF; font-family: 'Lato', sans-serif; display:
 .stats-logo{
   width:100% !important; text-align:center !important;
   display:flex !important; align-items:center !important; justify-content:center !important;
-  align-self:center !important; margin:0 auto !important;
+  align-self:center !important; margin:40px auto 56px !important;
 }
 
 
@@ -348,51 +348,40 @@ body { margin: 0; background: #FFFFFF; font-family: 'Lato', sans-serif; display:
 .dot{ width:8px; height:8px; border-radius:10px; background:#858999; opacity: 0.88; cursor:pointer; transition:all 0.3s; }
 .dot.active{ width:28px; background:#040716; }
 
-/* BOTTOM NAVBAR - FIGMA 376 x 67 */
-.bottom-bar {
-  width: 376px;
-  max-width: 94%;
-  height: 67px;
-  background: #EAEAF2;
-  border: 1.5px solid #FFFFFF;
-  border-radius: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 6px;
-  margin: 0 auto 10px;
-  flex-shrink: 0;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-}
 
-.nav-item {
-  flex: 1;
-  height: 56px;
-  background: transparent;
-  border: none;
-  border-radius: 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  font-size: 10px;
-  font-weight: 600;
-  color: #5A5A6A;
-  cursor: pointer;
-  padding: 4px 0;
-}
 
-.nav-item .nav-icon { font-size: 20px; line-height: 1; }
+/* Bottom Navbar - Figma Frame 100 - Overlay on 5 Lakh Block */
+.phone{ position:relative !important; }
+.bottom-nav{
+  position:absolute !important; bottom:32px !important;
+  left:50% !important; transform:translateX(-50%) !important;
+  width:376px !important; height:67px !important;
+  background:#EAEAF2 !important;
+  border:1.5px solid #FFFFFF !important;
+  border-radius:36px !important;
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  padding:4px !important; box-sizing:border-box !important;
+  z-index:100 !important;
+  box-shadow:0 4px 8px rgba(0,0,0,0.25) !important;
 
-/* ACTIVE HOME - FIGMA 82 x 56 BLUE PILL */
-.nav-item.active {
-  width: 82px;
-  flex: none;
-  background: #2938C5;
-  color: #FFFFFF;
-  border-radius: 28px;
-  padding: 4px 0;
 }
-.nav .on { color: #25328B; font-weight: 700; background: #EAF6FF; padding: 6px 12px; border-radius: 20px; }
+.nav-item{
+  width:82px !important; height:56px !important;
+  display:flex !important; flex-direction:column !important;
+  align-items:center !important; justify-content:center !important;
+  gap:4px !important; border-radius:28px !important;
+  background:transparent !important; border:none !important;
+  cursor:pointer !important;
+}
+.nav-item svg, .nav-item img{ width:17px !important; height:17px !important; }
+.nav-item span{
+  font-family:'Lato',sans-serif !important; font-size:11px !important;
+  font-weight:600 !important; line-height:120% !important;
+  color:#010101 !important; white-space:nowrap !important;
+}
+.nav-item.active{ background:#2938C5 !important; }
+.nav-item.active svg, .nav-item.active img{ filter:brightness(0) invert(1) !important; }
+.nav-item.active span{ color:#FFFFFF !important; }
+.stats-block{ padding-bottom:100px !important; }
+.phone-scroll{ padding-bottom:0 !important; }
+
