@@ -1,17 +1,40 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import './Home.css';
 
 export default function Home() {
-  const [activeDot, setActiveDot] = useState(0);
-  const [tab, setTab] = useState('General');
-  const specs = [
-    { name: 'General Physician', img: 'https://i.pravatar.cc/200?img=12' },
-    { name: "Women's Health", img: 'https://i.pravatar.cc/200?img=32' },
-    { name: 'Skin Specialist', img: 'https://i.pravatar.cc/200?img=47' },
-    { name: 'Dentist', img: 'https://i.pravatar.cc/200?img=68' },
-    { name: 'Eye Specialist', img: 'https://i.pravatar.cc/200?img=15' },
-    { name: 'Ear, Nose & Throat', img: 'https://i.pravatar.cc/200?img=53' },
-  ];
+const [activeDot, setActiveDot] = useState(0);
+const [activeTab, setActiveTab] = useState('general');
+const sliderRef = useRef(null);
+
+useEffect(() => {
+  const timer = setInterval(() => {
+    const next = (activeDot + 1) % 4;
+    setActiveDot(next);
+    sliderRef.current?.scrollTo({ left: next * 364, behavior: 'smooth' });
+  }, 3000);
+  return () => clearInterval(timer);
+}, [activeDot]);
+
+
+const doctors = {
+  general: [
+    { name: 'General Physician', img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400' },
+    { name: "Women's Health", img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400' },
+    { name: 'Skin Specialist', img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400' },
+    { name: 'Dentist', img: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400' },
+    { name: 'Eye Specialist', img: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400' },
+    { name: 'Ear, Nose & Throat', img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400' },
+  ],
+  advanced: [
+    { name: 'Cardiologist', img: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400' },
+    { name: 'Neurologist', img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400' },
+    { name: 'Orthopedic', img: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=400' },
+    { name: 'Pediatrician', img: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400' },
+    { name: 'Psychiatrist', img: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400' },
+    { name: 'Oncologist', img: 'https://images.unsplash.com/photo-1622902046580-2b47f47f5471?w=400' },
+  ]
+};
+
   return (
     <div className="phone">
       <div className="phone-scroll">
@@ -82,10 +105,25 @@ export default function Home() {
 
 
 {/* PROMO SLIDER */}
-<div className="promo-slider" onScroll={(e) => {
+<div className="promo-slider" ref={sliderRef}
+  onMouseDown={(e) => {
+    const el = sliderRef.current;
+    el.dataset.down = "1";
+    el.dataset.startX = e.pageX;
+    el.dataset.scrollLeft = el.scrollLeft;
+  }}
+  onMouseMove={(e) => {
+    const el = sliderRef.current;
+    if (el.dataset.down !== "1") return;
+    el.scrollLeft = Number(el.dataset.scrollLeft) - (e.pageX - Number(el.dataset.startX));
+  }}
+  onMouseUp={() => { sliderRef.current.dataset.down = "0"; }}
+  onMouseLeave={() => { sliderRef.current.dataset.down = "0"; }}
+  onScroll={(e) => {
   const el = e.currentTarget; //  use currentTarget, not target
-  const index = Math.round(el.scrollLeft / 348);
+  // const index = Math.round(el.scrollLeft / 348);
   // console.log("scroll", el.scrollLeft, index); //  for testing
+  const index = Math.round(el.scrollLeft / 364);
   setActiveDot(index);
 }}>
 
@@ -117,7 +155,7 @@ export default function Home() {
       <button>Get Cost Estimate</button>
       <small>All insurances accepted & No Cost EMI available</small>
     </div>
-  </div>
+  </div>       
 
   {/* Card 4 - All things Men */}
   <div className="promo-card promo-light"> 
@@ -129,42 +167,93 @@ export default function Home() {
   </div>
 </div>
 
-{/* Dots */}
+
 <div className="promo-dots">
-  <span className={activeDot === 0 ? "dot active" : "dot"}></span>
-  <span className={activeDot === 1 ? "dot active" : "dot"}></span>
-  <span className={activeDot === 2 ? "dot active" : "dot"}></span>
-  <span className={activeDot === 3 ? "dot active" : "dot"}></span>
+  {[0,1,2,3].map((i) => (
+    <span key={i} className={activeDot === i ? "dot active" : "dot"}
+      onClick={() => {
+        setActiveDot(i);
+        sliderRef.current?.scrollTo({ left: i * 364, behavior: 'smooth' });
+      }}
+    ></span>
+  ))}
 </div>
 
 
-  <h3 className="title">Find doctors by speciality</h3>
-        <div className="tabs">
-          <button className={tab === 'General' ? 'tab on' : 'tab'} onClick={() => setTab('General')}>General Care</button>
-          <button className={tab === 'Advanced' ? 'tab on' : 'tab'} onClick={() => setTab('Advanced')}>Advanced Care</button>
-        </div>
+<div className="speciality-section">
+  <h3 className="section-title">Find doctors by speciality</h3>
 
-        <div className="grid">
-          {specs.map(s => <div key={s.name} className="spec"><img src={s.img} alt="" /><p>{s.name}</p></div>)}
-        </div>
+  <div className="speciality-white-box">
+    <div className="tabs">
+      <button className={activeTab === 'general' ? 'tab active' : 'tab'} onClick={() => setActiveTab('general')}>General Care</button>
+      <button className={activeTab === 'advanced' ? 'tab active' : 'tab'} onClick={() => setActiveTab('advanced')}>Advanced Care</button>
+    </div>
 
-        <div className="qa-head"><h3>Free Expert Q&A</h3><span>Explore all ›</span></div>
-        <div className="qa">
-          <p className="small">👤 Community Question • 1d ago</p>
-          <p className="big">Hi<br />My child is 2 years 9 months old now. His weight is same as one y...</p>
-          <p className="ans">✓ Expert Answered →</p>
-          <div className="foot"><span>👁 21</span><span>↗ Share</span></div>
+    <div className="speciality-grid">
+      {doctors[activeTab].map((doc) => (
+        <div key={doc.name} className="speciality-card">
+          <img src={doc.img} alt={doc.name} />
+          <p>{doc.name}</p>
         </div>
+      ))}
+    </div>
+  </div>
+</div>
 
-        <div className="query"><span className="qicon">💬</span><div><h4>Got a health query?</h4><p>Ask and get answers from experts for free</p></div><span className="arrow">→</span></div>
+ 
 
-        <div className="stats">
-          <div><b>5 Lakh+</b><p>DOCTORS</p></div>
-          <div><b>30 Crore+</b><p>USERS</p></div>
-          <div><b>2.5 Lakh+</b><p>ESTABLISHMENTS REGISTERED</p></div>
-          <div className="logo">●CareOn●</div>
-        </div>
-      </div>
+
+<div className="qa2-head">
+  <h3>Free Expert Q&A</h3>
+  <span>Explore all ›</span>
+</div>
+
+<div className="qa2-scroll">
+  <div className="qa2-card">
+    <div className="qa2-top"><span>👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
+    <p className="qa2-q">Hi<br/>My child is 2years 9 months old now. His weight is same as one y...</p>
+    <b className="qa2-ans">Expert Answered →</b>
+    <div className="qa2-foot"><span>👁 21</span><span>↗ Share</span></div>
+  </div>
+
+  <div className="qa2-card">
+    <div className="qa2-top"><span>👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
+    <p className="qa2-q">Hi Dr, I'm 62 years old and What screenings or blood tests are recommended?</p>
+    <b className="qa2-ans">Expert Answered →</b>
+    <div className="qa2-foot"><span>👁 21</span><span>↗ Share</span></div>
+  </div>
+</div>
+
+
+<div className="query-banner">
+  <div className="query-icon"></div>
+  <div className="query-text">
+    <p className="query-title">Got a health query? <span className="query-free">Free</span></p>
+    <p className="query-sub">Ask and get answers from experts for free</p>
+  </div>
+  <div className="query-arrow">›</div>
+</div>
+
+
+<div className="stats-block">
+  <div className="stats-item">
+    <p className="stats-num">5 Lakh+</p>
+    <p className="stats-label">DOCTORS</p>
+  </div>
+  <div className="stats-item">
+    <p className="stats-num stats-num-bold">30 Crore+</p>
+    <p className="stats-label">USERS</p>
+  </div>
+  <div className="stats-item">
+    <p className="stats-num stats-num-small">2.5 Lakh+</p>
+    <p className="stats-label">ESTABLISHMENTS REGISTERED</p>
+  </div>
+  <p className="stats-logo">●CareOn●</p>
+</div>
+
+
+  </div>
+
       <div className="bottom-bar">
   <button className="nav-item active">
     <span className="nav-icon">⌂</span>
