@@ -1,7 +1,12 @@
 import { useState, useRef, useEffect } from "react";
+import { useNavigate } from 'react-router-dom';
+
 import './Home.css';
 
 export default function Home() {
+
+const navigate = useNavigate();
+
 const [activeDot, setActiveDot] = useState(0);
 const [activeTab, setActiveTab] = useState('general');
 const sliderRef = useRef(null);
@@ -53,7 +58,7 @@ const doctors = {
 </span>
     <span className="search-text">Search for Symptoms</span>
   </div>
- <button className="ai">
+ <button className="ai" onClick={() => navigate('/care-ai')}>
   <span className="ask-row">
     <span className="ask-line">Ask</span>
     <svg className="ai-sparkle" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -213,14 +218,14 @@ const doctors = {
     <div className="qa2-top"><span>👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
     <p className="qa2-q">Hi<br/>My child is 2years 9 months old now. His weight is same as one y...</p>
     <b className="qa2-ans">Expert Answered →</b>
-    <div className="qa2-foot"><span>👁 21</span><span>↗ Share</span></div>
+    <div className="qa2-foot"><span>👁 201</span><span>↗ Share</span></div>
   </div>
 
   <div className="qa2-card">
     <div className="qa2-top"><span>👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
     <p className="qa2-q">Hi Dr, I'm 62 years old and What screenings or blood tests are recommended?</p>
     <b className="qa2-ans">Expert Answered →</b>
-    <div className="qa2-foot"><span>👁 21</span><span>↗ Share</span></div>
+    <div className="qa2-foot"><span>👁 124</span><span>↗ Share</span></div>
   </div>
 </div>
 
@@ -237,7 +242,7 @@ const doctors = {
 
 <div className="stats-block">
   <div className="stats-item">
-    <p className="stats-num">5 Lakh+</p>
+    <p className="stats-num">8 Lakh+</p>
     <p className="stats-label">DOCTORS</p>
   </div>
   <div className="stats-item">
@@ -245,7 +250,7 @@ const doctors = {
     <p className="stats-label">USERS</p>
   </div>
   <div className="stats-item">
-    <p className="stats-num stats-num-small">2.5 Lakh+</p>
+    <p className="stats-num stats-num-small">3.5 Lakh+</p>
     <p className="stats-label">ESTABLISHMENTS REGISTERED</p>
   </div>
   <p className="stats-logo">●CareOn●</p>
