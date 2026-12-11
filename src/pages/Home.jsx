@@ -2,9 +2,10 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 
 import './Home.css';
+import BottomNav from "../components/BottomNav";
 
 export default function Home() {
-
+const [searchText, setSearchText] = useState('');
 const navigate = useNavigate();
 
 const [activeDot, setActiveDot] = useState(0);
@@ -48,33 +49,22 @@ const doctors = {
   <span>Bangalore</span>
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#101120" strokeWidth="2.5" strokeLinecap="round"/></svg>
 </div>
-        <div className="search-row">
-  <div className="search">
-    <span className="search-icon">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-    <circle cx="11" cy="11" r="7" stroke="#101120" strokeWidth="2" />
-    <path d="M16.5 16.5 L21 21" stroke="#101120" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-</span>
-    <span className="search-text">Search for Symptoms</span>
-  </div>
- <button className="ai" onClick={() => navigate('/care-ai')}>
-  <span className="ask-row">
-    <span className="ask-line">Ask</span>
-    <svg className="ai-sparkle" width="16" height="16" viewBox="0 0 24 24" fill="none">
-      <defs>
-        <linearGradient id="aiGrad2" x1="0" y1="0" x2="24" y2="24">
-          <stop offset="0%" stopColor="#67C1E0" />
-          <stop offset="100%" stopColor="#7C74DA" />
-        </linearGradient>
-      </defs>
-      <path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="url(#aiGrad2)" />
-      <circle cx="19" cy="5" r="2.2" fill="url(#aiGrad2)" />
-      <circle cx="20" cy="18" r="1.5" fill="url(#aiGrad2)" />
-    </svg>
-  </span>
-  <span className="care-line">Care Ai</span>
-</button>
+<div className="search-row">
+  <span className="search-icon">🔍</span>
+  <input
+    className="home-search-input"
+    placeholder='Describe symptoms, e.g. "fever and sore throat"...'
+    value={searchText}
+    onChange={(e) => setSearchText(e.target.value)}
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' && searchText.trim()) {
+        navigate(`/search?q=${encodeURIComponent(searchText)}`);
+      }
+    }}
+  />
+  <span onClick={() => {
+    if (searchText.trim()) navigate(`/search?q=${encodeURIComponent(searchText)}`);
+  }}>✨</span>
 </div>
 
 <div style={{
@@ -196,7 +186,7 @@ const doctors = {
 
     <div className="speciality-grid">
       {doctors[activeTab].map((doc) => (
-        <div key={doc.name} className="speciality-card">
+       <div key={doc.name} className="speciality-card" onClick={() => navigate(`/consult?spec=${encodeURIComponent(doc.name)}`)}>
           <img src={doc.img} alt={doc.name} />
           <p>{doc.name}</p>
         </div>
@@ -259,12 +249,14 @@ const doctors = {
 
   </div>
 
+  <BottomNav />
+{/* 
 <div className="bottom-nav">
   <button className="nav-item active">🏠 <span>Home</span></button>
   <button className="nav-item">🩺 <span>In-Person</span></button>
   <button className="nav-item">📹 <span>Video Consult</span></button>
   <button className="nav-item">👤 <span>Account</span></button>
-</div>
+</div> */}
 </div>
   );
 }

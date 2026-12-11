@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState,useRef,useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './CareAI.css';
 
@@ -17,10 +17,14 @@ export default function CareAI() {
     return saved ? JSON.parse(saved) : [];
   });
   const [input, setInput] = useState("");
+  const chatEndRef = useRef(null);
 
   useEffect(() => {
     localStorage.setItem('careai-history', JSON.stringify(messages));
   }, [messages]);
+  useEffect(() => {
+  chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+}, [messages]);
 
   const sendMessage = async (text) => {
     const msg = text || input;
@@ -64,6 +68,7 @@ export default function CareAI() {
             ))}
           </div>
         )}
+        <div ref={chatEndRef} />
       </div>
 
       <div className="input-area">
