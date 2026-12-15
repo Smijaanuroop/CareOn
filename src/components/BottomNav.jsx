@@ -7,27 +7,26 @@ export default function BottomNav() {
 
   return (
     <div className="bottom-nav">
-      <button className={location.pathname === '/' ? 'active' : ''} onClick={() => navigate('/')}>
-        <span>🏠</span><small>Home</small>
+      <button className={`nav-item ${location.pathname === '/' ? 'active' : ''}`} onClick={() => navigate('/')}>
+        <span>🏠</span><span>Home</span>
       </button>
 
-      <button onClick={() => navigate('/in-person')}>
-        <span>👨‍⚕️</span><small>In Person</small>
+      <button className={`nav-item ${location.pathname === '/in-person' ? 'active' : ''}`} onClick={() => navigate('/in-person')}>
+        <span>👨‍⚕️</span><span>In Person</span>
       </button>
 
       {/* CENTER - AI AGENT */}
-      <button className="nav-ai-center" onClick={() => navigate('/care-ai-lite')}>
+      <button className={`nav-item nav-ai-center ${location.pathname === '/care-ai-lite' ? 'active' : ''}`} onClick={() => navigate('/care-ai-lite')}>
         <span>✨</span>
       </button>
 
-      <button onClick={() => navigate('/video-consult')}>
-        <span>📹</span><small>Video Consult</small>
+      <button className={`nav-item ${location.pathname === '/video-consult' ? 'active' : ''}`} onClick={() => navigate('/video-consult')}>
+        <span>📹</span><span>Video Consult</span>
       </button>
 
-      <button onClick={() => navigate('/account')}>
-        <span>👤</span><small>Account</small>
+      <button className={`nav-item ${location.pathname === '/account' ? 'active' : ''}`} onClick={() => navigate('/account')}>
+        <span>👤</span><span>Account</span>
       </button>
     </div>
   );
 }
-

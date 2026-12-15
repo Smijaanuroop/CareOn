@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import './Home.css';
-import BottomNav from "../components/BottomNav";
+// import BottomNav from "../components/BottomNav";
 export default function Home({ location = "Bangalore" }) {
 const [searchText, setSearchText] = useState("");
 const navigate = useNavigate();
@@ -39,7 +39,7 @@ const doctors = {
 };
 
   return (
-    <div className="phone">
+    <div className="page">
       <div className="phone-scroll">
         <div className="top" onClick={() => navigate("/location", { state: { returnTo: "/" } })} style={{ cursor: "pointer" }}>
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7 11 7.3 11.2a1 1 0 0 0 1.4 0C13 21 20 15.25 20 10c0-4.42-3.58-8-8-8Z" fill="#28318C"/><circle cx="12" cy="10" r="3.5" fill="white"/></svg>
@@ -117,7 +117,6 @@ const doctors = {
   setActiveDot(index);
 }}>
 
-
   {/* Card 1 - Ask Care AI */}
   <div className="promo-card promo-teal">
     <div>
@@ -157,7 +156,6 @@ const doctors = {
   </div>
 </div>
 
-
 <div className="promo-dots">
   {[0,1,2,3].map((i) => (
     <span key={i} className={activeDot === i ? "dot active" : "dot"}
@@ -168,7 +166,6 @@ const doctors = {
     ></span>
   ))}
 </div>
-
 
 <div className="speciality-section">
   <h3 className="section-title">Find doctors by speciality</h3>
@@ -189,9 +186,6 @@ const doctors = {
     </div>
   </div>
 </div>
-
- 
-
 
 <div className="qa2-head">
   <h3>Free Expert Q&A</h3>
@@ -239,7 +233,7 @@ const doctors = {
   <p className="stats-logo">●CareOn●</p>
   </div>
   </div>
-  <BottomNav />
+  {/* <BottomNav /> */}
 </div>
   );
 }

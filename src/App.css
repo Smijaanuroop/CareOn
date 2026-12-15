@@ -1,96 +1,58 @@
+/* ===== 1. COLOUR PALETTE ===== */
 :root {
   --primary-50: #F2F5F9;
-  --primary-100: #E4E7F6;
-  --primary-200: #AAB4F2;
-  --primary-300: #8C97EF;
-  --primary-400: #3B3DE3;
+  --primary-100: #EBEBF2;
+  --primary-200: #D9D9E3;
+  --primary-300: #B3B3C2;
+  --primary-400: #6D6D80;
   --primary-500: #1E21E5;
-  --primary-600: #2A2BC5;
-  --primary-700: #2A2FAB;
-  --primary-800: #2A2A8E;
-  --primary-900: #20225B;
+  --primary-600: #111020;
+  --primary-700: #0E0D1A;
+  --primary-800: #0B0A14;
+  --primary-900: #08070D;
   --white: #FFFFFF;
-  --black: #010101;
+  --black: #000000;
   --text-1: #111020;
-  --text-2: #03001E;
-  --search-grey: #858B99;
-  --base-blue: #E4E7F6;
-  --chip-1: #F2F5F9;
-  --chip-00: #E3F5FC;
-  --icon-blue: #1A9FC4;
-  --gradient-main: linear-gradient(135deg, #173FE5, #1E21E5);
-  --gradient-soft: linear-gradient(135deg, #8C97EF, #AAB4F2);
-  --gradient-light: linear-gradient(135deg, #C8E8F6, #E3F5FC);
+  --text-2: #5A5A6A;
+  --gradient-main: linear-gradient(180deg, #F2F5F9 0%, #FFFFFF 100%);
 }
 
-* { box-sizing: border-box; }
-
-/* BODY - Grey outside like Figma */
+/* ===== 2. FULL PAGE STYLE - For ALL Pages ===== */
 body {
   margin: 0;
-  background: #E9E9E9;
-  color: #111020;
+  background: #F2F3F8;
   font-family: 'Lato', sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  padding: 20px 0;
-}
-
-/* PHONE - 412 x 917 */
-.phone-shell {
-  width: 412px;
-  max-width: 100%;
-  height: min(917px, calc(100vh - 40px));
-  max-height: 917px;
-  margin: 0 auto;
-  background: #FFFFFF;
-  box-shadow: 0 0 30px rgba(0,0,0,0.15);
-  border-radius: 24px;
-  overflow: hidden;
-  position: relative;
-}
-
-/* PHONE - Top */
-.phone {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-}
-
-/* ONLY THIS SCROLLS */
-.phone-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-bottom: 20px;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.phone-scroll::-webkit-scrollbar {
-  display: none;
-}
-/* Stop sideways push */
-.phone-scroll > * {
-  max-width: 100%;
   box-sizing: border-box;
 }
 
-/* BOTTOM NAV - Always at bottom */
-.bottom-nav {
-  flex-shrink: 0;
+/* ===== 3. COMMON PAGE LAYOUT - Use In Every Page ===== */
+.page {
   width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px;
+  background: #F2F3F8;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+  flex: 1;
+  font-family: 'Lato', sans-serif;
+}
+
+/* ===== 4. PHONE FRAME ===== */
+.phone-shell {
+  width: 412px;
+  height: min(917px, calc(100vh - 40px));
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
   background: #FFFFFF;
-  box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
-  z-index: 100;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
 }
-.stats-block {
-  background: #E3F5FC;
-  padding-bottom: 20px;
-}
-.phone-shell{overflow-y:auto !important;overflow-x:hidden !important}
-.phone-shell::-webkit-scrollbar{display:none}
-.phone-shell{scrollbar-width:none;-ms-overflow-style:none}
