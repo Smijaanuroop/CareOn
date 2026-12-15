@@ -112,9 +112,7 @@ const doctors = {
   onMouseUp={() => { sliderRef.current.dataset.down = "0"; }}
   onMouseLeave={() => { sliderRef.current.dataset.down = "0"; }}
   onScroll={(e) => {
-  const el = e.currentTarget; //  use currentTarget, not target
-  // const index = Math.round(el.scrollLeft / 348);
-  // console.log("scroll", el.scrollLeft, index); //  for testing
+  const el = e.currentTarget; 
   const index = Math.round(el.scrollLeft / 364);
   setActiveDot(index);
 }}>
@@ -216,7 +214,6 @@ const doctors = {
   </div>
 </div>
 
-
 <div className="query-banner">
   <div className="query-icon"></div>
   <div className="query-text">
@@ -225,7 +222,6 @@ const doctors = {
   </div>
   <div className="query-arrow">›</div>
 </div>
-
 
 <div className="stats-block">
   <div className="stats-item">
@@ -241,19 +237,9 @@ const doctors = {
     <p className="stats-label">ESTABLISHMENTS REGISTERED</p>
   </div>
   <p className="stats-logo">●CareOn●</p>
-</div>
-
-
   </div>
-
+  </div>
   <BottomNav />
-{/* 
-<div className="bottom-nav">
-  <button className="nav-item active">🏠 <span>Home</span></button>
-  <button className="nav-item">🩺 <span>In-Person</span></button>
-  <button className="nav-item">📹 <span>Video Consult</span></button>
-  <button className="nav-item">👤 <span>Account</span></button>
-</div> */}
 </div>
   );
 }

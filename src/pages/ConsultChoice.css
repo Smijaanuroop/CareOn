@@ -109,7 +109,7 @@
 }
 
 .consult-footer {
-  margin-top: auto; /* Push to bottom - This is correct for footer! */
+  margin-top: auto; 
   padding-top: 12px;
   padding-bottom: 8px;
   text-align: center;

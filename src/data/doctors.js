@@ -176,7 +176,7 @@ export const getDoctorById = (id) => {
   }
 };
 
-// ✅ NEW - Location Helper - Picks clinic for selected location
+// Location Helper - Picks clinic for selected location
 export const getDoctorClinic = (doctor, location) => {
   try {
     if (!doctor) return null;

@@ -38,7 +38,7 @@ body {
   padding: 20px 0;
 }
 
-/* PHONE - 412 x 917 - Outer frame NEVER scrolls */
+/* PHONE - 412 x 917 */
 .phone-shell {
   width: 412px;
   max-width: 100%;
@@ -52,7 +52,7 @@ body {
   position: relative;
 }
 
-/* PHONE - Top = scroll area, Bottom = nav */
+/* PHONE - Top */
 .phone {
   display: flex;
   flex-direction: column;
@@ -60,7 +60,7 @@ body {
   overflow: hidden;
 }
 
-/* ONLY THIS SCROLLS - Up-down only, no sideways, no scrollbar */
+/* ONLY THIS SCROLLS */
 .phone-scroll {
   flex: 1;
   min-height: 0;
@@ -73,14 +73,13 @@ body {
 .phone-scroll::-webkit-scrollbar {
   display: none;
 }
-
-/* Stop sideways push from sliders */
+/* Stop sideways push */
 .phone-scroll > * {
   max-width: 100%;
   box-sizing: border-box;
 }
 
-/* BOTTOM NAV - Always at bottom, solid white */
+/* BOTTOM NAV - Always at bottom */
 .bottom-nav {
   flex-shrink: 0;
   width: 100%;
@@ -88,8 +87,6 @@ body {
   box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
   z-index: 100;
 }
-
-/* HOME - Light-blue stats ends above nav */
 .stats-block {
   background: #E3F5FC;
   padding-bottom: 20px;

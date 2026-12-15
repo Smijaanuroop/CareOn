@@ -33,7 +33,7 @@ export default function DoctorsList() {
 
       {mode === "physical" ? (
         <div>
-          {/* AD - FIXED: No d here, removed broken View Profile */}
+          {/* AD - FIXED: */}
           <div className="doc-ad">
             <b>{ad.name}</b>
             <p>{ad.count} {spec} • {ad.exp}</p>

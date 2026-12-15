@@ -46,8 +46,7 @@ body { margin: 0; background: #FFFFFF; font-family: 'Lato', sans-serif; display:
   flex-shrink: 0;
 }
 
-
-/* Ask Care AI - W 72 H 48 */
+/* Ask Care AI  */
 .ai {
   width: 72px; height: 48px;
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
@@ -88,7 +87,7 @@ body { margin: 0; background: #FFFFFF; font-family: 'Lato', sans-serif; display:
 .quick-item p{font-size:11px;line-height:14px;font-weight:500;margin:0;}
 .title { font-size: 18px; margin: 0; }
 
-/* FIND DOCTORS - FIGMA WHITE BOX */
+/* FIND DOCTORS -  */
 .speciality-section {
   padding: 0;
   background: transparent;
@@ -179,8 +178,6 @@ body { margin: 0; background: #FFFFFF; font-family: 'Lato', sans-serif; display:
   line-height: 1.2;
   background: linear-gradient(to top, rgba(255,255,255,0.95) 40%, rgba(255,255,255,0) 100%);
 }
-
-
 
 /* Q&A - EXACT FIGMA */
 .qa2-head{ display:flex; justify-content:space-between; align-items:center; padding:0 16px; margin-top:20px; }
