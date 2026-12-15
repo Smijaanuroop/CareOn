@@ -1,5 +1,4 @@
 :root {
-  /* PRIMARY - Exact Figma */
   --primary-50: #F2F5F9;
   --primary-100: #E4E7F6;
   --primary-200: #AAB4F2;
@@ -10,8 +9,6 @@
   --primary-700: #2A2FAB;
   --primary-800: #2A2A8E;
   --primary-900: #20225B;
-
-  /* ACCENT - Exact Figma */
   --white: #FFFFFF;
   --black: #010101;
   --text-1: #111020;
@@ -21,28 +18,82 @@
   --chip-1: #F2F5F9;
   --chip-00: #E3F5FC;
   --icon-blue: #1A9FC4;
-
-  /* LINEAR - Exact Figma */
   --gradient-main: linear-gradient(135deg, #173FE5, #1E21E5);
   --gradient-soft: linear-gradient(135deg, #8C97EF, #AAB4F2);
   --gradient-light: linear-gradient(135deg, #C8E8F6, #E3F5FC);
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: #FFFFFF; color: #111020; font-family: 'Lato', sans-serif; }
-/* PHONE SHELL - Android Compact 412px */
+
+/* BODY - Grey outside like Figma */
 body {
-  background: #E9E9E9;
   margin: 0;
+  background: #E9E9E9;
+  color: #111020;
+  font-family: 'Lato', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 0;
 }
 
+/* PHONE - 412 x 917 - Outer frame NEVER scrolls */
 .phone-shell {
   width: 412px;
   max-width: 100%;
+  height: min(917px, calc(100vh - 40px));
+  max-height: 917px;
   margin: 0 auto;
   background: #FFFFFF;
-  min-height: 100vh;
   box-shadow: 0 0 30px rgba(0,0,0,0.15);
-  overflow-x: hidden;
+  border-radius: 24px;
+  overflow: hidden;
   position: relative;
 }
+
+/* PHONE - Top = scroll area, Bottom = nav */
+.phone {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ONLY THIS SCROLLS - Up-down only, no sideways, no scrollbar */
+.phone-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.phone-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Stop sideways push from sliders */
+.phone-scroll > * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* BOTTOM NAV - Always at bottom, solid white */
+.bottom-nav {
+  flex-shrink: 0;
+  width: 100%;
+  background: #FFFFFF;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+  z-index: 100;
+}
+
+/* HOME - Light-blue stats ends above nav */
+.stats-block {
+  background: #E3F5FC;
+  padding-bottom: 20px;
+}
+.phone-shell{overflow-y:auto !important;overflow-x:hidden !important}
+.phone-shell::-webkit-scrollbar{display:none}
+.phone-shell{scrollbar-width:none;-ms-overflow-style:none}

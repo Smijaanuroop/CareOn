@@ -47,33 +47,6 @@ body { margin: 0; background: #FFFFFF; font-family: 'Lato', sans-serif; display:
 }
 
 
-/* 
-.search-row {
-  width: 376px; height: 48px;
- display: flex; gap: 12px; align-items: stretch;
-  margin: 0 auto;
-}
-
-/* Search - W 292 H 48 */
-/* .search {
-  width: 292px; height: 48px;
-  background: #F3F4F6;
-  border: 1px solid #E0E2E6;
-  border-radius: 16px;
-  display: flex; align-items: center; gap: 8px;
-  padding: 12px;
-  box-sizing: border-box;
-}
-.search-icon { display: flex; align-items: center; }
-.search-icon { font-size: 16px; }
-.search-text {
-  font-family: 'Lato', sans-serif;
-  font-size: 16px; font-weight: 600;
-  line-height: 120%;
-  color: #101120;
-  white-space: nowrap;
-} */ 
-
 /* Ask Care AI - W 72 H 48 */
 .ai {
   width: 72px; height: 48px;

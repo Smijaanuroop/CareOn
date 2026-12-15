@@ -1,0 +1,221 @@
+import { useState, useEffect } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { getDoctorDetails } from "../data/doctordetails";
+import { getDoctorById, getDoctorClinic } from "../data/doctors";
+import "./DoctorDetails.css";
+
+export default function DoctorDetails({ location = "Whitefield", setLocation }) {
+  const navigate = useNavigate();
+  const { id: paramId } = useParams();
+  const [searchParams] = useSearchParams();
+  const [doctor, setDoctor] = useState(null);
+  const [error, setError] = useState("");
+  const [mode, setMode] = useState("video");
+  const [selectedSlot, setSelectedSlot] = useState("");
+  const [currentLocation, setCurrentLocation] = useState(
+    () => localStorage.getItem("location") || location || "Whitefield"
+  );
+
+  useEffect(() => {
+    if (location && location !== currentLocation) {
+      setCurrentLocation(location);
+    }
+  }, [location]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("location");
+    if (saved && saved !== currentLocation) {
+      setCurrentLocation(saved);
+    }
+
+  }, []);
+
+  const id = paramId || searchParams.get("id");
+
+  useEffect(() => {
+    try {
+      if (!id) {
+        setError("Doctor not found! Please go back and select a doctor again.");
+        return;
+      }
+      const basic = getDoctorById(id);
+      if (!basic) {
+        setError("Doctor not found! This doctor may have been removed.");
+        return;
+      }
+      const extra = getDoctorDetails(id);
+      setDoctor({ ...basic, ...extra });
+    } catch (err) {
+      console.log("Error in DoctorDetails", err);
+      setError("Something went wrong. Please try again.");
+    }
+  }, [id]);
+
+  const goBack = () => {
+    navigate("/find");
+  };
+
+  const handleShare = async () => {
+    const shareData = {
+      title: doctor ? doctor.name : "Doctor",
+      text: doctor ? `${doctor.spec} • ${doctor.exp} Years experience` : "Doctor",
+      url: window.location.href,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        alert("Link copied!");
+      }
+    } catch (e) {}
+  };
+
+  const handleClinicChange = (area) => {
+    setCurrentLocation(area);
+    localStorage.setItem("location", area);
+    if (setLocation) setLocation(area);
+  };
+
+  const handleBook = () => {
+    try {
+      if (!selectedSlot) { alert("Please select a slot first!"); return; }
+      const clinicData = getDoctorClinic(doctor, currentLocation);
+      const feeValue = mode === "video" ? doctor.feesVideo : clinicData.feesPhysical;
+      const newAppt = {
+        id: Date.now(),
+        doctorId: doctor.id,
+        doctorName: doctor.name,
+        spec: doctor.spec,
+        fees: feeValue,
+        clinic: clinicData.clinic,
+        area: clinicData.area,
+        location: currentLocation,
+        type: mode === "video" ? "Video" : "Physical",
+        date: "Today",
+        time: selectedSlot,
+      };
+      const old = JSON.parse(localStorage.getItem("appointments") || "[]");
+      localStorage.setItem("appointments", JSON.stringify([...old, newAppt]));
+      navigate("/appointments");
+    } catch (err) { alert("Something went wrong. Please try again."); }
+  };
+
+  if (error) return <div style={{ padding: "20px" }}><p style={{ color: "red" }}>{error}</p><button onClick={goBack}>← Go Back</button></div>;
+  if (!doctor) return <p style={{ padding: "20px" }}>Loading doctor details...</p>;
+
+  const clinic = getDoctorClinic(doctor, currentLocation);
+  const fee = mode === "video" ? doctor.feesVideo : clinic.feesPhysical;
+  const slots = mode === "video" ? (doctor.slots?.video || []) : (doctor.slots?.clinic || []);
+  const clinicIndex = doctor.clinics ? doctor.clinics.findIndex(c => c.area === currentLocation) : 0;
+  const barPercent = doctor.clinics && doctor.clinics.length > 0 ? ((clinicIndex + 1) / doctor.clinics.length) * 100 : 100;
+
+  return (
+    <div className="details-page">
+      <div className="details-top">
+        <span className="details-back" onClick={goBack}>←</span>
+        <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "12px" }}>
+          <span onClick={handleShare} style={{ cursor: "pointer", fontSize: "18px" }}>↗</span>
+          <span>⭐</span>
+        </span>
+      </div>
+
+      <h2>{doctor.name}</h2>
+      <p>{doctor.spec} • {doctor.degree}</p>
+      <p>{doctor.exp} Years experience • {clinic.area}, {doctor.city}{clinic.distance ? ` • ${clinic.distance} away` : ""}</p>
+
+      {/* ✅ Line 1  */}
+      <p className="location-label">📍 {currentLocation}</p>
+      {doctor.clinics && doctor.clinics.length > 0 && (
+        <>
+          {/* ✅ Line 2  */}
+          <div className="clinic-pills">
+            {doctor.clinics.map((c) => (
+              <button
+                key={c.area}
+                className={c.area === currentLocation ? "clinic-pill active" : "clinic-pill"}
+                onClick={() => handleClinicChange(c.area)}
+              >
+                {c.area === currentLocation ? "✓ " : "📍 "}{c.area} • {c.distance}
+              </button>
+            ))}
+          </div>
+
+          {/* ✅ Line 3 l */}
+          <div className="clinic-progress">
+            <div className="clinic-progress-fill" style={{ width: `${barPercent}%` }}></div>
+          </div>
+        </>
+      )}
+
+      <div className="details-stats">
+        <span>⭐ {doctor.rating}%</span>
+        <span>{doctor.stories} Patient Stories</span>
+        <span>{doctor.patients} Patients</span>
+      </div>
+
+      <div className="details-toggle">
+        {doctor.physical && <button className={mode === "clinic" ? "active" : ""} onClick={() => { setMode("clinic"); setSelectedSlot(""); }}>🏥 Clinic Visit</button>}
+        {doctor.video && <button className={mode === "video" ? "active-video" : ""} onClick={() => { setMode("video"); setSelectedSlot(""); }}>📹 Video Consult</button>}
+      </div>
+
+      <div className="details-box">
+        <div className="details-box-top">
+          <div><b>{mode === "video" ? "Video Consultation" : "Clinic Visit"}</b><p>7 Day free follow-up</p></div>
+          <b>₹{fee} fee</b>
+        </div>
+        <div className="slot-dates">
+          {(doctor.slotDates || []).map((d, i) => <span key={i}>{d}</span>)}
+        </div>
+        <div className="slots">
+          {slots.map((s, i) => (
+            <button key={i} className={selectedSlot === s ? "slot active" : "slot"} onClick={() => setSelectedSlot(s)}>{s}</button>
+          ))}
+        </div>
+        {slots.length === 0 && <p>No slots available for {mode}. Try other mode.</p>}
+        <p className="view-all">View all slots</p>
+      </div>
+
+      <h3>{doctor.stories} Patient Stories</h3>
+      <p className="stories-sub">These stories represent patient opinions and experiences.</p>
+      {doctor.storiesList && doctor.storiesList.length > 0 ? (
+        <div className="story-card">
+          <p><b>✔ {doctor.storiesList[0].name}</b> • {doctor.storiesList[0].time}</p>
+          <p>{doctor.storiesList[0].visited}</p>
+          <p>👍 I recommend this doctor!</p>
+          <p>{doctor.storiesList[0].text}</p>
+        </div>
+      ) : <p>No stories yet.</p>}
+
+      <h3>Surgeries & treatments</h3>
+      {(doctor.treatments || []).map((t, i) => <p key={i}>🩺 {t}</p>)}
+
+      <h3>Clinic Details</h3>
+      <div className="clinic-card">
+        <b>{clinic.clinic}</b>
+        <p>{clinic.area}, {doctor.city}{clinic.distance ? ` • ${clinic.distance} away` : ""}</p>
+        <p>₹{clinic.feesPhysical} In-clinic fees • Showing for {currentLocation} • Languages: {(doctor.languages || []).join(", ")}</p>
+        <p><b>Timings</b></p>
+        <p>Sat: {doctor.timings?.sat}</p>
+        <p>Sun: {doctor.timings?.sun}</p>
+        <div className="clinic-btns"><button>📞 Contact Clinic</button><button>📍 Get Directions</button></div>
+      </div>
+
+      <h3>About The Doctor</h3>
+      <p>{doctor.listed}</p>
+      <p><b>{doctor.degree}</b></p>
+      <p>✔ {doctor.verified}</p>
+      <p>{doctor.about}</p>
+      <p><b>Education</b></p>
+      <p>{doctor.education}</p>
+      <p className="report">Report an issue 🚩</p>
+
+      {/* ✅ Bottom button  */}
+      <div className="details-bottom">
+        <button className="consult-now" onClick={handleBook}>
+          {mode === "video" ? "Consult Now" : "Book Clinic Visit"}
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -8,14 +8,15 @@ export default function ConsultChoice() {
 
   return (
     <div className="consult-page">
-      <span className="consult-back" onClick={() => navigate(-1)}>←</span>
+      {/* Fix 1 - KEEP - Back to Home */}
+      <span className="consult-back" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>←</span>
 
       <h1 className="consult-title">
         How would you like to consult your {spec}?
       </h1>
 
-      {/* In-clinic - With Google Badge + Icon Left */}
-      <div className="consult-card blue-card" onClick={() => navigate(`/doctors?spec=${encodeURIComponent(spec)}&type=clinic`)}>
+      {/* Fix 2 - KEEP - In-clinic to /find */}
+      <div className="consult-card blue-card" onClick={() => navigate(`/find?spec=${encodeURIComponent(spec)}&type=clinic`)} style={{ cursor: "pointer" }}>
         <div className="consult-icon">🏥</div>
         <div>
           <b>Book In-clinic Appointment</b>
@@ -25,8 +26,8 @@ export default function ConsultChoice() {
         <span className="consult-arrow">›</span>
       </div>
 
-      {/* Video - With Google Badge + Icon Left */}
-      <div className="consult-card purple-card" onClick={() => navigate(`/doctors?spec=${encodeURIComponent(spec)}&type=video`)}>
+      {/* Fix 3 - REVERTED - Video to YOUR VideoSummary page */}
+      <div className="consult-card purple-card" onClick={() => navigate(`/video-summary?spec=${encodeURIComponent(spec)}`)} style={{ cursor: "pointer" }}>
         <div className="consult-icon">📹</div>
         <div>
           <b>Book Video Consultation</b>

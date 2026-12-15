@@ -3,17 +3,21 @@
   max-width: 100%;
   margin: 0;
   padding: 16px;
-  background: #EAECEF;
+  background: #F2F3F8;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100%;
+  min-height: 100%;
+  flex: 1;
+  font-family: 'Lato', sans-serif;
 }
 
 .consult-back {
   width: 36px;
   height: 36px;
-  background: #F2F2F2;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -22,14 +26,16 @@
   font-size: 20px;
   cursor: pointer;
   margin-bottom: 16px;
+  color: #040716;
 }
 
 .consult-title {
   font-size: 24px;
   font-weight: 800;
   line-height: 1.35;
-  margin: 0 0 16px;
-  color: #201E2C;
+  margin: 0 0 12px;
+  color: #040716;
+  font-family: 'Familjen Grotesk', 'Lato', sans-serif;
 }
 
 .consult-card {
@@ -38,7 +44,7 @@
   align-items: flex-start;
   border-radius: 20px;
   padding: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   cursor: pointer;
   width: 100%;
   box-sizing: border-box;
@@ -52,10 +58,11 @@
   color: #091A5E;
   line-height: 1.4;
   font-weight: 700;
+  font-family: 'Familjen Grotesk', 'Lato', sans-serif;
 }
 .consult-card p {
-  font-size: 18px;
-  color: #02071B;
+  font-size: 14px;
+  color: #101120;
   margin: 0;
   line-height: 1.5;
   font-weight: 400;
@@ -66,26 +73,26 @@
   margin-top: 10px;
   font-size: 12px;
   font-weight: 700;
-  background: #fff;
+  background: #FFFFFF;
   padding: 6px 12px;
   border-radius: 20px;
-  color: #38352E;
+  color: #101120;
   line-height: 1.4;
 }
 
 .blue-card {
-  background: #E8F6FC;
+  background: #E9F5FC;
 }
 
 .purple-card {
-  background: #F0E9FC;
+  background: #F0E9FF;
 }
 
 .consult-icon {
   width: 56px;
   height: 56px;
   min-width: 56px;
-  background: #ffffff;
+  background: #FFFFFF;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -96,15 +103,16 @@
 
 .consult-arrow {
   font-size: 28px;
-  color: #999;
+  color: #858999;
   margin-left: auto;
   align-self: center;
 }
+
 .consult-footer {
-  margin-top: auto;
-  padding-top: 24px;
+  margin-top: auto; /* Push to bottom - This is correct for footer! */
+  padding-top: 12px;
   padding-bottom: 8px;
   text-align: center;
   font-size: 12px;
-  color: #544F45;
+  color: #858999;
 }

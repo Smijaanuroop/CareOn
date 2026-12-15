@@ -1,13 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
-
 import './Home.css';
 import BottomNav from "../components/BottomNav";
-
-export default function Home() {
-const [searchText, setSearchText] = useState('');
+export default function Home({ location = "Bangalore" }) {
+const [searchText, setSearchText] = useState("");
 const navigate = useNavigate();
-
 const [activeDot, setActiveDot] = useState(0);
 const [activeTab, setActiveTab] = useState('general');
 const sliderRef = useRef(null);
@@ -44,9 +41,9 @@ const doctors = {
   return (
     <div className="phone">
       <div className="phone-scroll">
-      <div className="top">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7 11 7.3 11.2a1 1 0 0 0 1.4 0C13 21 20 15.25 20 10c0-4.42-3.58-8-8-8Z" fill="#2831BC"/><circle cx="12" cy="10" r="3.5" fill="white"/></svg>
-  <span>Bangalore</span>
+        <div className="top" onClick={() => navigate("/location", { state: { returnTo: "/" } })} style={{ cursor: "pointer" }}>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7 11 7.3 11.2a1 1 0 0 0 1.4 0C13 21 20 15.25 20 10c0-4.42-3.58-8-8-8Z" fill="#28318C"/><circle cx="12" cy="10" r="3.5" fill="white"/></svg>
+  <span>{location}</span>
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#101120" strokeWidth="2.5" strokeLinecap="round"/></svg>
 </div>
 <div className="search-row">
