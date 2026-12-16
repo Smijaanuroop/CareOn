@@ -9,14 +9,13 @@ import DoctorsList from "./pages/DoctorsList";
 import VideoSummary from "./pages/VideoSummary";
 import DoctorDetails from "./pages/DoctorDetails";
 import BottomNav from "./components/BottomNav";
-import FindDoctors from "./pages/FindDoctors.jsx";
+import FindDoctors from "./pages/FindDoctors";
 import "./App.css";
 
 // LAYOUT - Phone + BottomNav + Outlet - 412 x 917 Android
 function Layout() {
   const [location, setLocation] = useState(localStorage.getItem("location") || "Whitefield");
   const { pathname } = useLocation();
-
   const showNav = ["/", "/in-person", "/video-consult", "/account", "/find-doctors"].includes(pathname);
 
   return (
@@ -38,7 +37,6 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/location" element={<LocationPicker />} />
           <Route path="/consult" element={<ConsultChoice />} />
-          <Route path="/in-person" element={<ComingSoon title="In Person" />} />
           <Route path="/video-consult" element={<ComingSoon title="Video Consult" />} />
           <Route path="/account" element={<ComingSoon title="Account" />} />
           <Route path="/care-ai-lite" element={<CareAiLite />} />
