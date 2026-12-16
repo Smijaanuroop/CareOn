@@ -1,3 +1,4 @@
+import NotFound from "./pages/NotFound";
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-dom";
 import { useState } from "react";
 import Home from "./pages/Home";
@@ -45,8 +46,9 @@ function App() {
           <Route path="/doctor/:id" element={<DoctorDetails />} />
           <Route path="/find" element={<DoctorsList />} />
           <Route path="/in-person" element={<FindDoctors />} />
-        </Route>
-      </Routes>
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
     </BrowserRouter>
   );
 }
