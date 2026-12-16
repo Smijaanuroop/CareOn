@@ -1,4 +1,6 @@
 import NotFound from "./pages/NotFound";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-dom";
 import { useState } from "react";
 import Home from "./pages/Home";
@@ -18,7 +20,6 @@ function Layout() {
   const [location, setLocation] = useState(localStorage.getItem("location") || "Whitefield");
   const { pathname } = useLocation();
   const showNav = ["/", "/in-person", "/video-consult", "/account", "/find-doctors"].includes(pathname);
-
   return (
     <div className="phone-shell">
      <div className="phone-scroll">\
@@ -28,7 +29,6 @@ function Layout() {
     </div>
   );
 }
-
 function App() {
   return (
     <BrowserRouter>
@@ -49,8 +49,8 @@ function App() {
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <ToastContainer position="top-right" autoClose={3000} />
     </BrowserRouter>
   );
 }
-
 export default App;
