@@ -1,23 +1,30 @@
+import { useOutletContext } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import './Home.css';
-// import BottomNav from "../components/BottomNav";
-export default function Home({ location = "Bangalore" }) {
+
+export default function Home() {
+const { location, setLocation } = useOutletContext();
 const [searchText, setSearchText] = useState("");
 const navigate = useNavigate();
 const [activeDot, setActiveDot] = useState(0);
 const [activeTab, setActiveTab] = useState('general');
 const sliderRef = useRef(null);
 
+// FIX 1 - Auto slide WITHOUT fighting your swipe - No more ghost!
 useEffect(() => {
   const timer = setInterval(() => {
+    const el = sliderRef.current;
+    if (!el) return;
+    // If user is dragging, DON'T auto slide!
+    if (el.dataset.down === "1") return;
+    const w = el.clientWidth; // Use real width, not 364!
     const next = (activeDot + 1) % 4;
     setActiveDot(next);
-    sliderRef.current?.scrollTo({ left: next * 364, behavior: 'smooth' });
+    el.scrollTo({ left: next * w, behavior: 'smooth' });
   }, 3000);
   return () => clearInterval(timer);
 }, [activeDot]);
-
 
 const doctors = {
   general: [
@@ -40,7 +47,7 @@ const doctors = {
 
   return (
     <div className="page">
-      <div className="phone-scroll">
+      <div className="home-page">
         <div className="top" onClick={() => navigate("/location", { state: { returnTo: "/" } })} style={{ cursor: "pointer" }}>
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7 11 7.3 11.2a1 1 0 0 0 1.4 0C13 21 20 15.25 20 10c0-4.42-3.58-8-8-8Z" fill="#28318C"/><circle cx="12" cy="10" r="3.5" fill="white"/></svg>
   <span>{location}</span>
@@ -65,7 +72,7 @@ const doctors = {
 </div>
 
 <div style={{
-  width: "412px",
+  width: "100%",
   background: "#FFFFFF",
   borderRadius: "36px",
   padding: "16px",
@@ -76,16 +83,15 @@ const doctors = {
 }}>
 
   <div className="consult-row">
-    <div className="consult-card in-person">
-      <p>In-Person<br/>Consultation</p>
-      <img src="https://i.pravatar.cc/100?img=13" alt="" className="consult-img" />
-    </div>
-    <div className="consult-card video">
-      <p>Video<br/>Consultation</p>
-      <img src="https://i.pravatar.cc/100?img=32" alt="" className="consult-img" />
-    </div>
+  <div className="consult-card in-person" onClick={() => navigate("/in-person")} style={{ cursor: "pointer" }}>
+    <p>In-Person<br/>Consultation</p>
+    <img src="https://i.pravatar.cc/100?img=13" alt="" className="consult-img"/>
   </div>
-
+  <div className="consult-card video" onClick={() => navigate("/in-person")} style={{ cursor: "pointer" }}>
+    <p>Video<br/>Consultation</p>
+    <img src="https://i.pravatar.cc/100?img=32" alt="" className="consult-img"/>
+  </div>
+</div>
   <div className="quick-actions">
     <div className="quick-item"><div className="quick-content"><div className="quick-icon">🧪</div><p>Book<br/>Lab Tests</p></div></div>
     <div className="quick-item"><div className="quick-content"><div className="quick-icon">🩺</div><p>Plan<br/>Surgeries</p></div></div>
@@ -95,9 +101,9 @@ const doctors = {
 
 </div>
 
-
-{/* PROMO SLIDER */}
+{/* PROMO SLIDER - FIXED */}
 <div className="promo-slider" ref={sliderRef}
+  style={{ scrollSnapType: "x mandatory" }}
   onMouseDown={(e) => {
     const el = sliderRef.current;
     el.dataset.down = "1";
@@ -112,13 +118,13 @@ const doctors = {
   onMouseUp={() => { sliderRef.current.dataset.down = "0"; }}
   onMouseLeave={() => { sliderRef.current.dataset.down = "0"; }}
   onScroll={(e) => {
-  const el = e.currentTarget; 
-  const index = Math.round(el.scrollLeft / 364);
-  setActiveDot(index);
+  const el = e.currentTarget;
+  const index = Math.round(el.scrollLeft / el.clientWidth);
+  if (index !== activeDot) setActiveDot(index);
 }}>
 
   {/* Card 1 - Ask Care AI */}
-  <div className="promo-card promo-teal">
+  <div className="promo-card promo-teal" style={{ scrollSnapAlign: "center", flex: "0 0 100%" }}>
     <div>
       <h3>Ask Care AI</h3>
       <p>Get trustworthy, instant & free answers to your health queries</p>
@@ -128,7 +134,7 @@ const doctors = {
   </div>
 
   {/* Card 2 - Explore CareOn */}
-  <div className="promo-card promo-dark">
+  <div className="promo-card promo-dark" style={{ scrollSnapAlign: "center", flex: "0 0 100%" }}>
     <div>
       <span className="careon-pill">✦ CareOn</span>
       <h3>Explore CareOn's<br/>services & features</h3>
@@ -138,16 +144,16 @@ const doctors = {
   </div>
 
   {/* Card 3 - Affordable */}
-  <div className="promo-card promo-blue">
+  <div className="promo-card promo-blue" style={{ scrollSnapAlign: "center", flex: "0 0 100%" }}>
     <div>
       <h3>Affordable Procedures<br/>by Expert Doctors</h3>
       <button>Get Cost Estimate</button>
       <small>All insurances accepted & No Cost EMI available</small>
     </div>
-  </div>       
+  </div>
 
   {/* Card 4 - All things Men */}
-  <div className="promo-card promo-light"> 
+  <div className="promo-card promo-light" style={{ scrollSnapAlign: "center", flex: "0 0 100%" }}>
     <div>
       <h3>All things Men</h3>
       <p>Expert sexual health.<br/>Safe. Private.</p>
@@ -161,7 +167,7 @@ const doctors = {
     <span key={i} className={activeDot === i ? "dot active" : "dot"}
       onClick={() => {
         setActiveDot(i);
-        sliderRef.current?.scrollTo({ left: i * 364, behavior: 'smooth' });
+        sliderRef.current?.scrollTo({ left: i * sliderRef.current.clientWidth, behavior: 'smooth' });
       }}
     ></span>
   ))}
@@ -192,15 +198,16 @@ const doctors = {
   <span>Explore all ›</span>
 </div>
 
-<div className="qa2-scroll">
-  <div className="qa2-card">
+{/* Q&A - FIXED - NO GHOST */}
+<div className="qa2-scroll" style={{ scrollSnapType: "x mandatory" }}>
+  <div className="qa2-card" style={{ scrollSnapAlign: "center", flex: "0 0 88%" }}>
     <div className="qa2-top"><span>👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
     <p className="qa2-q">Hi<br/>My child is 2years 9 months old now. His weight is same as one y...</p>
     <b className="qa2-ans">Expert Answered →</b>
     <div className="qa2-foot"><span>👁 201</span><span>↗ Share</span></div>
   </div>
 
-  <div className="qa2-card">
+  <div className="qa2-card" style={{ scrollSnapAlign: "center", flex: "0 0 88%" }}>
     <div className="qa2-top"><span>👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
     <p className="qa2-q">Hi Dr, I'm 62 years old and What screenings or blood tests are recommended?</p>
     <b className="qa2-ans">Expert Answered →</b>
@@ -233,7 +240,6 @@ const doctors = {
   <p className="stats-logo">●CareOn●</p>
   </div>
   </div>
-  {/* <BottomNav /> */}
 </div>
   );
 }

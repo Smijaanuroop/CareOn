@@ -1,11 +1,12 @@
 .bottom-nav {
-  position: absolute;
-  bottom: 32px;
+  position: fixed;
+  bottom: 44px;
   left: 50%;
   transform: translateX(-50%);
-  width: 376px;
+  width: calc(100% - 32px);
+  max-width: 376px;
   height: 67px;
-  background: #EAEAF2;
+  background: #FFFFFF;
   border: 1.5px solid #FFFFFF;
   border-radius: 36px;
   display: flex;
@@ -14,19 +15,41 @@
   padding: 4px;
   box-sizing: border-box;
   z-index: 100;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+  box-shadow: 0 8px 24px rgba(16,17,32,0.15);
 }
+
 .nav-item {
   width: 82px; height: 56px;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   gap: 4px; border-radius: 28px;
   background: transparent; border: none; cursor: pointer;
+  color: #64748B;
 }
-.nav-item span:first-child { font-size: 17px; line-height: 1; }
-.nav-item span:last-child { font-family: 'Lato', sans-serif; font-size: 11px; font-weight: 600; color: #010101; white-space: nowrap; }
-.nav-item.active { background: #2938C5; }
-.nav-item.active span:last-child { color: #FFFFFF; }
-.nav-item.active span:first-child { filter: brightness(0) invert(1); }
-.nav-ai-center { width: 56px; height: 56px; border-radius: 50%; background: #2938C5; flex-shrink: 0; }
-.nav-ai-center span { font-size: 22px; filter: brightness(0) invert(1); }
+
+.nav-item svg { width: 22px; height: 22px; }
+
+.nav-item span:last-child {
+  font-family: 'Lato', sans-serif;
+  font-size: 11px; font-weight: 600;
+  color: #64748B; white-space: nowrap;
+}
+
+/* ACTIVE - Google Style - Light Blue Pill + Navy */
+.nav-item.active { background: #DBEAFE; color: #1E298B; }
+.nav-item.active span:last-child { color: #1E298B; }
+
+/* CENTER AI - Google Style - Royal Blue To Indigo */
+.nav-ai-center {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #1D63ED, #6366F1);
+  flex-shrink: 0;
+  margin-top: -28px;
+  border: 4px solid #F8FAFC;
+  border-radius: 50%;
+  box-shadow: 0 8px 16px rgba(29,99,237,0.35);
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF; cursor: pointer;
+}
+.nav-ai-center svg { width: 24px; height: 24px; }
+.nav-ai-center.active { box-shadow: 0 0 0 3px rgba(29,99,237,0.20), 0 8px 16px rgba(29,99,237,0.35); }
