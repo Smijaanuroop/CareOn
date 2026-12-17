@@ -1,0 +1,71 @@
+.appointments-page {
+  padding: 20px;
+  padding-bottom: 90px;
+  background: #F8F9FA;
+  min-height: 100vh;
+}
+
+.appointments-page h2 {
+  font-size: 20px;
+  color: #201E2C;
+  margin-bottom: 16px;
+}
+
+.appointment-card {
+  background: #fff;
+  border: 1px solid #E4E7F6;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.appointment-card b {
+  font-size: 16px;
+  color: #201E2C;
+}
+
+.appointment-card p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #485563;
+}
+
+.cancel-btn {
+  background: #FF4444;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.empty-box {
+  padding: 40px 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.empty-box h2 {
+  font-size: 20px;
+}
+
+.empty-box p {
+  color: #666;
+  font-size: 14px;
+}
+
+.find-btn {
+  background: #7B2FF7;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 12px;
+}

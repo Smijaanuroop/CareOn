@@ -13,6 +13,7 @@ import VideoSummary from "./pages/VideoSummary";
 import DoctorDetails from "./pages/DoctorDetails";
 import BottomNav from "./components/BottomNav";
 import FindDoctors from "./pages/FindDoctors";
+import Appointments from "./pages/Appointments";
 import "./App.css";
 
 // LAYOUT - Phone + BottomNav + Outlet - 412 x 917 Android
@@ -46,6 +47,7 @@ function App() {
           <Route path="/doctor/:id" element={<DoctorDetails />} />
           <Route path="/find" element={<DoctorsList />} />
           <Route path="/in-person" element={<FindDoctors />} />
+          <Route path="/appointments" element={<Appointments />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

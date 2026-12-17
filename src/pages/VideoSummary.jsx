@@ -1,8 +1,9 @@
 import "./VideoSummary.css";
-import { useState, useEffect } from "react"; 
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getVideoDoctors } from "../data/doctors";
 import { getDoctorDetails } from "../data/doctordetails";
+import { toast } from "react-toastify";
 
 export default function VideoSummary() {
   const navigate = useNavigate();
@@ -11,41 +12,50 @@ export default function VideoSummary() {
   const doctors = getVideoDoctors(spec);
   const [showAll, setShowAll] = useState(false);
   useEffect(() => {
-   if (showAll) {
-    document.body.style.overflow = "hidden";
+    if (showAll) {
+      document.body.style.overflow = "hidden";
     } else {
-    document.body.style.overflow = "auto";
+      document.body.style.overflow = "auto";
     }
-   return () => { document.body.style.overflow = "auto"; };
+    return () => { document.body.style.overflow = "auto"; };
   }, [showAll]);
 
   const handlePay = () => {
-    if (doctors.length === 0) { alert("No doctors available"); return; }
-    const top = doctors[0];
-    const newAppt = {
-      id: Date.now(),
-      doctorId: top.id,
-      doctorName: top.name,
-      spec: top.spec,
-      fees: 679.15,
-      clinic: "Video Consult",
-      area: "Online",
-      location: "Online",
-      type: "Video",
-      date: "Today",
-      time: "In 15 mins",
-    };
-    const old = JSON.parse(localStorage.getItem("appointments") || "[]");
-    localStorage.setItem("appointments", JSON.stringify([...old, newAppt]));
-    navigate("/appointments");
+    if (doctors.length === 0) {
+      toast.error("No doctors available");
+      return;
+    }
+    try {
+      const top = doctors[0];
+      const newAppt = {
+        id: Date.now(),
+        doctorId: top.id,
+        doctorName: top.name,
+        spec: top.spec,
+        fees: 679.15,
+        clinic: "Video Consult",
+        area: "Online",
+        location: "Online",
+        type: "Video",
+        date: "Today",
+        time: "In 15 mins",
+      };
+      const old = JSON.parse(localStorage.getItem("appointments") || "[]");
+      localStorage.setItem("appointments", JSON.stringify([...old, newAppt]));
+      toast.success("Video consultation booked successfully!");
+      navigate("/appointments");
+    } catch (err) {
+      console.log("Booking error in VideoSummary", err);
+      toast.error("Something went wrong. Please try again.");
+    }
   };
 
   return (
     <div className="video-page">
-     <div className="video-top">
-      <span className="video-back" onClick={() => navigate(`/consult?spec=${encodeURIComponent(spec)}`)}>←</span>
-       <b className="video-title">Consultation with a {spec}</b>
-    </div>
+      <div className="video-top">
+        <span className="video-back" onClick={() => navigate(`/consult?spec=${encodeURIComponent(spec)}`)}>←</span>
+        <b className="video-title">Consultation with a {spec}</b>
+      </div>
 
       <div className="video-card">
         <p className="video-label">WE WILL ASSIGN YOU A TOP DOCTOR FROM BELOW</p>
@@ -64,9 +74,9 @@ export default function VideoSummary() {
               <p style={{ margin: "3px 0", fontSize: 12, color: "#485563" }}>{d.spec} • {d.exp} Years Experience</p>
               <p style={{ margin: "3px 0", fontSize: 12, color: "#485563" }}>⭐ {d.rating}% Liked • {d.patients} Patients</p>
               <p style={{ margin: "3px 0", fontSize: 12, color: "#485563" }}>{(() => {
-                                                                                   const full = getDoctorDetails(d.id);
-                                                                                   return full?.degree || d.degree || "MBBS • MD";
-                                                                                  })()}</p>
+                const full = getDoctorDetails(d.id);
+                return full?.degree || d.degree || "MBBS • MD";
+              })()}</p>
               <span style={{ fontSize: 11, fontWeight: 700, color: "#4B5563", background: "#F3F4F6", border: "1px solid #D1E7D6", padding: "4px 8px", borderRadius: 20, display: "inline-block", marginTop: 4 }}>{(d.languages || []).join(" • ")}</span>
             </div>
           </div>
@@ -117,9 +127,9 @@ export default function VideoSummary() {
                     <p style={{ margin: "3px 0", fontSize: 12, color: "#485563" }}>{d.spec} • {d.exp} Years Experience</p>
                     <p style={{ margin: "3px 0", fontSize: 12, color: "#485563" }}>⭐ {d.rating}% Liked • {d.patients} Patients</p>
                     <p style={{ margin: "3px 0", fontSize: 12, color: "#485563" }}>{(() => {
-                                                                                         const full = getDoctorDetails(d.id);
-                                                                                         return full?.degree || d.degree || "MBBS • MD";
-                                                                                      })()}</p>
+                      const full = getDoctorDetails(d.id);
+                      return full?.degree || d.degree || "MBBS • MD";
+                    })()}</p>
                     <span style={{ fontSize: 11, fontWeight: 700, color: "#4B5563", background: "#F3F4F6", border: "1px solid #D1E7D6", padding: "4px 8px", borderRadius: 20, display: "inline-block", marginTop: 4 }}>{(d.languages || []).join(" • ")}</span>
                   </div>
                 </div>

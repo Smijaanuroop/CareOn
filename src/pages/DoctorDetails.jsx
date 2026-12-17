@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { getDoctorDetails } from "../data/doctordetails";
 import { getDoctorById, getDoctorClinic } from "../data/doctors";
+import { toast } from "react-toastify";
 import "./DoctorDetails.css";
 
 export default function DoctorDetails({ location = "Whitefield", setLocation }) {
@@ -27,7 +28,6 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
     if (saved && saved !== currentLocation) {
       setCurrentLocation(saved);
     }
-
   }, []);
 
   const id = paramId || searchParams.get("id");
@@ -66,20 +66,31 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
         await navigator.share(shareData);
       } else {
         await navigator.clipboard.writeText(window.location.href);
-        alert("Link copied!");
+        toast.success("Link copied!");
       }
-    } catch (e) {}
+    } catch (e) {
+      if (e.name === "AbortError") return;
+      console.log("Share error", e);
+      toast.error("Could not share. Please try again.");
+    }
   };
 
   const handleClinicChange = (area) => {
-    setCurrentLocation(area);
-    localStorage.setItem("location", area);
-    if (setLocation) setLocation(area);
+    try {
+      setCurrentLocation(area);
+      localStorage.setItem("location", area);
+      if (setLocation) setLocation(area);
+    } catch (err) {
+      console.log("Location error", err);
+    }
   };
 
   const handleBook = () => {
+    if (!selectedSlot) {
+      toast.error("Please select a slot first!");
+      return;
+    }
     try {
-      if (!selectedSlot) { alert("Please select a slot first!"); return; }
       const clinicData = getDoctorClinic(doctor, currentLocation);
       const feeValue = mode === "video" ? doctor.feesVideo : clinicData.feesPhysical;
       const newAppt = {
@@ -97,8 +108,12 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
       };
       const old = JSON.parse(localStorage.getItem("appointments") || "[]");
       localStorage.setItem("appointments", JSON.stringify([...old, newAppt]));
+      toast.success("Appointment booked successfully!");
       navigate("/appointments");
-    } catch (err) { alert("Something went wrong. Please try again."); }
+    } catch (err) {
+      console.log("Booking error", err);
+      toast.error("Something went wrong. Please try again.");
+    }
   };
 
   if (error) return <div style={{ padding: "20px" }}><p style={{ color: "red" }}>{error}</p><button onClick={goBack}>← Go Back</button></div>;
@@ -124,11 +139,9 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
       <p>{doctor.spec} • {doctor.degree}</p>
       <p>{doctor.exp} Years experience • {clinic.area}, {doctor.city}{clinic.distance ? ` • ${clinic.distance} away` : ""}</p>
 
-      {/* ✅ Line 1  */}
       <p className="location-label">📍 {currentLocation}</p>
       {doctor.clinics && doctor.clinics.length > 0 && (
         <>
-          {/* ✅ Line 2  */}
           <div className="clinic-pills">
             {doctor.clinics.map((c) => (
               <button
@@ -141,7 +154,6 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
             ))}
           </div>
 
-          {/* ✅ Line 3 l */}
           <div className="clinic-progress">
             <div className="clinic-progress-fill" style={{ width: `${barPercent}%` }}></div>
           </div>
@@ -210,7 +222,6 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
       <p>{doctor.education}</p>
       <p className="report">Report an issue 🚩</p>
 
-      {/* ✅ Bottom button  */}
       <div className="details-bottom">
         <button className="consult-now" onClick={handleBook}>
           {mode === "video" ? "Consult Now" : "Book Clinic Visit"}
