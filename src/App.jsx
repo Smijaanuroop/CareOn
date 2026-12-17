@@ -23,7 +23,7 @@ function Layout() {
   const showNav = ["/", "/in-person", "/video-consult", "/account", "/find-doctors"].includes(pathname);
   return (
     <div className="phone-shell">
-     <div className="phone-scroll">\
+     <div className="phone-scroll">
         <Outlet context={{ location, setLocation }} />
       </div>
       {showNav && <BottomNav />}
@@ -51,7 +51,7 @@ function App() {
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <ToastContainer position="top-right" autoClose={3000} />
+        <ToastContainer position="top-right" autoClose={4000} />
     </BrowserRouter>
   );
 }

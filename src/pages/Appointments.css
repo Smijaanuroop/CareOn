@@ -11,6 +11,36 @@
   margin-bottom: 16px;
 }
 
+/* Top Buttons */
+.top-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.home-btn-light {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #D8C8FF;
+  background: #F3EFFF;
+  color: #7B2FF7;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.book-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  background: #7B2FF7;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Appointment Cards */
 .appointment-card {
   background: #fff;
   border: 1px solid #E4E7F6;
@@ -31,6 +61,22 @@
   color: #485563;
 }
 
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.view-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #7B2FF7;
+  background: #fff;
+  color: #7B2FF7;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .cancel-btn {
   background: #FF4444;
   color: #fff;
@@ -39,19 +85,15 @@
   border-radius: 8px;
   font-weight: 700;
   cursor: pointer;
-  margin-top: 8px;
 }
 
+/* Empty State */
 .empty-box {
   padding: 40px 20px;
   text-align: center;
   background: #fff;
   border-radius: 12px;
   margin-top: 20px;
-}
-
-.empty-box h2 {
-  font-size: 20px;
 }
 
 .empty-box p {

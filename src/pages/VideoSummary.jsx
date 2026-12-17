@@ -27,6 +27,24 @@ export default function VideoSummary() {
     }
     try {
       const top = doctors[0];
+
+      const old = JSON.parse(localStorage.getItem("appointments") || "[]");
+
+      // FIX: Block duplicate - Same top doctor + Today + In 15 mins + Video
+      const isDuplicate = old.some(
+        (a) =>
+          String(a.doctorId) === String(top.id) &&
+          a.date === "Today" &&
+          a.time === "In 15 mins" &&
+          a.type === "Video"
+      );
+
+      if (isDuplicate) {
+        toast.error(`Already booked! You already have ${top.name} Today at In 15 mins (Video). Please check Appointments.`);
+        navigate("/appointments");
+        return;
+      }
+
       const newAppt = {
         id: Date.now(),
         doctorId: top.id,
@@ -40,7 +58,6 @@ export default function VideoSummary() {
         date: "Today",
         time: "In 15 mins",
       };
-      const old = JSON.parse(localStorage.getItem("appointments") || "[]");
       localStorage.setItem("appointments", JSON.stringify([...old, newAppt]));
       toast.success("Video consultation booked successfully!");
       navigate("/appointments");

@@ -52,7 +52,11 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
   }, [id]);
 
   const goBack = () => {
-    navigate("/find");
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/in-person");
+    }
   };
 
   const handleShare = async () => {
@@ -93,6 +97,25 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
     try {
       const clinicData = getDoctorClinic(doctor, currentLocation);
       const feeValue = mode === "video" ? doctor.feesVideo : clinicData.feesPhysical;
+      const bookingType = mode === "video" ? "Video" : "Physical";
+
+      const old = JSON.parse(localStorage.getItem("appointments") || "[]");
+
+      // FIX: Block duplicate - Same doctor + Same date + Same time + Same type
+      const isDuplicate = old.some(
+        (a) =>
+          String(a.doctorId) === String(doctor.id) &&
+          a.date === "Today" &&
+          a.time === selectedSlot &&
+          a.type === bookingType
+      );
+
+      if (isDuplicate) {
+        toast.error(`Already booked! You already have ${doctor.name} Today at ${selectedSlot} (${bookingType}). Please choose a different slot.`);
+        navigate("/appointments");
+        return;
+      }
+
       const newAppt = {
         id: Date.now(),
         doctorId: doctor.id,
@@ -102,11 +125,10 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
         clinic: clinicData.clinic,
         area: clinicData.area,
         location: currentLocation,
-        type: mode === "video" ? "Video" : "Physical",
+        type: bookingType,
         date: "Today",
         time: selectedSlot,
       };
-      const old = JSON.parse(localStorage.getItem("appointments") || "[]");
       localStorage.setItem("appointments", JSON.stringify([...old, newAppt]));
       toast.success("Appointment booked successfully!");
       navigate("/appointments");

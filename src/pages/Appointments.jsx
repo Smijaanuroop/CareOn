@@ -30,28 +30,32 @@ export default function Appointments() {
   };
 
   if (appointments.length === 0) {
-    return (
-      <div className="appointments-page">
-        <div className="empty-box">
-          <h2>No Appointments Yet</h2>
-          <p>You have not booked any appointments.</p>
-          <button className="find-btn" onClick={() => navigate("/find")}>
-            Find Doctors
-          </button>
-        </div>
+  return (
+    <div className="appointments-page">
+      <div className="top-actions">
+        <button className="home-btn-light" onClick={() => navigate("/")}>
+          ← Home
+        </button>
       </div>
-    );
-  }
-
+      <div className="empty-box">
+        <h2>No Appointments Yet</h2>
+        <p>You have not booked any appointments.</p>
+        <button className="find-btn" onClick={() => navigate("/in-person")}>
+          Find Doctors
+        </button>
+      </div>
+    </div>
+  );
+ }
   return (
   <div className="appointments-page">
-    <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
-      <button onClick={() => navigate("/")} style={{ padding: "8px 14px", borderRadius: "8px", border: "1px solid #ddd", background: "#fff", cursor: "pointer" }}>
-        ← Home
-      </button>
-      <button onClick={() => navigate("/in-person")} style={{ padding: "8px 14px", borderRadius: "8px", border: "none", background: "#7B2FF7", color: "#fff", cursor: "pointer" }}>
-        + Book New Appointment
-      </button>
+    <div className="top-actions">
+     <button className="home-btn-light" onClick={() => navigate("/")}>
+       ← Home
+     </button>
+     <button className="book-btn" onClick={() => navigate("/in-person")}>
+       + Book New Appointment
+     </button>
     </div>
 
     <h2>My Appointments ({appointments.length})</h2>
@@ -60,15 +64,15 @@ export default function Appointments() {
         <b>{a.doctorName}</b>
         <p>{a.spec} • {a.type} • {a.date} • {a.time}</p>
         <p>{a.clinic} • {a.area} • ₹{a.fees}</p>
-        <div style={{ display: "flex", gap: "10px" }}>
-          <button onClick={() => navigate(`/doctor/${a.doctorId}`)} style={{ padding: "8px 14px", borderRadius: "8px", border: "1px solid #7B2FF7", background: "#fff", color: "#7B2FF7", cursor: "pointer" }}>
-            View Doctor
-          </button>
-          <button className="cancel-btn" onClick={() => handleCancel(a.id)}>
-            Cancel
-          </button>
-        </div>
-      </div>
+            <div className="card-actions">
+                <button className="view-btn" onClick={() => navigate(`/doctor/${a.doctorId}`)}>
+                 View Doctor
+                </button>
+                <button className="cancel-btn" onClick={() => handleCancel(a.id)}>
+                 Cancel
+                </button>
+            </div>
+     </div>
     ))}
   </div>
 );
