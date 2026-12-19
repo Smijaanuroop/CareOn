@@ -9,6 +9,7 @@ export default function VideoSummary() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const spec = searchParams.get("spec") || "General Physician";
+  const from = searchParams.get("from") || "consult-doctor";
   const doctors = getVideoDoctors(spec);
   const [showAll, setShowAll] = useState(false);
   useEffect(() => {
@@ -65,7 +66,10 @@ export default function VideoSummary() {
   return (
     <div className="video-page">
       <div className="video-top">
-        <span className="video-back" onClick={() => navigate(`/consult?spec=${encodeURIComponent(spec)}`)}>←</span>
+        <span className="video-back" onClick={() => {
+            if (from === "consult-choice") navigate(`/consult?spec=${encodeURIComponent(spec)}`);
+          else navigate(`/consult-doctor?spec=${encodeURIComponent(spec)}`);
+        }}>←</span>
         <b className="video-title">Consultation with {/^[AEIOU]/i.test(spec) ? "an" : "a"} {spec}</b>
       </div>
 

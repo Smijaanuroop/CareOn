@@ -5,7 +5,6 @@ import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-
 import { useState } from "react";
 import Home from "./pages/Home";
 import LocationPicker from "./pages/LocationPicker";
-import ComingSoon from "./pages/ComingSoon";
 import CareAiLite from "./pages/CareAiLite";
 import ConsultChoice from "./pages/ConsultChoice";
 import DoctorsList from "./pages/DoctorsList";
@@ -14,6 +13,7 @@ import DoctorDetails from "./pages/DoctorDetails";
 import BottomNav from "./components/BottomNav";
 import FindDoctors from "./pages/FindDoctors";
 import Appointments from "./pages/Appointments";
+import ConsultDoctor from "./pages/ConsultDoctor";
 import "./App.css";
 
 // LAYOUT - Phone + BottomNav + Outlet - 412 x 917 Android
@@ -39,15 +39,13 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/location" element={<LocationPicker />} />
           <Route path="/consult" element={<ConsultChoice />} />
-          <Route path="/video-consult" element={<ComingSoon title="Video Consult" />} />
-          <Route path="/account" element={<ComingSoon title="Account" />} />
           <Route path="/care-ai-lite" element={<CareAiLite />} />
           <Route path="/video-summary" element={<VideoSummary />} />
-          <Route path="/surgeries" element={<ComingSoon title="Plan Surgeries" />} />
           <Route path="/doctor/:id" element={<DoctorDetails />} />
           <Route path="/find" element={<DoctorsList />} />
           <Route path="/in-person" element={<FindDoctors />} />
           <Route path="/appointments" element={<Appointments />} />
+          <Route path="/consult-doctor" element={<ConsultDoctor />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -55,7 +55,6 @@ export default function DoctorsList() {
               <div className="no-results">
                 <p>No doctors found for {spec} in {location || "Bangalore"}.</p>
                 <p>Try online consultation or change location.</p>
-                <button onClick={() => setMode("video")}>Consult Online Doctors ›</button>
               </div>
             )}
           {physicalDoctors.map((d) => (

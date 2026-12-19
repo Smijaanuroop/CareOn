@@ -26,18 +26,18 @@ export default function LocationPicker() {
         <b>Enter your city or locality</b>
       </div>
       <input className="loc-search" placeholder="Search your location here" value={q} onChange={e=>setQ(e.target.value)} />
-      <p className="loc-blue" onClick={()=>pick("Bangalore")}>📍 Use current location</p>
-      <p className="loc-blue" onClick={()=>pick("Bangalore")}>Search in entire Bangalore</p>
+      <p className="loc-blue" onClick={()=>pick("Bangaluru")}>📍 Use current location</p>
+      <p className="loc-blue" onClick={()=>pick("Bangaluru")}>Search in entire Bangaluru</p>
       <div className="loc-sec">Recent Search <span className="loc-clear" onClick={() => setRecent([])}>CLEAR</span></div>
       {recent.map(r => (
         <div key={r} className="loc-item" onClick={()=>pick(r)}>
-          <b>{r}</b><small>Bangalore</small>
+          <b>{r}</b><small>Bangaluru</small>
         </div>
       ))}
-      <div className="loc-sec">Top Localities in Bangalore</div>
+      <div className="loc-sec">Top Localities in Bangaluru</div>
       {list.map(l => (
         <div key={l} className="loc-item" onClick={()=>pick(l)}>
-          <b>{l}</b><small>Bangalore</small>
+          <b>{l}</b><small>Bangaluru</small>
         </div>
       ))}
     </div>

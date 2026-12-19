@@ -76,7 +76,7 @@ const symptoms = [
   { name: "Viral Flu", img: viralFluImg },
 ];
 
-// Categories - 6 Only, NO View All, Rectangular + Desc + Sub-conditions
+// Categories - 6 Only, Rectangular + Desc + Sub-conditions
 const categories = [
   { title: "Dermatology", img: catDermatologyImg, desc: "Find doctors for issues like acne, hairfall and other skin & hair concerns", spec: "Skin & Hair", subs: ["Acne", "Hair loss", "Eczema", "Skin Allergies", "Fungal Infection", "Dandruff"] },
   { title: "Gynaecology", img: catGynaecologyImg, desc: "Find doctors for women's gynaecological issues like PCOS, cysts", spec: "Women's Health", subs: ["PCOS", "Pregnancy", "Infertility", "Irregular Periods", "Menopause", "Ovarian Cysts"] },

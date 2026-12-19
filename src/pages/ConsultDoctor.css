@@ -1,0 +1,5 @@
+/* ConsultDoctor.css - ONLY new styles. Rest reused from FindDoctors.css + PromoCarousel.css */
+.consult-doctor { padding-bottom: 110px; }
+.vc-search { margin-top: 16px; }
+.vc-search-hint { font-family: 'Lato'; font-size: 12px; color: #858999; margin: 6px 0 0; }
+.consult-doctor .view-all { margin-top: 16px; }

@@ -36,7 +36,7 @@ export default function BottomNav() {
 </button>
 
       {/* VIDEO */}
-      <button className={`nav-item ${isActive('/video-consult') ? 'active' : ''}`} onClick={() => go('/video-consult')}>
+      <button className={`nav-item ${isActive('/consult-doctor') ? 'active' : ''}`} onClick={() => go('/consult-doctor')}>
         <span style={{ fontSize: "24px", lineHeight: 1 }}>📹</span>
         <span>Video Consult</span>
       </button>

@@ -1,0 +1,29 @@
+/* PromoCarousel.css - SINGLE source for ALL carousels - Home + ConsultDoctor */
+/* DO NOT put promo styles in Home.css again */
+
+.promo-slider { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overscroll-behavior-y: none; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0; scroll-padding-left: 0; margin-top: 16px; scrollbar-width: none; cursor: grab; touch-action: pan-x; min-height: 120px; flex-shrink: 0; width: 100%; max-width: 100%; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+.promo-slider::-webkit-scrollbar { display: none; }
+.promo-card { min-width: 100%; max-width: 100%; height: 120px; flex-shrink: 0; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; scroll-snap-align: center; color: #fff; overflow: hidden; box-sizing: border-box; }
+.promo-card h3 { font-size: 15px; line-height: 1.3; margin: 0 0 4px; white-space: pre-line; }
+.promo-card p { font-size: 11px; opacity: .9; margin: 0 0 8px; line-height: 1.4; white-space: pre-line; }
+.promo-card small { font-size: 9px; opacity: .85; display: block; margin-top: 6px; }
+.promo-card button { background: #fff; border: 0; border-radius: 20px; padding: 6px 14px; font-size: 11px; font-weight: 600; color: #040716; }
+
+/* HOME COLORS - Your exact Figma gradients, do not change */
+.promo-teal { background: linear-gradient(90deg, #1DB5A6, #2EC4E6); }
+.promo-dark { background: linear-gradient(90deg, #141951, #3646CF); }
+.promo-blue { background: linear-gradient(90deg, #172FE0, #2E7CF6); }
+.promo-light { background: linear-gradient(90deg, #4557AD, #8BA0D9); }
+
+/* CONSULTDOCTOR COLORS - Only new ones */
+.vc-blue { background: linear-gradient(90deg, #211C7A, #1848B8, #186A8B); }
+.vc-teal { background: linear-gradient(90deg, #1DB5A6, #2EC4E6); }
+.vc-dark { background: linear-gradient(90deg, #141951, #3646CF); }
+
+.promo-star { font-size: 28px; color: #FFCC00; }
+.careon-pill { background: #fff; color: #141951; font-size: 10px; padding: 3px 8px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
+.promo-dark img { width: 90px; height: 90px; object-fit: cover; border-radius: 12px; }
+.vc-code { background: rgba(255,255,255,0.2); border: 1px dashed #fff; border-radius: 8px; padding: 5px 10px; font-size: 12px; display: inline-block; margin: 6px 0; }
+.promo-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+.dot { width: 8px; height: 8px; border-radius: 10px; background: #858999; opacity: 0.88; cursor: pointer; transition: all 0.3s; }
+.dot.active { width: 28px; background: #040716; }

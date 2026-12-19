@@ -23,11 +23,10 @@ export default function ConsultChoice() {
         </div>
         <span className="consult-arrow">›</span>
       </div>
-
-      <div className="consult-card purple-card" onClick={() => navigate(`/video-summary?spec=${encodeURIComponent(spec)}`)} style={{ cursor: "pointer" }}>
+      <div className="consult-card purple-card" onClick={() => navigate(`/video-summary?spec=${encodeURIComponent(spec)}&from=consult-choice`)} style={{ cursor: "pointer" }}>
         <div className="consult-icon">📹</div>
         <div>
-          <b>Book Video Consultation</b>
+          <b>Video Consultation</b>
           <p>Consult with a {spec.toLowerCase()} online now!</p>
           <span className="consult-badge">⚡ Starts at ₹299 • Available in 15 mins</span>
         </div>

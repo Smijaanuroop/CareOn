@@ -8,7 +8,7 @@
   flex-direction: column;
   gap: 14px;
   box-sizing: border-box;
-  background: #FFFFFF;
+  background: #F2F3F9;
 }
 .phone-scroll::-webkit-scrollbar { display: none; }
 .phone { width: 100%; max-width: 100%; position: relative; }
@@ -22,7 +22,7 @@
 .home-search-input::placeholder { color: #9CA3AF; font-size: 13px; }
 .search-row > span:last-child { font-size: 18px; cursor: pointer; flex-shrink: 0; }
 
-/* ===== ASK CARE AI ===== */
+/* ===== ASK CARE AI - Not used in Home.jsx now, kept for future ===== */
 .ai { width: 72px; height: 48px; background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(135deg, #67C1E0, #7C74DA) border-box; border: 2px solid transparent; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.1; cursor: pointer; }
 .ask-row { display: flex; align-items: center; gap: 3px; font-family: 'Lato', sans-serif; font-size: 12px; font-weight: 700; color: #101120; }
 .ai-sparkle { width: 16px; height: 16px; display: block; }
@@ -35,10 +35,10 @@
 .consult-card { flex: 1; height: 108px; border-radius: 16px; padding: 16px; box-sizing: border-box; display: flex; position: relative; overflow: hidden; }
 .consult-card.in-person { background: linear-gradient(135deg, #EFF4F6 13%, #B3DAEF 84%); }
 .consult-card.video { background: linear-gradient(135deg, #EBF1F6 23%, #B1DBF3 100%); }
-.consult-card p { font-size: 14px; font-weight: 600; line-height: 18px; margin: 0; z-index: 2; }
-.consult-img { width: 70px; height: 92px; object-fit: cover; border-radius: 12px; position: absolute; right: 8px; bottom: 0; }
-.quick-item { flex: 1; height: 96px; background: #fff; border: 1px solid rgba(191,195,197,.4); border-radius: 16px; padding: 10px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
-.quick-content { width: 66px; height: 71px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.consult-card p { font-size: 14px; font-weight: 600; line-height: 18px; margin: 0; z-index: 2; max-width: 58%; }
+.consult-img { width: 62px; height: 84px; object-fit: cover; border-radius: 12px; position: absolute; right: 6px; bottom: 0; }
+.quick-item { flex: 1; height: 96px; background: transparent; border: none; padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.quick-content { width: 100%; height: 71px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .quick-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
 .quick-item p { font-size: 11px; line-height: 14px; font-weight: 500; margin: 0; }
 
@@ -54,11 +54,11 @@
 .speciality-card img { position: absolute; width: 100%; height: 100%; object-fit: cover; top: 0; left: 0; }
 .speciality-card p { position: absolute; bottom: 0; left: 0; right: 0; margin: 0; padding: 22px 6px 8px 6px; font-size: 11px; font-weight: 700; color: #040716; text-align: center; line-height: 1.2; background: linear-gradient(to top, rgba(255,255,255,0.95) 40%, rgba(255,255,255,0) 100%); }
 
-/* ===== Q&A - FINAL ONLY, Light Blue ===== */
+/* ===== Q&A ===== */
 .qa2-head { display: flex; justify-content: space-between; align-items: center; padding: 0; margin-top: 20px; }
 .qa2-head h3 { font-family: Lato, sans-serif; font-size: 20px; font-weight: 700; color: #010101; margin: 0; }
 .qa2-head span { font-family: Lato, sans-serif; font-size: 16px; font-weight: 600; color: #4EA1C4; }
-.qa2-scroll { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overscroll-behavior-y: none; touch-action: pan-x; padding: 12px 0; height: 300px; min-height: 300px; background: transparent; scroll-snap-type: x mandatory; scrollbar-width: none; box-sizing: border-box; width: 100%; max-width: 100%; }
+.qa2-scroll { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overscroll-behavior-y: none; touch-action: pan-x; padding: 12px 0; height: 300px; min-height: 300px; background: transparent; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; box-sizing: border-box; width: 100%; max-width: 100%; }
 .qa2-scroll::-webkit-scrollbar { display: none; }
 .qa2-card { display: flex; flex-direction: column; width: 88%; min-width: 88%; max-width: 88%; height: 282px; flex-shrink: 0; scroll-snap-align: center; background: #EAF1FF; border: 1px solid #F9FAFE; border-radius: 20px; padding: 16px; box-sizing: border-box; }
 .qa2-top { display: flex; gap: 10px; align-items: flex-start; }
@@ -80,8 +80,6 @@
 .query-free { font-family: Lato, sans-serif; font-size: 11px; font-weight: 700; color: #010101; background: #FFF3A6; padding: 3px 8px; border-radius: 100px; }
 .query-arrow { width: 32px; height: 32px; flex-shrink: 0; background: #18A0DA; color: #fff; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; border-radius: 100px; padding-bottom: 3px; box-shadow: 0 2px 8px rgba(24,160,218,0.35); }
 
-.consult-card p { max-width: 58%; }
-.consult-img { width: 62px; height: 84px; right: 6px; }
 .stats-block {
   width: 100%;
   margin: 16px 0 0;
@@ -99,29 +97,4 @@
 .stats-label { font-family: "Familjen Grotesk", Lato, sans-serif; font-size: 16px; font-weight: 600; color: #000000; line-height: 120%; letter-spacing: 2.8px; margin: 6px 0 0; text-transform: uppercase; }
 .stats-logo { width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; font-family: Lato, sans-serif; font-size: 44px; font-weight: 800; color: #25328B; line-height: 1; margin: 40px auto 56px; }
 
-/* ===== PROMO SLIDER ===== */
-.promo-slider { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overscroll-behavior-y: none; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0; scroll-padding-left: 0; margin-top: 16px; scrollbar-width: none; cursor: grab; touch-action: pan-x; min-height: 120px; flex-shrink: 0; width: 100%; max-width: 100%; box-sizing: border-box; }
-.promo-slider::-webkit-scrollbar { display: none; }
-.promo-card { min-width: 100%; max-width: 100%; height: 120px; flex-shrink: 0; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; scroll-snap-align: center; color: #fff; overflow: hidden; box-sizing: border-box; }
-.promo-card h3 { font-size: 15px; line-height: 1.3; margin: 0 0 4px; }
-.promo-card p { font-size: 11px; opacity: .9; margin: 0 0 8px; line-height: 1.4; }
-.promo-card small { font-size: 9px; opacity: .85; display: block; margin-top: 6px; }
-.promo-card button { background: #fff; border: 0; border-radius: 20px; padding: 6px 14px; font-size: 11px; font-weight: 600; color: #040716; }
-.promo-teal { background: linear-gradient(90deg, #1DB5A6, #2EC4E6); }
-.promo-dark { background: linear-gradient(90deg, #141951, #3646CF); }
-.promo-blue { background: linear-gradient(90deg, #172FE0, #2E7CF6); }
-.promo-light { background: linear-gradient(90deg, #4557AD, #8BA0D9); }
-.promo-star { font-size: 28px; color: #FFCC00; }
-.careon-pill { background: #fff; color: #141951; font-size: 10px; padding: 3px 8px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
-.promo-dark img { width: 90px; height: 90px; object-fit: cover; border-radius: 12px; }
-.promo-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
-.dot { width: 8px; height: 8px; border-radius: 10px; background: #858999; opacity: 0.88; cursor: pointer; transition: all 0.3s; }
-.dot.active { width: 28px; background: #040716; }
-.promo-slider, .qa2-scroll {
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.promo-slider::-webkit-scrollbar, .qa2-scroll::-webkit-scrollbar { display: none; }
-
-.quick-item { background: transparent; border: none; padding: 0; }
-.quick-content { width: 100%; }
+/* NOTE: Promo styles live in PromoCarousel.css now - DO NOT add them here again */
