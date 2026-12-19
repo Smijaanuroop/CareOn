@@ -14,7 +14,6 @@
 .doc-ad p { margin: 4px 0; font-size: 13px; color: #858999; }
 .doc-ad-btns { display: flex; gap: 8px; margin-top: 12px; }
 .doc-ad-btns button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #25328B; background: #FFFFFF; color: #25328B; font-weight: 700; cursor: pointer; font-family: 'Lato', sans-serif; }
-.doc-ad-btns .primary, .primary { background: #25328B; color: #FFFFFF; border: none; }
 .ad-badge { position: absolute; top: 12px; right: 12px; background: #F3F4F6; font-size: 10px; padding: 3px 6px; border-radius: 4px; color: #040716; }
 
 .doc-card { background: #FFFFFF; border-radius: 12px; margin: 0 12px 12px 12px; padding: 16px; border: 1px solid #E5E7EB; }
@@ -30,22 +29,15 @@
 
 .doc-btns { display: flex; gap: 8px; margin-top: 12px; }
 .doc-btns button { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #25328B; background: #FFFFFF; color: #25328B; font-weight: 700; cursor: pointer; font-family: 'Lato', sans-serif; }
-.doc-btns .primary { background: #25328B; color: #FFFFFF; }
+
+/* Primary - Only 1 Time Now - Works For Both Ad + Doctor Cards */
+.primary { background: #25328B !important; color: #FFFFFF !important; border: none !important; }
 
 .instant-title { padding: 12px 12px 4px 12px; font-weight: 800; font-size: 14px; color: #040716; font-family: 'Familjen Grotesk', 'Lato', sans-serif; }
 .instant-title small { display: block; font-weight: 400; color: #858999; font-size: 12px; margin-top: 2px; font-family: 'Lato', sans-serif; }
 .online { color: #1A7F4B; font-weight: 700; }
 
-.consult-now {
-  width: 100%;
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  border: none;
-  background: #25328B;
-  color: #FFFFFF;
-  font-weight: 700;
-  cursor: pointer;
-  position: static;
-  font-family: 'Lato', sans-serif;
-}
+.consult-now { width: 100%; margin-top: 12px; padding: 12px; border-radius: 12px; border: none; background: #25328B; color: #FFFFFF; font-weight: 700; cursor: pointer; position: static; font-family: 'Lato', sans-serif; }
+.no-results { background: #F2F3F9; border-radius: 12px; padding: 16px; text-align: center; }
+.no-results p { margin: 4px 0; font-size: 15px; }
+.no-results button { margin-top: 10px; background: #1E1B4B; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; }

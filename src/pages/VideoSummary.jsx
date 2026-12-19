@@ -21,14 +21,9 @@ export default function VideoSummary() {
   }, [showAll]);
 
   const handlePay = () => {
-    if (doctors.length === 0) {
-      toast.error("No doctors available");
-      return;
-    }
+   const top = doctors[0] || { id: "assigned", name: "Top Available Doctor", spec: spec };
     try {
-      const top = doctors[0];
-
-      const old = JSON.parse(localStorage.getItem("appointments") || "[]");
+         const old = JSON.parse(localStorage.getItem("appointments") || "[]");
 
       // FIX: Block duplicate - Same top doctor + Today + In 15 mins + Video
       const isDuplicate = old.some(
@@ -71,14 +66,14 @@ export default function VideoSummary() {
     <div className="video-page">
       <div className="video-top">
         <span className="video-back" onClick={() => navigate(`/consult?spec=${encodeURIComponent(spec)}`)}>←</span>
-        <b className="video-title">Consultation with a {spec}</b>
+        <b className="video-title">Consultation with {/^[AEIOU]/i.test(spec) ? "an" : "a"} {spec}</b>
       </div>
 
       <div className="video-card">
         <p className="video-label">WE WILL ASSIGN YOU A TOP DOCTOR FROM BELOW</p>
         <p className="video-sub">Online doctors available now • Consult in 15 mins</p>
 
-        {doctors.length === 0 && <p style={{ padding: 16 }}>No video doctors found for {spec}</p>}
+        {doctors.length === 0 && <p style={{ padding: 16 }}>No specific doctor selected - Our team will assign the best available {spec} for you.</p>}
 
         {doctors.slice(0, 3).map((d) => (
           <div className="video-doc" key={d.id} style={{ alignItems: "flex-start" }}>

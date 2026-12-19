@@ -16,13 +16,13 @@ export default function LocationPicker() {
     setLocation(loc);
     localStorage.setItem("location", loc);
     setRecent([loc]);
-    navigate(locState.state?.returnTo || "/");
+    navigate(locState.state?.returnTo || "/", { replace: true });
   };
 
   return (
     <div className="loc-page">
       <div className="loc-top">
-        <span className="loc-close" onClick={() => navigate(locState.state?.returnTo || "/")}>X</span>
+        <span className="loc-close" onClick={() => navigate(locState.state?.returnTo || "/", { replace: true })}>X</span>
         <b>Enter your city or locality</b>
       </div>
       <input className="loc-search" placeholder="Search your location here" value={q} onChange={e=>setQ(e.target.value)} />

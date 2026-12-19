@@ -48,7 +48,7 @@
 .speciality-white-box { background: #FFFFFF; border-radius: 36px; padding: 16px; margin: 0; display: flex; flex-direction: column; gap: 16px; }
 .tabs { width: 100%; height: 44px; background: rgba(219, 217, 224, 0.7); border-radius: 20px; padding: 4px; display: flex; gap: 8px; }
 .tab { flex: 1; height: 36px; border: none; background: transparent; border-radius: 16px; font-size: 14px; font-weight: 700; color: #101120; opacity: 0.6; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.tab.active { background: #F2F3F9; color: #040716; opacity: 1; }
+.tab.active { background: #E4E7F6; color: #040716; opacity: 1; }
 .speciality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .speciality-card { position: relative; width: 100%; height: 120px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(210, 215, 217, 0.75); }
 .speciality-card img { position: absolute; width: 100%; height: 100%; object-fit: cover; top: 0; left: 0; }

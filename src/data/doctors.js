@@ -151,8 +151,16 @@ export const getOnlineDoctors = (rawSpec) => {
 };
 
 export const clinicAds = [
-  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "General Physician", count: "1", exp: "8-11 Years Experience", rating: "100%", stories: "1 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
-  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Skin Specialist", count: "1", exp: "8-11 Years Experience", rating: "100%", stories: "1 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" }
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "General Physician", count: "9", exp: "8-11 Years Experience", rating: "100%", stories: "2 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Skin Specialist", count: "3", exp: "7-9 Years Experience", rating: "100%", stories: "1 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Piles / Hemorrhoids", count: "1", exp: "11 Years Experience", rating: "100%", stories: "2 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Hernia", count: "1", exp: "11 Years Experience", rating: "100%", stories: "2 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Appendicitis", count: "1", exp: "11 Years Experience", rating: "100%", stories: "3 Patient Stories", area: "Doddakannelli", fees: "₹700 - ₹1500 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Anal Fissure", count: "1", exp: "11 Years Experience", rating: "100%", stories: "2 Patient Stories", area: "Doddakannelli", fees: "₹900 - ₹2000 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Varicose Vein", count: "1", exp: "10 Years Experience", rating: "100%", stories: "4 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Kidney Stone", count: "1", exp: "11 Years Experience", rating: "100%", stories: "5 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Gall stones", count: "1", exp: "11 Years Experience", rating: "100%", stories: "2 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
+  { name: "Sarjarpur Clinic and Diagnostic Zone", spec: "Circumcision", count: "1", exp: "11 Years Experience", rating: "100%", stories: "9 Patient Stories", area: "Doddakannelli", fees: "₹600 - ₹1000 Consultation Fees" },
 ];
 export function getClinicAd(spec) {
   return clinicAds.find((a) => a.spec === spec) || clinicAds[0];

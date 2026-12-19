@@ -1,14 +1,16 @@
 import { getPhysicalDoctors, getVideoDoctors, getClinicAd } from "../data/doctors";
 import "./DoctorsList.css";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams, useOutletContext } from "react-router-dom";
 import { useState } from "react";
 
 export default function DoctorsList() {
   const navigate = useNavigate();
+  const { location } = useOutletContext();
   const [searchParams] = useSearchParams();
   const typeFromPrev = searchParams.get("type") || "clinic";
   const [mode, setMode] = useState(typeFromPrev === "video" ? "video" : "physical");
   const spec = searchParams.get("spec") || "General Physician";
+  const from = searchParams.get("from") || "consult";
   const physicalDoctors = getPhysicalDoctors(spec);
   const videoDoctors = getVideoDoctors(spec);
   const ad = getClinicAd(spec);
@@ -16,8 +18,11 @@ export default function DoctorsList() {
   return (
     <div className="doc-page">
       <div className="doc-top">
-        <span onClick={() => navigate("/consult")} style={{ cursor: "pointer" }}>←</span>
-        <b>{spec} in Bangalore</b>
+        <span onClick={() => {
+          if (from === "in-person") navigate("/in-person");
+          else navigate(`/consult?spec=${encodeURIComponent(spec)}`);
+        }} style={{ cursor: "pointer" }}>←</span>
+        <b>Doctors for {spec} in {location || "Bangalore"}</b>
       </div>
 
       <div className="doc-tabs">
@@ -36,18 +41,23 @@ export default function DoctorsList() {
           {/* AD - FIXED: */}
           <div className="doc-ad">
             <b>{ad.name}</b>
-            <p>{ad.count} {spec} • {ad.exp}</p>
+            <p>{ad.count} Doctor Available for {ad.spec} • {ad.exp}</p>
             <p>▲ {ad.rating} • {ad.stories}</p>
             <p>{ad.area} • {ad.fees}</p>
             <div className="doc-ad-btns">
-              <button>View Profile</button>
-              <button className="primary">Book Clinic Visit</button>
+            <button onClick={(e) => { e.stopPropagation(); navigate(`/doctor/clinic`, { state: { clinic: ad } }); }}>View Profile</button>
+            <button className="primary" onClick={(e) => { e.stopPropagation(); navigate(`/book-appointment`, { state: { clinic: ad.name, spec: ad.spec, fees: ad.fees } }); }}>Book Clinic Visit</button>
             </div>
             <span className="ad-badge">AD</span>
           </div>
 
-          {physicalDoctors.length === 0 && <p style={{ padding: 16 }}>No physical doctors found for {spec}</p>}
-
+          {physicalDoctors.length === 0 && (
+              <div className="no-results">
+                <p>No doctors found for {spec} in {location || "Bangalore"}.</p>
+                <p>Try online consultation or change location.</p>
+                <button onClick={() => setMode("video")}>Consult Online Doctors ›</button>
+              </div>
+            )}
           {physicalDoctors.map((d) => (
             <div className="doc-card" key={d.id} onClick={() => navigate(`/doctor/${d.id}`)} style={{ cursor: "pointer" }}>
               <b>{d.name}</b>
