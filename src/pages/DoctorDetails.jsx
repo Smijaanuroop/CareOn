@@ -11,7 +11,8 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
   const [searchParams] = useSearchParams();
   const [doctor, setDoctor] = useState(null);
   const [error, setError] = useState("");
-  const [mode, setMode] = useState("video");
+  // FIX 1: Start with clinic, not video. We will auto-correct after doctor loads below.
+  const [mode, setMode] = useState("clinic");
   const [selectedSlot, setSelectedSlot] = useState("");
   const [currentLocation, setCurrentLocation] = useState(
     () => localStorage.getItem("location") || location || "Whitefield"
@@ -44,7 +45,20 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
         return;
       }
       const extra = getDoctorDetails(id);
-      setDoctor({ ...basic, ...extra });
+      const merged = { ...basic, ...extra };
+      setDoctor(merged);
+
+      // FIX 2 - GENERAL: Master truth is doctors.js (basic.video / basic.physical)
+      // If no video -> force clinic. If no clinic -> force video.
+      // Works for Ranga Naik + any future doctor, no name check.
+      if (basic.video === false) {
+        setMode("clinic");
+      } else if (basic.physical === false) {
+        setMode("video");
+      } else {
+        setMode("clinic"); // Both available -> default clinic, like Practo
+      }
+      setSelectedSlot("");
     } catch (err) {
       console.log("Error in DoctorDetails", err);
       setError("Something went wrong. Please try again.");
@@ -101,7 +115,6 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
 
       const old = JSON.parse(localStorage.getItem("appointments") || "[]");
 
-      // FIX: Block duplicate - Same doctor + Same date + Same time + Same type
       const isDuplicate = old.some(
         (a) =>
           String(a.doctorId) === String(doctor.id) &&
@@ -141,9 +154,17 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
   if (error) return <div style={{ padding: "20px" }}><p style={{ color: "red" }}>{error}</p><button onClick={goBack}>← Go Back</button></div>;
   if (!doctor) return <p style={{ padding: "20px" }}>Loading doctor details...</p>;
 
+  // FIX 3 - GENERAL SAFETY: Ignore doctordetails.js video slots/fees if doctors.js says video: false
+  const hasVideo = doctor.video === true;
+  const hasClinic = doctor.physical === true;
+  const hasBoth = hasVideo && hasClinic;
+
   const clinic = getDoctorClinic(doctor, currentLocation);
   const fee = mode === "video" ? doctor.feesVideo : clinic.feesPhysical;
-  const slots = mode === "video" ? (doctor.slots?.video || []) : (doctor.slots?.clinic || []);
+  // If hasVideo is false, videoSlots = [] even if doctordetails.js still has ["02:30 PM", "03:45 PM"]
+  const slots = mode === "video"
+    ? (hasVideo ? (doctor.slots?.video || []) : [])
+    : (doctor.slots?.clinic || []);
   const clinicIndex = doctor.clinics ? doctor.clinics.findIndex(c => c.area === currentLocation) : 0;
   const barPercent = doctor.clinics && doctor.clinics.length > 0 ? ((clinicIndex + 1) / doctor.clinics.length) * 100 : 100;
 
@@ -188,10 +209,18 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
         <span>{doctor.patients} Patients</span>
       </div>
 
-      <div className="details-toggle">
-        {doctor.physical && <button className={mode === "clinic" ? "active" : ""} onClick={() => { setMode("clinic"); setSelectedSlot(""); }}>🏥 Clinic Visit</button>}
-        {doctor.video && <button className={mode === "video" ? "active-video" : ""} onClick={() => { setMode("video"); setSelectedSlot(""); }}>📹 Video Consult</button>}
-      </div>
+      {/* FIX 4: Toggle only if BOTH, single label if ONLY ONE */}
+      {hasBoth ? (
+        <div className="details-toggle">
+          <button className={mode === "clinic" ? "active" : ""} onClick={() => { setMode("clinic"); setSelectedSlot(""); }}>🏥 Clinic Visit</button>
+          <button className={mode === "video" ? "active-video" : ""} onClick={() => { setMode("video"); setSelectedSlot(""); }}>📹 Video Consult</button>
+        </div>
+      ) : (
+        <div className="details-toggle">
+          {hasClinic && <button className="active">🏥 Clinic Visit</button>}
+          {hasVideo && <button className="active-video">📹 Video Consult</button>}
+        </div>
+      )}
 
       <div className="details-box">
         <div className="details-box-top">
