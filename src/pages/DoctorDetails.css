@@ -290,3 +290,21 @@
   justify-content: center;
   box-shadow: 0 4px 12px rgba(30, 33, 229, 0.25);
 }
+/* Share Button - Top Right */
+.share-btn {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  background: #f0f7ff;
+  color: #0b6cff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #d6e8ff;
+}
+
+.share-btn:active {
+  background: #dbeaff;
+}

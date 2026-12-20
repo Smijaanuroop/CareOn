@@ -111,3 +111,19 @@
   cursor: pointer;
   margin-top: 12px;
 }
+.share-appt-btn {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f0f7ff;
+  color: #0b6cff;
+  padding: 7px 12px;
+  border-radius: 20px;
+  border: 1px solid #d6e8ff;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.share-appt-btn:active {
+  background: #dbeaff;
+}

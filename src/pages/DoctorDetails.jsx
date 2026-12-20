@@ -11,7 +11,7 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
   const [searchParams] = useSearchParams();
   const [doctor, setDoctor] = useState(null);
   const [error, setError] = useState("");
-  // FIX 1: Start with clinic, not video. We will auto-correct after doctor loads below.
+  //Start with clinic, not video. 
   const [mode, setMode] = useState("clinic");
   const [selectedSlot, setSelectedSlot] = useState("");
   const [currentLocation, setCurrentLocation] = useState(
@@ -48,15 +48,13 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
       const merged = { ...basic, ...extra };
       setDoctor(merged);
 
-      // FIX 2 - GENERAL: Master truth is doctors.js (basic.video / basic.physical)
       // If no video -> force clinic. If no clinic -> force video.
-      // Works for Ranga Naik + any future doctor, no name check.
       if (basic.video === false) {
         setMode("clinic");
       } else if (basic.physical === false) {
         setMode("video");
       } else {
-        setMode("clinic"); // Both available -> default clinic, like Practo
+        setMode("clinic"); // Both available -> default clinic
       }
       setSelectedSlot("");
     } catch (err) {
@@ -74,24 +72,24 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
   };
 
   const handleShare = async () => {
-    const shareData = {
-      title: doctor ? doctor.name : "Doctor",
-      text: doctor ? `${doctor.spec} • ${doctor.exp} Years experience` : "Doctor",
-      url: window.location.href,
-    };
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-      } else {
-        await navigator.clipboard.writeText(window.location.href);
-        toast.success("Link copied!");
-      }
-    } catch (e) {
-      if (e.name === "AbortError") return;
-      console.log("Share error", e);
-      toast.error("Could not share. Please try again.");
-    }
+  const shareData = {
+    title: doctor ? doctor.name : "Doctor",
+    text: doctor ? `${doctor.name} - ${doctor.spec} in ${doctor.city}, ${doctor.exp} Years experience. Book here:` : "Doctor",
+    url: window.location.href,
   };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+      toast.success("Link copied! Share on WhatsApp");
+    }
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    console.log("Share error", e);
+    toast.error("Could not share. Please try again.");
+  }
+};
 
   const handleClinicChange = (area) => {
     try {
@@ -154,14 +152,14 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
   if (error) return <div style={{ padding: "20px" }}><p style={{ color: "red" }}>{error}</p><button onClick={goBack}>← Go Back</button></div>;
   if (!doctor) return <p style={{ padding: "20px" }}>Loading doctor details...</p>;
 
-  // FIX 3 - GENERAL SAFETY: Ignore doctordetails.js video slots/fees if doctors.js says video: false
+  // Ignore doctordetails.js video slots/fees if doctors.js says video: false
   const hasVideo = doctor.video === true;
   const hasClinic = doctor.physical === true;
   const hasBoth = hasVideo && hasClinic;
 
   const clinic = getDoctorClinic(doctor, currentLocation);
   const fee = mode === "video" ? doctor.feesVideo : clinic.feesPhysical;
-  // If hasVideo is false, videoSlots = [] even if doctordetails.js still has ["02:30 PM", "03:45 PM"]
+  // If hasVideo is false, videoSlots = [] even if doctordetails.js still has time slots
   const slots = mode === "video"
     ? (hasVideo ? (doctor.slots?.video || []) : [])
     : (doctor.slots?.clinic || []);
@@ -173,7 +171,7 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
       <div className="details-top">
         <span className="details-back" onClick={goBack}>←</span>
         <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "12px" }}>
-          <span onClick={handleShare} style={{ cursor: "pointer", fontSize: "18px" }}>↗</span>
+          <span className="share-btn" onClick={handleShare}>↗ Share</span>
           <span>⭐</span>
         </span>
       </div>

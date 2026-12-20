@@ -28,7 +28,25 @@ export default function Appointments() {
       toast.error("Something went wrong. Please try again.");
     }
   };
-
+  const handleShareAppointment = async (appt) => {
+    const shareText = `I just booked ${appt.doctorName} on CareOn for ${appt.date} at ${appt.time} (${appt.type}). You can book also: ${window.location.origin}/doctor/${appt.doctorId}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "CareOn Appointment",
+          text: shareText,
+          url: `${window.location.origin}/doctor/${appt.doctorId}`,
+        });
+      } else {
+        await navigator.clipboard.writeText(shareText);
+        toast.success("Link copied! Share on WhatsApp");
+      }
+    } catch (e) {
+      if (e.name === "AbortError") return;
+      console.log("Share error", e);
+      toast.error("Could not share. Please try again.");
+    }
+  };
   if (appointments.length === 0) {
   return (
     <div className="appointments-page">
@@ -71,6 +89,7 @@ export default function Appointments() {
                 <button className="cancel-btn" onClick={() => handleCancel(a.id)}>
                  Cancel
                 </button>
+                <button className="share-appt-btn" onClick={() => handleShareAppointment(a)}>↗ Share with family</button>
             </div>
      </div>
     ))}
