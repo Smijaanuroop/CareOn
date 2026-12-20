@@ -14,6 +14,7 @@ import BottomNav from "./components/BottomNav";
 import FindDoctors from "./pages/FindDoctors";
 import Appointments from "./pages/Appointments";
 import ConsultDoctor from "./pages/ConsultDoctor";
+import Surgeries from "./pages/Surgeries";
 import "./App.css";
 
 // LAYOUT - Phone + BottomNav + Outlet - 412 x 917 Android
@@ -22,14 +23,27 @@ function Layout() {
   const { pathname } = useLocation();
   const showNav = ["/", "/in-person", "/video-consult", "/account", "/find-doctors"].includes(pathname);
   return (
-    <div className="phone-shell">
-     <div className="phone-scroll">
+    <div className="phone-shell" style={{ position: "relative" }}>
+      <div className="phone-scroll">
         <Outlet context={{ location, setLocation }} />
       </div>
       {showNav && <BottomNav />}
+
+      {/* Toast INSIDE phone-shell, not outside BrowserRouter */}
+      <ToastContainer
+        position="bottom-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        theme="light"
+        style={{ position: "absolute" }}
+        toastStyle={{ borderRadius: 16, fontFamily: "Lato", fontSize: 14 }}
+      />
     </div>
   );
 }
+
 function App() {
   return (
     <BrowserRouter>
@@ -46,10 +60,11 @@ function App() {
           <Route path="/in-person" element={<FindDoctors />} />
           <Route path="/appointments" element={<Appointments />} />
           <Route path="/consult-doctor" element={<ConsultDoctor />} />
-          </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <ToastContainer position="top-right" autoClose={4000} />
+          <Route path="/surgeries" element={<Surgeries />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      {/* ToastContainer REMOVED from here - it was outside Layout, so it went to desktop top-right */}
     </BrowserRouter>
   );
 }

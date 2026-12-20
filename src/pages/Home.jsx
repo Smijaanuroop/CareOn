@@ -85,7 +85,8 @@ export default function Home() {
           </div>
           <div className="quick-actions">
             <div className="quick-item"><div className="quick-content"><div className="quick-icon">🧪</div><p>Book<br/>Lab Tests</p></div></div>
-            <div className="quick-item"><div className="quick-content"><div className="quick-icon">🩺</div><p>Plan<br/>Surgeries</p></div></div>
+            <div className="quick-item" onClick={() => navigate("/surgeries")} style={{ cursor: "pointer" }}><div className="quick-content">
+              <div className="quick-icon">🩺</div><p>Plan<br/>Surgeries</p></div></div>
             <div className="quick-item"><div className="quick-content"><div className="quick-icon">💊</div><p>Order<br/>Medicines</p></div></div>
             <div className="quick-item"><div className="quick-content"><div className="quick-icon">💙</div><p>Buy<br/>Subscriptions</p></div></div>
           </div>
