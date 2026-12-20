@@ -15,6 +15,9 @@ import FindDoctors from "./pages/FindDoctors";
 import Appointments from "./pages/Appointments";
 import ConsultDoctor from "./pages/ConsultDoctor";
 import Surgeries from "./pages/Surgeries";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+import Account from "./pages/Account";
 import "./App.css";
 
 // LAYOUT - Phone + BottomNav + Outlet - 412 x 917 Android
@@ -61,6 +64,9 @@ function App() {
           <Route path="/appointments" element={<Appointments />} />
           <Route path="/consult-doctor" element={<ConsultDoctor />} />
           <Route path="/surgeries" element={<Surgeries />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/account" element={<Account />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
