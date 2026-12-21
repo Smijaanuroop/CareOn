@@ -1,3 +1,9 @@
+/* html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #E4E7F6;
+} */
 /* Toast inside phone-shell (WCAG AA compliant) */
 .Toastify__toast-container {
   position: fixed;
@@ -76,3 +82,4 @@
   height: 3px ;
   border-radius: 0 0 16px 16px ;
 }
+

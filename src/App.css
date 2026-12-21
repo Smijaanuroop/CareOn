@@ -2,11 +2,6 @@
 * {
   font-family: 'Lato', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
-
-* {
-  box-sizing: border-box;
-}
-
 html, body, #root {
   height: 100%;
   margin: 0;
@@ -39,9 +34,21 @@ html, body, #root {
 /* On Real Phone - Remove Phone Frame, Full Screen */
 @media (max-width: 430px) {
   .phone-shell {
-    width: 100% !important;
-    height: 100dvh !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    width: 100% ;
+    height: 100dvh ;
+    border-radius: 0 ;
+    box-shadow: none ;
   }
+}
+/* Phone frame - hide scrollbar, keep scroll */
+.phone-shell .phone-scroll {
+  overflow-y: auto ;
+  overflow-x: hidden ;
+  scrollbar-width: none ;
+  -ms-overflow-style: none ;
+}
+.phone-shell .phone-scroll::-webkit-scrollbar {
+  display: none ;
+  width: 0 ;
+  height: 0 ;
 }

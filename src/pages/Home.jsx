@@ -36,34 +36,36 @@ export default function Home() {
     ]
   };
 
+  const doSearch = () => {
+    if (searchText.trim()) navigate(`/search?q=${encodeURIComponent(searchText)}`);
+  };
+
   return (
     <div className="page">
       <div className="home-page">
-        <div className="top" onClick={() => navigate("/location", { state: { returnTo: "/" } })} style={{ cursor: "pointer" }}>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7 11 7.3 11.2a1 1 0 0 0 1.4 0C13 21 20 15.25 20 10c0-4.42-3.58-8-8-8Z" fill="#28318C"/><circle cx="12" cy="10" r="3.5" fill="white"/></svg>
-          <span>{location}</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#101120" strokeWidth="2.5" strokeLinecap="round"/></svg>
-        </div>
+        <a href="#main-content" className="skip-link">Skip to content</a>
 
-        <div className="search-row">
-          <span className="search-icon">🔍</span>
+        <button type="button" className="top" onClick={() => navigate("/location", { state: { returnTo: "/" } })} aria-label={`Change location, current location ${location}`}>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7 11 7.3 11.2a1 1 0 0 0 1.4 0C13 21 20 15.25 20 10c0-4.42-3.58-8-8-8Z" fill="#28318C"/><circle cx="12" cy="10" r="3.5" fill="white"/></svg>
+          <span>{location}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#101120" strokeWidth="2.5" strokeLinecap="round"/></svg>
+        </button>
+
+        <form className="search-row" role="search" onSubmit={(e) => { e.preventDefault(); doSearch(); }}>
+          <span className="search-icon" aria-hidden="true">🔍</span>
+          <label className="sr-only" htmlFor="home-search">Search symptoms, doctors or conditions</label>
           <input
+            id="home-search"
             className="home-search-input"
+            type="search"
             placeholder='Describe symptoms, e.g. "fever and sore throat"...'
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && searchText.trim()) {
-                navigate(`/search?q=${encodeURIComponent(searchText)}`);
-              }
-            }}
           />
-          <span onClick={() => {
-            if (searchText.trim()) navigate(`/search?q=${encodeURIComponent(searchText)}`);
-          }}>✨</span>
-        </div>
+          <button type="submit" aria-label="Search" className="search-btn">✨</button>
+        </form>
 
-        <div style={{
+        <div id="main-content" style={{
           width: "100%",
           background: "#FFFFFF",
           borderRadius: "36px",
@@ -74,40 +76,39 @@ export default function Home() {
           gap: "16px"
         }}>
           <div className="consult-row">
-            <div className="consult-card in-person" onClick={() => navigate("/in-person")} style={{ cursor: "pointer" }}>
+            <button type="button" className="consult-card in-person" onClick={() => navigate("/in-person")}>
               <p>In-Person<br/>Consultation</p>
-              <img src="https://i.pravatar.cc/100?img=13" alt="" className="consult-img"/>
-            </div>
-            <div className="consult-card video" onClick={() => navigate("/consult-doctor")} style={{ cursor: "pointer" }}>
+              <img src="https://i.pravatar.cc/100?img=13" alt="Doctor for in-person consultation" className="consult-img"/>
+            </button>
+            <button type="button" className="consult-card video" onClick={() => navigate("/consult-doctor")}>
               <p>Video<br/>Consultation</p>
-              <img src="https://i.pravatar.cc/100?img=32" alt="" className="consult-img"/>
-            </div>
+              <img src="https://i.pravatar.cc/100?img=32" alt="Doctor for video consultation" className="consult-img"/>
+            </button>
           </div>
           <div className="quick-actions">
-            <div className="quick-item"><div className="quick-content"><div className="quick-icon">🧪</div><p>Book<br/>Lab Tests</p></div></div>
-            <div className="quick-item" onClick={() => navigate("/surgeries")} style={{ cursor: "pointer" }}><div className="quick-content">
-              <div className="quick-icon">🩺</div><p>Plan<br/>Surgeries</p></div></div>
-            <div className="quick-item"><div className="quick-content"><div className="quick-icon">💊</div><p>Order<br/>Medicines</p></div></div>
-            <div className="quick-item"><div className="quick-content"><div className="quick-icon">💙</div><p>Buy<br/>Subscriptions</p></div></div>
+            <div className="quick-item"><div className="quick-content"><div className="quick-icon" aria-hidden="true">🧪</div><p>Book<br/>Lab Tests</p></div></div>
+            <button type="button" className="quick-item" onClick={() => navigate("/surgeries")}><div className="quick-content">
+              <div className="quick-icon" aria-hidden="true">🩺</div><p>Plan<br/>Surgeries</p></div></button>
+            <div className="quick-item"><div className="quick-content"><div className="quick-icon" aria-hidden="true">💊</div><p>Order<br/>Medicines</p></div></div>
+            <div className="quick-item"><div className="quick-content"><div className="quick-icon" aria-hidden="true">💙</div><p>Buy<br/>Subscriptions</p></div></div>
           </div>
         </div>
 
-        {/* PROMO CAROUSEL + DOTS - Now DRY, from PromoCarousel component */}
         <PromoCarousel slides={homeSlides} />
 
         <div className="speciality-section">
           <h3 className="section-title">Find doctors by speciality</h3>
           <div className="speciality-white-box">
-            <div className="tabs">
-              <button className={activeTab === 'general' ? 'tab active' : 'tab'} onClick={() => setActiveTab('general')}>General Care</button>
-              <button className={activeTab === 'advanced' ? 'tab active' : 'tab'} onClick={() => setActiveTab('advanced')}>Advanced Care</button>
+            <div className="tabs" role="tablist" aria-label="Doctor speciality categories">
+              <button type="button" role="tab" aria-selected={activeTab === 'general'} className={activeTab === 'general' ? 'tab active' : 'tab'} onClick={() => setActiveTab('general')}>General Care</button>
+              <button type="button" role="tab" aria-selected={activeTab === 'advanced'} className={activeTab === 'advanced' ? 'tab active' : 'tab'} onClick={() => setActiveTab('advanced')}>Advanced Care</button>
             </div>
             <div className="speciality-grid">
               {doctors[activeTab].map((doc) => (
-                <div key={doc.name} className="speciality-card" onClick={() => navigate(`/consult?spec=${encodeURIComponent(doc.name)}`)}>
+                <button type="button" key={doc.name} className="speciality-card" onClick={() => navigate(`/consult?spec=${encodeURIComponent(doc.name)}`)} aria-label={`Find ${doc.name}`}>
                   <img src={doc.img} alt={doc.name} />
                   <p>{doc.name}</p>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -115,32 +116,32 @@ export default function Home() {
 
         <div className="qa2-head">
           <h3>Free Expert Q&A</h3>
-          <span>Explore all ›</span>
+          <button type="button" className="link-btn" onClick={() => navigate("/qa")}>Explore all ›</button>
         </div>
 
         <div className="qa2-scroll" style={{ scrollSnapType: "x mandatory" }}>
-          <div className="qa2-card" style={{ scrollSnapAlign: "center", flex: "0 0 88%" }}>
-            <div className="qa2-top"><span>👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
+          <article className="qa2-card" style={{ scrollSnapAlign: "center", flex: "0 0 88%" }}>
+            <div className="qa2-top"><span aria-hidden="true">👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
             <p className="qa2-q">Hi<br/>My child is 2years 9 months old now. His weight is same as one y...</p>
             <b className="qa2-ans">Expert Answered →</b>
             <div className="qa2-foot"><span>👁 201</span><span>↗ Share</span></div>
-          </div>
-          <div className="qa2-card" style={{ scrollSnapAlign: "center", flex: "0 0 88%" }}>
-            <div className="qa2-top"><span>👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
+          </article>
+          <article className="qa2-card" style={{ scrollSnapAlign: "center", flex: "0 0 88%" }}>
+            <div className="qa2-top"><span aria-hidden="true">👥</span><div><b>Community Question</b><p>1d ago</p></div></div>
             <p className="qa2-q">Hi Dr, I'm 62 years old and What screenings or blood tests are recommended?</p>
             <b className="qa2-ans">Expert Answered →</b>
             <div className="qa2-foot"><span>👁 124</span><span>↗ Share</span></div>
-          </div>
+          </article>
         </div>
 
-        <div className="query-banner">
-          <div className="query-icon"></div>
+        <button type="button" className="query-banner" onClick={() => navigate("/care-ai")}>
+          <div className="query-icon" aria-hidden="true"></div>
           <div className="query-text">
             <p className="query-title">Got a health query? <span className="query-free">Free</span></p>
             <p className="query-sub">Ask and get answers from experts for free</p>
           </div>
-          <div className="query-arrow">›</div>
-        </div>
+          <div className="query-arrow" aria-hidden="true">›</div>
+        </button>
 
         <div className="stats-block">
           <div className="stats-item">
