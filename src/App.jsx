@@ -25,6 +25,7 @@ function Layout() {
   const [location, setLocation] = useState(localStorage.getItem("location") || "Whitefield");
   const { pathname } = useLocation();
   const showNav = ["/", "/in-person", "/video-consult", "/account", "/find-doctors"].includes(pathname);
+
   return (
     <div className="phone-shell" style={{ position: "relative" }}>
       <div className="phone-scroll">
@@ -33,16 +34,17 @@ function Layout() {
       {showNav && <BottomNav />}
 
       {/* Toast INSIDE phone-shell, not outside BrowserRouter */}
-      <ToastContainer
-        position="bottom-center"
-        autoClose={5000}
-        hideProgressBar={false}
-        closeOnClick
-        pauseOnHover
-        theme="light"
-        style={{ position: "absolute" }}
-        toastStyle={{ borderRadius: 16, fontFamily: "Lato", fontSize: 14 }}
-      />
+          <ToastContainer
+      position="bottom-center"
+      autoClose={5000}
+      hideProgressBar
+      closeOnClick
+      pauseOnHover
+      theme="light"
+      newestOnTop
+      role="alert"
+      aria-label="Notifications"
+    />
     </div>
   );
 }
@@ -70,8 +72,8 @@ function App() {
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
-      {/* ToastContainer REMOVED from here - it was outside Layout, so it went to desktop top-right */}
     </BrowserRouter>
   );
 }
+
 export default App;

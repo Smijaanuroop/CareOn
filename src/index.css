@@ -1,14 +1,78 @@
-/* Toast inside phone-shell */
+/* Toast inside phone-shell (WCAG AA compliant) */
 .Toastify__toast-container {
-  width: 380px ;
-  max-width: calc(100% - 16px) ;
-  left: 50% ;
-  transform: translateX(-50%) ;
-  bottom: 84px ;
-  top: auto ;
+  position: fixed;
+  width: 380px;
+  max-width: calc(100% - 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 96px;
+  top: auto;
+  z-index: 9999;
+  padding: 0 12px;
 }
-.Toastify__toast {
+
+.Toastify__toast-container .Toastify__toast {
+  display: flex ;
+  align-items: center ;
+  gap: 8px ;
   border-radius: 16px ;
   font-family: Lato, sans-serif ;
   font-size: 14px ;
+  line-height: 1.4 ;
+  padding: 10px 12px ;
+  min-height: unset ;
+  overflow: hidden ;
+  background: #ffffff ;
+  color: #111827 ;
+  border: 1px solid #4b5563 ;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18) ;
+}
+
+.Toastify__toast-container .Toastify__toast--error {
+  background: #fef2f2 ;
+  color: #7f1d1d ;
+  border-color: #b91c1c ;
+}
+
+.Toastify__toast-container .Toastify__toast--success {
+  background: #f0fdf4 ;
+  color: #14532d ;
+  border-color: #15803d ;
+}
+
+.Toastify__toast-container .Toastify__toast--info {
+  background: #eff6ff ;
+  color: #1e3a8a ;
+  border-color: #25328b ;
+}
+
+.Toastify__toast-container .Toastify__toast-body {
+  flex: 1 1 auto ;
+  min-width: 0 ;
+  margin: 0 ;
+  padding: 0 ;
+}
+
+.Toastify__toast-container .Toastify__close-button {
+  position: static ;
+  align-self: center ;
+  margin-left: 4px ;
+  padding: 4px ;
+  flex-shrink: 0 ;
+  color: currentColor ;
+  opacity: 0.9 ;
+}
+
+.Toastify__toast-container .Toastify__close-button:hover,
+.Toastify__toast-container .Toastify__close-button:focus-visible {
+  opacity: 1 ;
+  outline: 2px solid currentColor ;
+  outline-offset: 2px ;
+  border-radius: 6px ;
+}
+
+/* Optional: keep only if hideProgressBar is false */
+.Toastify__toast-container .Toastify__progress-bar {
+  height: 3px ;
+  border-radius: 0 0 16px 16px ;
 }
