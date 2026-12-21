@@ -40,9 +40,7 @@ export default function Account() {
         <button type="button" className="close-btn" onClick={() => navigate("/")}>✕</button>
       </div>
 
-      <h1 className="sr-only">Account - {user.name}</h1>
-
-      <main id="main-content" tabIndex={-1}>
+        <main id="main-content" tabIndex={-1}>
         <div className="account-header">
           <div className="account-avatar">
             {user.name?.charAt(0)?.toUpperCase() || "S"}

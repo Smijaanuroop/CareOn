@@ -1,14 +1,14 @@
 /* BOTTOM NAV - Container - 390x66, Pill, Fixed Bottom */
 .bottom-nav {
-  position: fixed ;
-  bottom: 44px ;
-  left: 50% ;
-  transform: translateX(-50%) ;
-  width: 390px ;
-  max-width: calc(100% - 16px) ;
-  height: 66px ;
-  display: flex ;
-  flex-direction: row ;
+  position: fixed;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 390px;
+  max-width: calc(100% - 16px);
+  height: 66px;
+  display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   padding: 4px;
@@ -34,9 +34,10 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #64748B;
+  color: #595959;
   flex-shrink: 0;
   padding: 0;
+  font: inherit;
 }
 
 /* SVG ICON - 22x22 */
@@ -46,9 +47,9 @@
   flex-shrink: 0;
 }
 
-/* Emoji Fallback - If you still use emoji */
-.nav-item span:first-child {
-  font-size: 22px;
+/* Emoji Icon - 24px - one class only, used by all 4 tabs */
+.nav-icon {
+  font-size: 24px;
   line-height: 1;
 }
 
@@ -57,7 +58,7 @@
   font-family: 'Lato', sans-serif;
   font-size: 11px;
   font-weight: 600;
-  color: #64748B;
+  color: #595959;
   white-space: nowrap;
   line-height: 1;
 }
@@ -84,6 +85,7 @@
   cursor: pointer;
   flex-shrink: 0;
   padding: 0;
+  font: inherit;
 }
 
 /* CENTER AI - Circle - 56x56, Y -32, Gradient, White Stroke 3 */
@@ -122,8 +124,53 @@
   font-family: 'Lato', sans-serif;
   font-size: 11px;
   font-weight: 600;
-  color: #64748B;
+  color: #595959;
   white-space: nowrap;
   margin-top: 4px;
   line-height: 1;
+}
+/* BOTTOM NAV HOVER - colour + small lift only, no layout shift */
+.nav-item,
+.nav-ai-center-wrap,
+.nav-icon,
+.nav-ai-center {
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Normal tabs - Home / In Person / Video / Account */
+.nav-item:hover {
+  background: #DBEAFE;
+  color: #1E298B;
+}
+.nav-item:hover span:last-child {
+  color: #1E298B;
+}
+.nav-item:hover .nav-icon {
+  transform: scale(1.15);
+}
+
+/* Active tab - already blue, just lift icon a little */
+.nav-item.active:hover {
+  background: #C7DCFB;
+}
+.nav-item.active:hover .nav-icon {
+  transform: scale(1.1);
+}
+
+/* CENTER AI - main hover */
+.nav-ai-center-wrap:hover .nav-ai-center {
+  transform: scale(1.08);
+  box-shadow: 0 10px 20px rgba(29,99,237,0.45);
+}
+.nav-ai-center-wrap:hover .nav-ai-label {
+  color: #1E298B;
+}
+
+/* Keyboard Tab - same as hover, so Tab users see it too */
+.nav-item:focus-visible {
+  background: #DBEAFE;
+  color: #1E298B;
+}
+.nav-ai-center-wrap:focus-visible .nav-ai-center {
+  box-shadow: 0 0 0 3px rgba(29,99,237,0.25), 0 8px 16px rgba(29,99,237,0.35);
 }

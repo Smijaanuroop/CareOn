@@ -81,32 +81,6 @@
   cursor: pointer;
 }
 
-.fd-search {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  background: #E4E7F6;
-  border-radius: 10px;
-  padding: 14px 12px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.fd-search input {
-  border: none;
-  background: transparent;
-  outline: none;
-  width: 100%;
-  font-family: 'Lato';
-  font-weight: 600;
-  font-size: 16px;
-  color: #323136;
-}
-
-.fd-search input::placeholder {
-  color: #595959;
-}
-
 .find-doctors h2 {
   font-family: 'Lato';
   font-weight: 700;
@@ -357,4 +331,48 @@
 .find-doctors :focus-visible {
   outline: 2px solid #25328B;
   outline-offset: 2px;
+}
+
+/* View All + Cards - Hover on laptop, Active on phone - colour ONLY, 1 block only */
+#all-spec {
+  scroll-margin-top: 80px;
+}
+.view-all:hover,
+.view-all:active {
+  background: #F3EFFF;
+  color: #25328B;
+  border-color: #25328B;
+  box-shadow: none;
+  transform: none;
+  text-decoration: none;
+}
+.specialty-card:hover,
+.specialty-card:active,
+.symptom-card:hover,
+.symptom-card:active,
+.surgery-card:hover,
+.surgery-card:active,
+.all-spec-card:hover,
+.all-spec-card:active,
+.category-card:hover,
+.category-card:active {
+  background: #F3EFFF;
+  box-shadow: none;
+  transform: none;
+}
+
+.specialty-card:hover .spec-photo,
+.specialty-card:active .spec-photo,
+.symptom-card:hover .symptom-photo,
+.symptom-card:active .symptom-photo,
+.surgery-card:hover img,
+.surgery-card:active img,
+.all-spec-card:hover .all-spec-photo,
+
+.specialty-card:hover p,
+.symptom-card:hover p,
+.surgery-card:hover p,
+.all-spec-card:hover p {
+  color: #25328B;
+  font-weight: 640;
 }

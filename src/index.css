@@ -145,10 +145,10 @@ textarea:focus-visible,
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation: none !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation: none;
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
 }
 
@@ -235,6 +235,29 @@ textarea:focus-visible,
   font-size: 22px;
 }
 
+/* Global empty state - used by Surgeries / FindDoctors / Appointments */
+.empty-state {
+  text-align: center;
+  padding: 32px 20px;
+  background: #F8FAFC;
+  border-radius: 16px;
+  margin: 16px;
+}
+.empty-state-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+.empty-state-title {
+  margin: 12px 0 6px;
+  color: #202D81;
+  font-weight: 700;
+  font-size: 18px;
+}
+.empty-state-sub {
+  margin: 0;
+  color: #595959;
+  font-size: 14px;
+}
 /* Toast inside phone-shell */
 .Toastify__toast-container {
   position: fixed;
@@ -357,4 +380,129 @@ textarea:focus-visible,
 }
 .btn-secondary:hover {
   background: #F3EFFF;
+}
+
+/* ===== NEW - Added Below, Nothing Above Changed ===== */
+
+/* btn-outline - same as btn-secondary, alias for SurgeryForm */
+/* SurgeryForm uses btn-outline, index.css had only btn-secondary, so button had no style */
+.btn-outline {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  background: #fff;
+  color: #202D81;
+  border: 1px solid #202D81;
+  border-radius: 12px;
+  font-weight: 700;
+  font: inherit;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: #F3EFFF;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Shared topbar + search - FindDoctors + ConsultDoctor + Surgeries */
+/* Use page-topbar instead of fd-topbar / doc-top, so all 3 look same */
+.page-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 8px;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+}
+.page-back {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+.page-topbar-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #060A0D;
+  margin: 0;
+  flex: 1;
+}
+.page-city {
+  font-size: 13px;
+  font-weight: 700;
+  color: #202D81;
+  white-space: nowrap;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #F1F5F9;
+  border-radius: 12px;
+  padding: 0 14px;
+  min-height: 44px;
+}
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  font: inherit;
+  min-height: 44px;
+}
+
+/* Shared tabs + filters - FindDoctors + ConsultDoctor */
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 12px 0 12px;
+}
+.tab {
+  flex: 1;
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  color: #040716;
+  min-height: 44px;
+}
+.tab.active {
+  background: #25328B;
+  color: #FFFFFF;
+  border-color: #25328B;
+}
+.tab small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.filters {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+.filter-pill {
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  font-size: 12px;
+  cursor: pointer;
+  color: #101120;
+  min-height: 44px;
 }

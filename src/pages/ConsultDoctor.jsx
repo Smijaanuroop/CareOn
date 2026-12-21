@@ -92,9 +92,9 @@ export default function ConsultDoctor() {
   };
 
   const scrollToAllSpec = () => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById("all-spec")?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById("all-spec")?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+};
 
   return (
     <div className="find-doctors consult-doctor">
@@ -106,20 +106,18 @@ export default function ConsultDoctor() {
 
       <PromoCarousel slides={videoSlides} />
 
-      <div className="fd-search vc-search">
+      {/* <div className="fd-search vc-search">
         <span>🔍</span>
         <input placeholder="Search Health Problem / Symptoms" readOnly />
       </div>
-      <p className="vc-search-hint">Search symptoms Eg: Cold, cough, fever</p>
+      <p className="vc-search-hint">Search symptoms Eg: Cold, cough, fever</p> */}
 
       {/* 1. MOST SEARCHED - Same as FindDoctors */}
-      <IconGrid title="MOST SEARCHED SPECIALITIES" items={specialties} onSelect={goToVideoSummary} />
+      <IconGrid title="Most searched specialities" items={specialties} onSelect={goToVideoSummary} />
 
-      {/* SAME as FindDoctors Line 158 - Goes DOWN, not to VideoSummary */}
-      <button type="button" className="view-all" onClick={scrollToAllSpec}>View All Specialties ↓</button>
-
-      {/* 2. MOST COMMON SYMPTOMS - Same as FindDoctors - 9 now, not 4 */}
-      <IconGrid title="MOST COMMON SYMPTOMS" items={symptoms} onSelect={goToVideoSummary} />
+        <button type="button" className="view-all" onClick={(e) => { e.stopPropagation(); scrollToAllSpec(); }}>View All Specialties ↓</button>
+      {/* 2. MOST COMMON SYMPTOMS - Same as FindDoctors */}
+      <IconGrid title="Most common symptoms" items={symptoms} onSelect={goToVideoSummary} />
 
       {/* 3. WHAT PATIENTS SAY - Same as FindDoctors */}
       <div className="fd-patients-say">
@@ -133,7 +131,7 @@ export default function ConsultDoctor() {
 
       {/* 4. ALL SPECIALITIES - Same as FindDoctors - 16 */}
       <div id="all-spec">
-        <IconGrid title="ALL SPECIALITIES" items={allSpecialties} onSelect={goToVideoSummary} />
+        <IconGrid title="All specialities" items={allSpecialties} onSelect={goToVideoSummary} />
       </div>
 
       {/* NO Surgeries - Removed as you said */}

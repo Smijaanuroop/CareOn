@@ -97,7 +97,6 @@ export default function Appointments() {
       </div>
 
       <main id="main-content" tabIndex={-1}>
-        <h1 className="sr-only">My Appointments - {appointments.length} appointments</h1>
         <h2 className="appointments-title">My Appointments ({appointments.length})</h2>
         {appointments.map((a) => (
           <article key={getKey(a)} className="appointment-card">

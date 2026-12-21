@@ -1,6 +1,6 @@
 // src/components/PromoCarousel.jsx - DRY: Used in Home + ConsultDoctor
-// Colors come from Home.css on Home page, and from PromoCarousel.css on ConsultDoctor page
-// So DO NOT delete promo styles from Home.css
+// PromoCarousel.css is SINGLE source for ALL carousels - Home + ConsultDoctor
+
 import { useState, useRef, useEffect } from "react";
 import "./PromoCarousel.css";
 
@@ -41,10 +41,14 @@ export default function PromoCarousel({ slides }) {
     if (el) el.dataset.down = "0";
   };
 
+  const goTo = (i) => {
+    setActiveDot(i);
+    sliderRef.current?.scrollTo({ left: i * sliderRef.current.clientWidth, behavior: "smooth" });
+  };
+
   return (
     <>
       <div className="promo-slider" ref={sliderRef}
-        style={{ scrollSnapType: "x mandatory" }}
         onMouseDown={(e) => startDrag(e.pageX)}
         onMouseMove={(e) => moveDrag(e.pageX)}
         onMouseUp={endDrag}
@@ -60,17 +64,17 @@ export default function PromoCarousel({ slides }) {
         {slides.map((s, i) => (
           <div
             key={i}
-            className={`promo-card ${s.className || ""}`}
-            style={{ scrollSnapAlign: "center", flex: "0 0 100%", cursor: s.onClick ? "pointer" : "default" }}
+            className={`promo-card ${s.className || ""} ${s.onClick ? "promo-card-click" : ""}`}
             onClick={s.onClick}
           >
             <div>
               {s.pill && <span className="careon-pill">{s.pill}</span>}
-              <h3 style={{ whiteSpace: "pre-line" }}>{s.title}</h3>
-              {s.sub && <p style={{ whiteSpace: "pre-line" }}>{s.sub}</p>}
+              <h3 className="promo-title">{s.title}</h3>
+              {s.sub && <p className="promo-sub">{s.sub}</p>}
               {s.code && <div className="vc-code">Code: <b>{s.code}</b></div>}
               {s.button && (
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (s.onClick) s.onClick();
@@ -89,12 +93,7 @@ export default function PromoCarousel({ slides }) {
       </div>
       <div className="promo-dots">
         {slides.map((_, i) => (
-          <span key={i} className={activeDot === i ? "dot active" : "dot"}
-            onClick={() => {
-              setActiveDot(i);
-              sliderRef.current?.scrollTo({ left: i * sliderRef.current.clientWidth, behavior: "smooth" });
-            }}
-          ></span>
+          <button key={i} type="button" className={activeDot === i ? "dot active" : "dot"} onClick={() => goTo(i)} />
         ))}
       </div>
     </>

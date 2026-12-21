@@ -1,0 +1,69 @@
+/* src/components/StickyCallBar.css - Only Surgeries page uses this */
+.sticky-call-bar {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: #fff;
+  border-top: 1px solid #E2E8F0;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 50;
+  box-sizing: border-box;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+}
+.sticky-call-text {
+  flex: 1;
+  min-width: 0;
+}
+.sticky-call-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-call-sub {
+  margin: 0;
+  font-size: 12px;
+  color: #595959;
+}
+.sticky-call-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.sticky-call-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+}
+.sticky-call-whatsapp {
+  background: #22C55E;
+}
+.sticky-call-call {
+  background: #202D81;
+  padding: 0 18px;
+}
+.sticky-call-btn:hover {
+  opacity: 0.9;
+}

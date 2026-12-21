@@ -127,11 +127,11 @@ function FindDoctors() {
     navigate(`/find?spec=${encodeURIComponent(spec)}&from=in-person`);
   };
 
-  const scrollToAllSpec = () => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById("all-spec")?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  };
-
+  const scrollToAllSpec = (e) => {
+  e?.currentTarget?.blur();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById("all-spec")?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+};
   return (
     <div className="find-doctors" onContextMenu={(e) => e.preventDefault()}>
       <div className="fd-topbar">
@@ -146,11 +146,7 @@ function FindDoctors() {
         <span>🟡 Learn how to book an appointment</span>
         <span>›</span>
       </div>
-      <div className="fd-search">
-        <span>🔍</span>
-        <input placeholder="Search Symptoms, Specialties" />
-      </div>
-
+      
       <h2>Most searched specialties</h2>
       <div className="specialty-grid">
         {specialties.map((s) => (
@@ -160,7 +156,7 @@ function FindDoctors() {
           </button>
         ))}
       </div>
-      <button type="button" className="view-all" onClick={scrollToAllSpec}>View All Specialties ↓</button>
+      <button type="button" className="view-all" onClick={(e) => { e.stopPropagation(); scrollToAllSpec(); }}>View All Specialties ↓</button>
 
       <div className="surgery-section">
         <h2>Conditions that can be treated through surgeries</h2>

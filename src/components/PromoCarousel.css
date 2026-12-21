@@ -27,3 +27,18 @@
 .promo-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
 .dot { width: 8px; height: 8px; border-radius: 10px; background: #858999; opacity: 0.88; cursor: pointer; transition: all 0.3s; }
 .dot.active { width: 28px; background: #040716; }
+/* Moved from JSX inline - was duplicated in JSX + CSS */
+.promo-card-click {
+  cursor: pointer;
+}
+.promo-title {
+  white-space: pre-line;
+}
+.promo-sub {
+  white-space: pre-line;
+}
+/* Dots are buttons now - remove button default */
+.dot {
+  border: none;
+  padding: 0;
+}
