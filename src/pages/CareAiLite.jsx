@@ -77,7 +77,8 @@ export default function CareAiLite() {
   }, [messages]);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    chatEndRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }, [messages, isStreaming]);
 
   useEffect(() => {
@@ -202,7 +203,7 @@ export default function CareAiLite() {
   return (
     <div className="care-ai-lite-page">
       <div className="care-ai-lite-header">
-        <button onClick={() => navigate(-1)} className="lite-close-btn">✕</button>
+        <button type="button" onClick={() => navigate(-1)} className="close-btn">✕</button>
         <div className="lite-header-title">
           <div
             className="lite-careai-avatar"
@@ -217,7 +218,7 @@ export default function CareAiLite() {
             </span>
           </div>
         </div>
-        <button className="lite-history-btn" onClick={() => setShowHistory(true)}>
+        <button type="button" className="lite-history-btn" onClick={() => setShowHistory(true)}>
           🕒 History
         </button>
       </div>
@@ -242,7 +243,7 @@ export default function CareAiLite() {
         {messages.length === 0 && (
           <div className="lite-suggestions">
             {SUGGESTIONS.map(s => (
-              <button key={s} onClick={() => sendMessage(s)}>{s}</button>
+              <button type="button" key={s} onClick={() => sendMessage(s)}>{s}</button>
             ))}
           </div>
         )}
@@ -251,7 +252,9 @@ export default function CareAiLite() {
 
       <div className="lite-input-area">
         <div className="lite-input-box">
+          <label htmlFor="careai-input" className="sr-only">Type your message to Care AI</label>
           <input
+            id="careai-input"
             value={input}
             disabled={isStreaming}
             onChange={e => setInput(e.target.value)}
@@ -263,7 +266,6 @@ export default function CareAiLite() {
               type="button"
               onClick={stopStreaming}
               className="lite-send-btn"
-              title="Stop generating"
             >
               ■
             </button>
@@ -272,7 +274,6 @@ export default function CareAiLite() {
               type="button"
               onClick={() => sendMessage()}
               className="lite-send-btn"
-              title="Send message"
             >
               ➤
             </button>
@@ -288,7 +289,7 @@ export default function CareAiLite() {
           <div className="lite-history-box">
             <div className="lite-history-header">
               <h3>💬 Chat History</h3>
-              <button className="lite-close-history-btn" onClick={() => setShowHistory(false)}>
+              <button type="button" className="lite-close-history-btn" onClick={() => setShowHistory(false)}>
                 ✕ Close
               </button>
             </div>

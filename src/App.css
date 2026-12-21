@@ -1,13 +1,5 @@
-/* Clean App.css - Fresh Start */
-* {
-  font-family: 'Lato', system-ui, 'Segoe UI', Roboto, sans-serif;
-}
-html, body, #root {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  background: #E4E7F6;
-}
+/* - Phone Frame Only */
+/* Global styles - Lato, .page, focus - live in index.css, NOT here */
 
 .phone-shell {
   width: 412px;
@@ -24,31 +16,33 @@ html, body, #root {
   position: relative;
 }
 
+/* Merged: was written twice, now once */
 .phone-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   background: #FFFFFF;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+
+.phone-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* On Real Phone - Remove Phone Frame, Full Screen */
 @media (max-width: 430px) {
   .phone-shell {
-    width: 100% ;
-    height: 100dvh ;
-    border-radius: 0 ;
-    box-shadow: none ;
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
   }
 }
-/* Phone frame - hide scrollbar, keep scroll */
-.phone-shell .phone-scroll {
-  overflow-y: auto ;
-  overflow-x: hidden ;
-  scrollbar-width: none ;
-  -ms-overflow-style: none ;
-}
-.phone-shell .phone-scroll::-webkit-scrollbar {
-  display: none ;
-  width: 0 ;
-  height: 0 ;
+/*  for smooth scroll on iPhone */
+.phone-scroll {
+  -webkit-overflow-scrolling: touch;
 }

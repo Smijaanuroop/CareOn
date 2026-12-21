@@ -1,0 +1,143 @@
+.account-page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.account-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.account-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #202D81;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.account-user { flex: 1; min-width: 0; }
+.account-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+}
+.account-phone {
+  font-size: 13px;
+  color: #64748B; /* 4.8:1 on white - passes AA */
+  margin: 2px 0 0;
+}
+.account-edit-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #202D81;
+  background: #fff;
+  color: #202D81;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* SHIELD Banner */
+.account-shield {
+  margin-top: 16px;
+  background: #0F2A5A;
+  color: #fff;
+  border-radius: 16px;
+  padding: 16px;
+}
+.account-shield-title { font-weight: 800; }
+.account-shield-sub {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+/* Sections + Rows */
+.account-section {
+  font-size: 13px;
+  font-weight: 800;
+  color: #64748B;
+  margin: 20px 0 0;
+}
+.account-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  min-height: 44px;
+  background: #fff;
+  border: none;
+  border-bottom: 1px solid #F1F5F9;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  box-sizing: border-box;
+}
+.account-row-icon { font-size: 20px; }
+.account-row-label {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0F172A;
+}
+.account-row-arrow { color: #64748B; }
+
+/* Logout + Version */
+.account-logout-btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
+  font-weight: 700;
+  cursor: pointer;
+  font: inherit;
+}
+.account-version {
+  text-align: center;
+  font-size: 12px;
+  color: #64748B;
+  margin: 44px;
+}
+
+/* Hover - colour only, no jump, no size change */
+
+/* Edit button - white -> light blue */
+.account-edit-btn:hover {
+  background: #EEF2FF;
+  color: #202D81;
+  border-color: #202D81;
+}
+
+/* Account rows - In Person + Video + Test Bookings + Settings + all rows - white -> light lavender */
+.account-row:hover {
+  background: #E4E7F6;
+}
+
+/* Logout button - light red -> darker light red */
+.account-logout-btn:hover {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border-color: #FCA5A5;
+}
+
+/* SHIELD banner hover only */
+.account-shield:hover {
+  background: #1B3A6B; /* normal #0F2A5A, hover slightly lighter navy - visible, still dark */
+  cursor: pointer;
+}

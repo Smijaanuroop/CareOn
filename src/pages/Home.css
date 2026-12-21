@@ -1,22 +1,32 @@
-* { box-sizing: border-box; }
-
 .home-page {
   width: 100%;
   max-width: 100%;
-  padding: 12px 16px 90px 16px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  background: #F2F3F9;
+  background: transparent;
 }
-.top { width: 100%; display: flex; align-items: center; gap: 8px; height: 45px; font-size: 20px; font-weight: 600; color: #101120; padding: 0; border: none; background: none; font: inherit; cursor: pointer; text-align: left; }
+
+.home-white-box {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 36px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 600; color: #101120; padding: 0; border: none; background: none; font: inherit; cursor: pointer; text-align: left; }
 
 /* ===== SEARCH ===== */
 .search-row { display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 10px 12px; margin: 12px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
 .search-icon { font-size: 18px; flex-shrink: 0; }
-.home-search-input { flex: 1; border: none; outline: none; font-size: 14px; color: #111; background: transparent; width: 100%; min-width: 0; }
-.home-search-input::placeholder { color: #9CA3AF; font-size: 13px; }
-.search-btn { border: none; background: none; cursor: pointer; font-size: 20px; flex-shrink: 0; }
+.home-search-input { flex: 1; border: none; font-size: 14px; color: #111; background: transparent; width: 100%; min-width: 0; }
+.home-search-input::placeholder { color: #666; font-size: 13px; }
+.search-btn { border: none; background: none; cursor: pointer; font-size: 20px; flex-shrink: 0; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; }
 
 /* ===== CONSULT + QUICK ===== */
 .consult-row { width: 100%; display: flex; gap: 12px; padding: 0; }
@@ -24,19 +34,19 @@
 .consult-card { flex: 1; height: 108px; border: none; border-radius: 16px; padding: 16px; display: flex; position: relative; overflow: hidden; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .consult-card.in-person { background: linear-gradient(135deg, #EFF4F6 13%, #B3DAEF 84%); }
 .consult-card.video { background: linear-gradient(135deg, #EBF1F6 23%, #B1DBF3 100%); }
-.consult-card p { font-size: 14px; font-weight: 600; line-height: 18px; margin: 0; z-index: 2; max-width: 58%; }
+.consult-card p { font-size: 14px; font-weight: 600; line-height: 18px; margin: 0; z-index: 2; max-width: 58%; color: #101120; }
 .consult-img { width: 62px; height: 84px; object-fit: cover; border-radius: 12px; position: absolute; right: 6px; bottom: 0; }
 .quick-item { flex: 1; height: 96px; background: transparent; border: none; padding: 0; display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; cursor: pointer; }
 .quick-content { width: 100%; height: 71px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .quick-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.quick-item p { font-size: 11px; line-height: 14px; font-weight: 500; margin: 0; }
+.quick-item p { font-size: 11px; line-height: 14px; font-weight: 500; margin: 0; color: #101120; }
 
 /* ===== FIND DOCTORS ===== */
 .speciality-section { padding: 0; background: transparent; display: flex; flex-direction: column; gap: 16px; }
 .section-title { font-size: 20px; font-weight: 700; font-family: 'Lato', sans-serif; color: #040716; margin: 0; padding: 0; line-height: 120%; }
 .speciality-white-box { background: #FFFFFF; border-radius: 36px; padding: 16px; margin: 0; display: flex; flex-direction: column; gap: 16px; }
-.tabs { width: 100%; height: 44px; background: rgba(219, 217, 224, 0.7); border-radius: 20px; padding: 4px; display: flex; gap: 8px; }
-.tab { flex: 1; height: 36px; border: none; background: transparent; border-radius: 16px; font-size: 14px; font-weight: 700; color: #101120; opacity: 0.6; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.tabs { width: 100%; min-height: 44px; background: rgba(219, 217, 224, 0.7); border-radius: 20px; padding: 4px; display: flex; gap: 8px; box-sizing: border-box; }
+.tab { flex: 1; min-height: 44px; border: none; background: transparent; border-radius: 16px; font-size: 14px; font-weight: 700; color: #101120; opacity: 0.6; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .tab.active { background: #E4E7F6; color: #040716; opacity: 1; }
 .speciality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .speciality-card { position: relative; width: 100%; height: 120px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(210, 215, 217, 0.75); background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; text-align: center; }
@@ -45,18 +55,29 @@
 
 /* ===== Q&A ===== */
 .qa2-head { display: flex; justify-content: space-between; align-items: center; padding: 0; margin-top: 20px; }
-.qa2-head h3 { font-family: Lato, sans-serif; font-size: 20px; font-weight: 700; color: #010101; margin: 0; }
-.link-btn { border: none; background: none; font-family: Lato, sans-serif; font-size: 16px; font-weight: 600; color: #4EA1C4; cursor: pointer; padding: 0; }
+.qa2-head h2 { font-family: Lato, sans-serif; font-size: 20px; font-weight: 700; color: #010101; margin: 0; }
+.link-btn { border: none; background: none; font-family: Lato, sans-serif; font-size: 16px; font-weight: 600; color: #1E6B8A; cursor: pointer; padding: 8px; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .qa2-scroll { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overscroll-behavior-y: none; touch-action: pan-x; padding: 12px 0; height: 300px; min-height: 300px; background: transparent; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; width: 100%; max-width: 100%; }
 .qa2-scroll::-webkit-scrollbar { display: none; }
-.qa2-card { display: flex; flex-direction: column; width: 88%; min-width: 88%; max-width: 88%; height: 282px; flex-shrink: 0; scroll-snap-align: center; background: #EAF1FF; border: 1px solid #F9FAFE; border-radius: 20px; padding: 16px; }
+.qa2-card { display: flex; flex-direction: column; width: 88%; min-width: 88%; max-width: 88%; height: 282px; flex-shrink: 0; scroll-snap-align: center; background: #EAF1FF; border: 1px solid #F9FAFE; border-radius: 20px; padding: 16px; box-sizing: border-box; }
 .qa2-top { display: flex; gap: 10px; align-items: flex-start; }
 .qa2-top span { font-size: 18px; }
 .qa2-top b { font-family: Lato, sans-serif; font-size: 16px; font-weight: 700; color: #010101; line-height: 120%; display: block; }
-.qa2-top p { font-family: Lato, sans-serif; font-size: 16px; font-weight: 600; color: #7E7E88; line-height: 120%; margin: 2px 0 0; }
+.qa2-top p { font-family: Lato, sans-serif; font-size: 16px; font-weight: 600; color: #595959; line-height: 120%; margin: 2px 0 0; }
 .qa2-q { font-family: Lato, sans-serif; font-size: 20px; font-weight: 700; color: #010101; line-height: 120%; margin: 16px 0 0; width: 100%; height: 102px; overflow: hidden; }
 .qa2-ans { font-family: Lato, sans-serif; font-size: 14px; font-weight: 700; color: #010101; margin-top: 16px; }
-.qa2-foot { display: flex; justify-content: space-between; align-items: center; color: #7E7E88; font-family: Lato, sans-serif; font-size: 14px; font-weight: 600; margin-top: auto; padding-top: 12px; }
+.qa2-foot { display: flex; justify-content: space-between; align-items: center; color: #595959; font-family: Lato, sans-serif; font-size: 14px; font-weight: 600; margin-top: auto; padding-top: 12px; }
+.qa-share-btn {
+  background: none;
+  border: none;
+  color: #25328B;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px;
+  min-height: 44px;
+  min-width: 44px;
+}
 
 /* ===== QUERY BANNER ===== */
 .query-banner { display: flex; align-items: center; gap: 12px; width: 100%; height: 68px; margin: 12px 0 0; padding: 8px 12px 8px 10px; background: #F8FCFF; border: 1px solid #E6F4FF; border-radius: 20px; box-shadow: 0 4px 14px rgba(24,160,218,0.10); font: inherit; color: inherit; text-align: left; cursor: pointer; }
@@ -65,11 +86,11 @@
 .query-icon::after { content: "•••"; position: absolute; right: 0; top: 0; width: 30px; height: 28px; background: #18A0DA; border-radius: 50% 50% 50% 6px; color: #fff; font-size: 12px; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; padding-bottom: 2px; }
 .query-text { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .query-title { font-family: Lato, sans-serif; font-size: 16px; font-weight: 700; color: #010101; line-height: 120%; margin: 0; display: flex; align-items: center; gap: 6px; }
-.query-sub { font-family: Lato, sans-serif; font-size: 12px; font-weight: 700; color: #939499; line-height: 120%; margin: 0; }
+.query-sub { font-family: Lato, sans-serif; font-size: 12px; font-weight: 700; color: #595959; line-height: 120%; margin: 0; }
 .query-free { font-family: Lato, sans-serif; font-size: 11px; font-weight: 700; color: #010101; background: #FFF3A6; padding: 3px 8px; border-radius: 100px; }
 .query-arrow { width: 32px; height: 32px; flex-shrink: 0; background: #18A0DA; color: #fff; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; border-radius: 100px; padding-bottom: 3px; box-shadow: 0 2px 8px rgba(24,160,218,0.35); }
 
-.stats-block { width: 100%; margin: 16px 0 0; padding: 36px 16px 40px; background: #FFFFFF; border: 2px solid #ECECF3; border-radius: 24px; }
+.stats-block { width: 100%; margin: 16px 0 0; padding: 36px 16px 40px; background: #FFFFFF; border: 2px solid #ECECF3; border-radius: 24px; box-sizing: border-box; }
 .stats-item { display: flex; flex-direction: column; align-items: center; margin-bottom: 28px; }
 .stats-item:last-of-type { margin-bottom: 26px; }
 .stats-num { font-family: "Familjen Grotesk", Lato, sans-serif; font-size: 40px; font-weight: 600; color: #000000; line-height: 120%; margin: 0; }
@@ -78,12 +99,62 @@
 .stats-label { font-family: "Familjen Grotesk", Lato, sans-serif; font-size: 16px; font-weight: 600; color: #000000; line-height: 120%; letter-spacing: 2.8px; margin: 6px 0 0; text-transform: uppercase; }
 .stats-logo { width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; font-family: Lato, sans-serif; font-size: 44px; font-weight: 800; color: #25328B; line-height: 1; margin: 40px auto 56px; }
 
+/* FIX - Remove rectangle INSIDE search, keep outer pill ring ONLY */
+.home-search-input:focus,
+.home-search-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.search-row:focus-within {
+  border-color: #1D63ED !important;
+  box-shadow: 0 0 0 2px rgba(29, 99, 237, 0.15) !important;
+}
+
 /* NOTE: Promo styles live in PromoCarousel.css now - DO NOT add them here again */
-/* Accessibility */
-:focus-visible { outline: 2px solid #25328B; outline-offset: 2px; border-radius: 6px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-.skip-link { position: absolute; left: -9999px; background: #25328B; color: #fff; padding: 8px 12px; border-radius: 8px; z-index: 100; }
-.skip-link:focus { left: 12px; top: 12px; }
-@media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* Hover - colour only, no jump, no size change */
+.top:hover {
+  background: #F1F5F9;
+  border-radius: 12px;
+}
+.search-btn:hover {
+  background: #F1F5F9;
+  border-radius: 50%;
+}
+.consult-card:hover {
+  filter: brightness(0.95);
+}
+.quick-item:hover {
+  background: #F1F5F9;
+  border-radius: 16px;
+}
+.quick-item:hover .quick-icon {
+  background: #E4E7F6;
+  border-radius: 50%;
+}
+.tab:hover {
+  background: #E4E7F6;
+  opacity: 1;
+}
+.tab.active:hover {
+  background: #28318C;
+  color: #FFFFFF;
+  opacity: 1;
+}
+.speciality-card:hover {
+  filter: brightness(0.95);
+}
+.link-btn:hover {
+  background: #EEF6FA;
+  color: #125A75;
+  border-radius: 12px;
+}
+.qa-share-btn:hover {
+  background: #E4E7F6;
+  border-radius: 12px;
+}
+.query-banner:hover {
+  background: #EDF7FF;
+  border-color: #BFE6FF;
 }

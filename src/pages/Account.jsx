@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Account.css";
 
 export default function Account() {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("careon_currentUser") || "null");
 
-  // Fix: navigate only in useEffect, never during render
   useEffect(() => {
     if (!user) navigate("/login");
   }, [user, navigate]);
@@ -19,56 +19,76 @@ export default function Account() {
     navigate("/login");
   };
 
-  // Fix 1: row is <button type="button">, not <div onClick>
-  // Fix 4: emoji icons get aria-hidden="true"
   const row = (icon, label, path) => (
-    <button
-      type="button"
-      onClick={() => go(path)}
-      aria-label={`${label} - open`}
-      style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "14px 0", background: "#fff", border: "none", borderBottom: "1px solid #F1F5F9", textAlign: "left", cursor: "pointer" }}
-    >
-      <span aria-hidden="true" style={{ fontSize: 20 }}>{icon}</span>
-      <span style={{ flex: 1, fontSize: 15, fontWeight: 600, color: "#0F172A" }}>{label}</span>
-      <span aria-hidden="true" style={{ color: "#94A3B8" }}>›</span>
+    <button type="button" onClick={() => go(path)} className="account-row">
+      <span className="account-row-icon">{icon}</span>
+      <span className="account-row-label">{label}</span>
+      <span className="account-row-arrow">›</span>
     </button>
   );
 
+  const section = (text) => (
+    <h2 className="account-section">{text}</h2>
+  );
+
   return (
-    <>
-      {/* Fix 5: focus + reduced-motion without a CSS file */}
-      <style>{`
-        .account-page button:focus-visible {
-          outline: 3px solid #1E2A78;
-          outline-offset: 2px;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .account-page * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-        }
-      `}</style>
+    <div className="page account-page">
+      <a href="#main-content" className="skip-link">Skip to content</a>
 
-      <div className="account-page" style={{ padding: 16, paddingBottom: 100, fontFamily: "Lato", background: "#fff", minHeight: "100vh" }}>
-        <h1 style={{ fontSize: 22, fontWeight: 800, color: "#1E2A78", margin: 0 }}>
-          Hi, {user.name || "Smija"}
-        </h1>
-        <p style={{ color: "#64748B", fontSize: 14, margin: "6px 0 20px" }}>{user.phone || ""}</p>
+      <div className="top-actions">
+        <button type="button" className="home-btn" onClick={() => navigate("/")}>← Home</button>
+        <button type="button" className="close-btn" onClick={() => navigate("/")}>✕</button>
+      </div>
 
-        <nav aria-label="Account menu">
-          {row("👤", "My Profile", "/profile")}
-          {row("📅", "My Bookings", "/bookings")}
-          {row("❤️", "Favourites", "/favourites")}
-          {row("⚙️", "Settings", "/settings")}
+      <h1 className="sr-only">Account - {user.name}</h1>
+
+      <main id="main-content" tabIndex={-1}>
+        <div className="account-header">
+          <div className="account-avatar">
+            {user.name?.charAt(0)?.toUpperCase() || "S"}
+          </div>
+          <div className="account-user">
+            <p className="account-name">{user.name}</p>
+            <p className="account-phone">+91 {user.phone}</p>
+          </div>
+          <button type="button" onClick={() => go("/edit-profile")} className="account-edit-btn">EDIT</button>
+        </div>
+
+        <div className="account-shield">
+          <div className="account-shield-title">CareOn SHIELD</div>
+          <div className="account-shield-sub">11 Free Hospital Visits &amp; Unlimited GP Video Consultations</div>
+        </div>
+
+        {section("My History")}
+        <nav>
+          {row("📅", "In Person Appointments", "/appointments")}
+          {row("📹", "Video Consultations", "/video-consultations")}
+          {row("🧪", "Test Bookings", "/test-bookings")}
+          {row("💊", "Medicine Orders", "/medicine-orders")}
+          {row("👨‍⚕️", "My Doctors", "/my-doctors")}
+          {row("📄", "Medical Records", "/medical-records")}
+          {row("💳", "Payments & HealthCash", "/payments")}
         </nav>
 
-        {/* Fix 3: logout is a real button with clear label */}
-        <button
-          type="button"
-          onClick={logout}
-          style={{ width: "100%", marginTop: 24, padding: "14px", borderRadius: 12, border: "1px solid #FECACA", background: "#FEF2F2", color: "#DC2626", fontWeight: 700, cursor: "pointer" }}
-        >
+        {section("Help & Support")}
+        <nav>
+          {row("❓", "Help Center", "/help")}
+          {row("🌐", "Explore CareOn", "/")}
+          {row("🩺", "Are you a doctor?", "/doctor-join")}
+        </nav>
+
+        {section("More")}
+        <nav>
+          {row("⚙️", "Settings", "/settings")}
+          {row("⭐", "Like us? Give us 5 stars", "/rate-us")}
+        </nav>
+
+        <button type="button" onClick={logout} className="account-logout-btn">
           Logout
         </button>
-      </div>
-    </>
+
+        <p className="account-version">CareOn v6.48.10(908)</p>
+      </main>
+    </div>
   );
 }
