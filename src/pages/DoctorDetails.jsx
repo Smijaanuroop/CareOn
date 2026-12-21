@@ -11,7 +11,7 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
   const [searchParams] = useSearchParams();
   const [doctor, setDoctor] = useState(null);
   const [error, setError] = useState("");
-  //Start with clinic, not video. 
+  //Start with clinic, not video.
   const [mode, setMode] = useState("clinic");
   const [selectedSlot, setSelectedSlot] = useState("");
   const [currentLocation, setCurrentLocation] = useState(
@@ -149,7 +149,7 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
     }
   };
 
-  if (error) return <div style={{ padding: "20px" }}><p style={{ color: "red" }}>{error}</p><button onClick={goBack}>← Go Back</button></div>;
+  if (error) return <div style={{ padding: "20px" }}><p style={{ color: "red" }}>{error}</p><button type="button" onClick={goBack}>← Go Back</button></div>;
   if (!doctor) return <p style={{ padding: "20px" }}>Loading doctor details...</p>;
 
   // Ignore doctordetails.js video slots/fees if doctors.js says video: false
@@ -169,9 +169,9 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
   return (
     <div className="details-page">
       <div className="details-top">
-        <span className="details-back" onClick={goBack}>←</span>
+        <button type="button" className="details-back" onClick={goBack}>←</button>
         <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "12px" }}>
-          <span className="share-btn" onClick={handleShare}>↗ Share</span>
+          <button type="button" className="share-btn" onClick={handleShare}>↗ Share</button>
           <span>⭐</span>
         </span>
       </div>
@@ -186,6 +186,7 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
           <div className="clinic-pills">
             {doctor.clinics.map((c) => (
               <button
+                type="button"
                 key={c.area}
                 className={c.area === currentLocation ? "clinic-pill active" : "clinic-pill"}
                 onClick={() => handleClinicChange(c.area)}
@@ -210,13 +211,13 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
       {/* FIX 4: Toggle only if BOTH, single label if ONLY ONE */}
       {hasBoth ? (
         <div className="details-toggle">
-          <button className={mode === "clinic" ? "active" : ""} onClick={() => { setMode("clinic"); setSelectedSlot(""); }}>🏥 Clinic Visit</button>
-          <button className={mode === "video" ? "active-video" : ""} onClick={() => { setMode("video"); setSelectedSlot(""); }}>📹 Video Consult</button>
+          <button type="button" className={mode === "clinic" ? "active" : ""} onClick={() => { setMode("clinic"); setSelectedSlot(""); }}>🏥 Clinic Visit</button>
+          <button type="button" className={mode === "video" ? "active-video" : ""} onClick={() => { setMode("video"); setSelectedSlot(""); }}>📹 Video Consult</button>
         </div>
       ) : (
         <div className="details-toggle">
-          {hasClinic && <button className="active">🏥 Clinic Visit</button>}
-          {hasVideo && <button className="active-video">📹 Video Consult</button>}
+          {hasClinic && <button type="button" className="active">🏥 Clinic Visit</button>}
+          {hasVideo && <button type="button" className="active-video">📹 Video Consult</button>}
         </div>
       )}
 
@@ -230,7 +231,7 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
         </div>
         <div className="slots">
           {slots.map((s, i) => (
-            <button key={i} className={selectedSlot === s ? "slot active" : "slot"} onClick={() => setSelectedSlot(s)}>{s}</button>
+            <button type="button" key={i} className={selectedSlot === s ? "slot active" : "slot"} onClick={() => setSelectedSlot(s)}>{s}</button>
           ))}
         </div>
         {slots.length === 0 && <p>No slots available for {mode}. Try other mode.</p>}
@@ -259,7 +260,7 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
         <p><b>Timings</b></p>
         <p>Sat: {doctor.timings?.sat}</p>
         <p>Sun: {doctor.timings?.sun}</p>
-        <div className="clinic-btns"><button>📞 Contact Clinic</button><button>📍 Get Directions</button></div>
+        <div className="clinic-btns"><button type="button">📞 Contact Clinic</button><button type="button">📍 Get Directions</button></div>
       </div>
 
       <h3>About The Doctor</h3>
@@ -272,7 +273,7 @@ export default function DoctorDetails({ location = "Whitefield", setLocation }) 
       <p className="report">Report an issue 🚩</p>
 
       <div className="details-bottom">
-        <button className="consult-now" onClick={handleBook}>
+        <button type="button" className="consult-now" onClick={handleBook}>
           {mode === "video" ? "Consult Now" : "Book Clinic Visit"}
         </button>
       </div>

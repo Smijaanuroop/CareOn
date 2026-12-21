@@ -32,7 +32,6 @@ html, body, #root {
 /* Global - One place only, applies to ALL pages */
 button:focus-visible,
 a:focus-visible,
-[role="button"]:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -67,7 +66,7 @@ textarea:focus-visible,
   gap: 6px;
   box-sizing: border-box;
 }
-                 
+
 .home-btn:active { transform: none; background: #E9E0FF; }
 .home-btn:focus-visible {
   outline: 3px solid #1E2A78;
@@ -100,6 +99,50 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
+/* Global form - Login / Register / OTP / Book - one place only */
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #101120;
+  margin: 16px 0 6px;
+}
+.form-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #CBD5E1;
+  font: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+}
+.btn-primary {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  background: #202D81;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font: inherit;
+  cursor: pointer;
+}
+.btn-secondary {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  background: #fff;
+  color: #202D81;
+  border: 1px solid #202D81;
+  border-radius: 12px;
+  font-weight: 700;
+  font: inherit;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -107,18 +150,6 @@ textarea:focus-visible,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 .text-muted {
@@ -143,6 +174,65 @@ textarea:focus-visible,
   top: 16px;
   outline: 3px solid #fff;
   outline-offset: 2px;
+}
+/* Global empty / not-found - 404 / No results - one place only */
+.empty-page {
+  text-align: center;
+  padding-top: 32px;
+}
+.empty-404 {
+  font-size: 72px;
+  line-height: 1;
+  color: #202D81;
+  margin: 0;
+}
+.empty-img {
+  width: 100%;
+  max-width: 280px;
+  margin: 20px auto;
+  display: block;
+}
+.empty-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* Global treatments grid - Surgeries / Specialities - one place only */
+.treat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.treat-card {
+  text-align: center;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 12px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+.treat-card p {
+  font-size: 11px;
+  margin: 8px 0 0;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 26px;
+  color: #101120;
+}
+.section-title {
+  color: #202D81;
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.page-title {
+  color: #202D81;
+  margin: 0 0 6px;
+  font-size: 22px;
 }
 
 /* Toast inside phone-shell */
@@ -228,7 +318,7 @@ textarea:focus-visible,
   border-radius: 0 0 16px 16px;
 }
 
-/* ✅ GLOBAL HOVER - ONE place only, all pages use this, no hover in other files */
+/* GLOBAL HOVER - ONE place only, all pages use this, no hover in other files */
 /* Colour only - never transform / shadow / padding / border-width, so no ghost */
 
 .home-btn:hover, .home-btn-light:hover {
@@ -262,5 +352,9 @@ textarea:focus-visible,
 .consult-card:hover, .speciality-card:hover, .appointment-card:hover {
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
-
-
+.btn-primary:hover {
+  background: #1A256E;
+}
+.btn-secondary:hover {
+  background: #F3EFFF;
+}

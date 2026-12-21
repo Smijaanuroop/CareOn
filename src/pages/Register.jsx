@@ -8,7 +8,8 @@ export default function Register() {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
 
-  const register = () => {
+  const register = (e) => {
+    e.preventDefault();
     if (!name.trim() || phone.length < 10 || password.length < 4) {
       toast.error("Enter name, 10-digit phone, 4+ digit password"); return;
     }
@@ -23,13 +24,40 @@ export default function Register() {
   };
 
   return (
-    <div style={{ padding: 16, fontFamily: "Lato" }}>
-      <h2 style={{ color: "#202D81" }}>Create Account</h2>
-      <input value={name} onChange={e => setName(e.target.value)} placeholder="Full Name" style={{ width: "100%", minHeight: 44, marginTop: 12, padding: "0 14px", borderRadius: 12, border: "1px solid #CBD5E1" }} />
-      <input value={phone} onChange={e => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="Phone" inputMode="numeric" style={{ width: "100%", minHeight: 44, marginTop: 12, padding: "0 14px", borderRadius: 12, border: "1px solid #CBD5E1" }} />
-      <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password - 4+ digits" style={{ width: "100%", minHeight: 44, marginTop: 12, padding: "0 14px", borderRadius: 12, border: "1px solid #CBD5E1" }} />
-      <button onClick={register} style={{ width: "100%", minHeight: 44, marginTop: 16, background: "#202D81", color: "#fff", border: "none", borderRadius: 12, fontWeight: 700 }}>Register</button>
-      <button onClick={() => navigate("/login")} style={{ width: "100%", minHeight: 44, marginTop: 10, background: "#fff", color: "#202D81", border: "1px solid #202D81", borderRadius: 12, fontWeight: 700 }}>Already have account? Login</button>
-    </div>
+    <form className="page" onSubmit={register}>
+      <h2 style={{ color: "#202D81", margin: 0 }}>Create Account</h2>
+
+      <label className="form-label" htmlFor="register-name">Full Name</label>
+      <input
+        id="register-name"
+        className="form-input"
+        value={name}
+        onChange={e => setName(e.target.value)}
+        autoComplete="name"
+      />
+
+      <label className="form-label" htmlFor="register-phone">Phone</label>
+      <input
+        id="register-phone"
+        className="form-input"
+        value={phone}
+        onChange={e => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+        inputMode="numeric"
+        autoComplete="tel"
+      />
+
+      <label className="form-label" htmlFor="register-password">Password - 4+ digits</label>
+      <input
+        id="register-password"
+        className="form-input"
+        type="password"
+        value={password}
+        onChange={e => setPassword(e.target.value)}
+        autoComplete="new-password"
+      />
+
+      <button type="submit" className="btn-primary">Register</button>
+      <button type="button" className="btn-secondary" onClick={() => navigate("/login")}>Already have account? Login</button>
+    </form>
   );
 }

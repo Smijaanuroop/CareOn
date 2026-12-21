@@ -36,6 +36,11 @@
   cursor: pointer;
   padding: 4px 8px 4px 0;
   line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .fd-top-title {
@@ -60,6 +65,8 @@
   max-width: 140px;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-height: 44px;
+  min-width: 44px;
 }
 
 .learn-banner {
@@ -97,7 +104,7 @@
 }
 
 .fd-search input::placeholder {
-  color: #858999;
+  color: #595959;
 }
 
 .find-doctors h2 {
@@ -114,7 +121,7 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 21px;
-  color: rgba(0, 0, 0, 0.6);
+  color: #595959;
   margin: -8px 0 14px;
 }
 
@@ -134,7 +141,7 @@
   gap: 12px;
 }
 
-/* Cards - Icons */
+/* Cards - Icons - Now <button>, so button reset added */
 .specialty-card,
 .symptom-card,
 .all-spec-card,
@@ -152,6 +159,10 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
 }
 
 .specialty-card p,
@@ -190,6 +201,7 @@
   width: 100%;
   max-width: 342px;
   height: 50px;
+  min-height: 44px;
   margin: 16px auto 0;
   display: flex;
   align-items: center;
@@ -220,6 +232,9 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  border: none;
+  font: inherit;
+  color: inherit;
 }
 
 .category-photo {
@@ -243,7 +258,7 @@
   font-weight: 400;
   font-size: 13px;
   line-height: 18px;
-  color: rgba(0, 0, 0, 0.6);
+  color: #595959;
   margin: 6px 0 0;
 }
 
@@ -281,10 +296,15 @@
   top: 12px;
   border: 0;
   background: #F2F3F9;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cat-sub-list button {
@@ -300,6 +320,8 @@
   font-size: 15px;
   cursor: pointer;
   text-align: left;
+  min-height: 44px;
+  align-items: center;
 }
 
 .review-card {
@@ -319,7 +341,7 @@
   font-family: 'Lato';
   font-weight: 400;
   font-size: 13px;
-  color: #858999;
+  color: #595959;
 }
 
 .review-card p {
@@ -329,4 +351,10 @@
   line-height: 22px;
   color: #101120;
   margin: 10px 0;
+}
+
+/* Focus - same as Home + CareAi + DoctorDetails */
+.find-doctors :focus-visible {
+  outline: 2px solid #25328B;
+  outline-offset: 2px;
 }

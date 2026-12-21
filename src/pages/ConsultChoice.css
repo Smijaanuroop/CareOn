@@ -14,8 +14,10 @@
 }
 
 .consult-back {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   background: #FFFFFF;
   border: 1px solid #E5E7EB;
   border-radius: 50%;
@@ -27,6 +29,7 @@
   cursor: pointer;
   margin-bottom: 16px;
   color: #040716;
+  padding: 0;
 }
 
 .consult-title {
@@ -50,6 +53,11 @@
   box-sizing: border-box;
   height: auto;
   overflow: visible;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
 }
 .consult-card b {
   font-size: 18px;
@@ -103,16 +111,28 @@
 
 .consult-arrow {
   font-size: 28px;
-  color: #858999;
+  color: #595959;
   margin-left: auto;
   align-self: center;
 }
 
 .consult-footer {
-  margin-top: auto; 
+  margin-top: auto;
   padding-top: 12px;
   padding-bottom: 8px;
   text-align: center;
   font-size: 12px;
-  color: #858999;
+  color: #595959;
+}
+
+/* Hover - colour only, no jump */
+.consult-back:hover {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+}
+.blue-card:hover {
+  background: #D9EEFA;
+}
+.purple-card:hover {
+  background: #E4D9FF;
 }

@@ -1,43 +1,80 @@
 .doc-page { background: #F2F3F8; min-height: 100vh; padding-bottom: 20px; font-family: 'Lato', sans-serif; }
 .doc-top { background: #FFFFFF; padding: 16px; display: flex; gap: 12px; align-items: center; font-size: 16px; position: sticky; top: 0; z-index: 10; color: #040716; font-family: 'Familjen Grotesk', 'Lato', sans-serif; }
-.doc-top span { font-size: 22px; }
+.doc-back {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #040716;
+  padding: 0;
+  font: inherit;
+  flex-shrink: 0;
+}
 
 .doc-tabs { display: flex; gap: 8px; padding: 12px 12px 0 12px; }
-.tab { flex: 1; padding: 12px 8px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer; color: #040716; font-family: 'Lato', sans-serif; }
+.tab { flex: 1; padding: 12px 8px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer; color: #040716; font-family: 'Lato', sans-serif; min-height: 44px; }
 .tab.active { background: #25328B; color: #FFFFFF; border-color: #25328B; }
 .tab small { display: block; font-size: 10px; font-weight: 400; margin-top: 2px; }
 
 .doc-filters { display: flex; gap: 8px; padding: 12px; overflow-x: auto; }
-.doc-filters button { white-space: nowrap; padding: 8px 12px; border-radius: 20px; border: 1px solid #E5E7EB; background: #FFFFFF; font-size: 12px; cursor: pointer; color: #101120; font-family: 'Lato', sans-serif; }
+.doc-filters button { white-space: nowrap; padding: 8px 12px; border-radius: 20px; border: 1px solid #E5E7EB; background: #FFFFFF; font-size: 12px; cursor: pointer; color: #101120; font-family: 'Lato', sans-serif; min-height: 44px; }
 
 .doc-ad { background: #FFFFFF; border-radius: 12px; margin: 0 12px 12px 12px; padding: 16px; position: relative; border: 1px solid #E5E7EB; }
-.doc-ad p { margin: 4px 0; font-size: 13px; color: #858999; }
+.doc-ad p { margin: 4px 0; font-size: 13px; color: #595959; }
 .doc-ad-btns { display: flex; gap: 8px; margin-top: 12px; }
-.doc-ad-btns button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #25328B; background: #FFFFFF; color: #25328B; font-weight: 700; cursor: pointer; font-family: 'Lato', sans-serif; }
+.doc-ad-btns button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #25328B; background: #FFFFFF; color: #25328B; font-weight: 700; cursor: pointer; font-family: 'Lato', sans-serif; min-height: 44px; }
 .ad-badge { position: absolute; top: 12px; right: 12px; background: #F3F4F6; font-size: 10px; padding: 3px 6px; border-radius: 4px; color: #040716; }
 
 .doc-card { background: #FFFFFF; border-radius: 12px; margin: 0 12px 12px 12px; padding: 16px; border: 1px solid #E5E7EB; }
 .doc-card b { font-size: 15px; color: #040716; font-family: 'Familjen Grotesk', 'Lato', sans-serif; }
-.doc-card p { margin: 4px 0; font-size: 13px; color: #858999; }
+.doc-card p { margin: 4px 0; font-size: 13px; color: #595959; }
 .doc-stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; margin: 8px 0; }
 .doc-stats span { background: #F2F3F8; padding: 4px 8px; border-radius: 20px; color: #101120; }
 .assured { display: inline-block; background: #EAFAF2; color: #1A7F4B; font-size: 11px; font-weight: 700; padding: 5px 8px; border-radius: 20px; margin: 6px 0; }
-.assured small { font-weight: 400; color: #858999; margin-left: 4px; }
+.assured small { font-weight: 400; color: #595959; margin-left: 4px; }
 .hospital { font-weight: 700; color: #040716 !important; }
-.view-slots { color: #25328B; font-weight: 700; cursor: pointer; }
+.view-slots {
+  color: #25328B;
+  font-weight: 700;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+}
 .next { color: #1A7F4B; font-weight: 600; }
 
 .doc-btns { display: flex; gap: 8px; margin-top: 12px; }
-.doc-btns button { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #25328B; background: #FFFFFF; color: #25328B; font-weight: 700; cursor: pointer; font-family: 'Lato', sans-serif; }
+.doc-btns button { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #25328B; background: #FFFFFF; color: #25328B; font-weight: 700; cursor: pointer; font-family: 'Lato', sans-serif; min-height: 44px; }
 
 /* Primary - Only 1 Time Now - Works For Both Ad + Doctor Cards */
 .primary { background: #25328B !important; color: #FFFFFF !important; border: none !important; }
 
 .instant-title { padding: 12px 12px 4px 12px; font-weight: 800; font-size: 14px; color: #040716; font-family: 'Familjen Grotesk', 'Lato', sans-serif; }
-.instant-title small { display: block; font-weight: 400; color: #858999; font-size: 12px; margin-top: 2px; font-family: 'Lato', sans-serif; }
+.instant-title small { display: block; font-weight: 400; color: #595959; font-size: 12px; margin-top: 2px; font-family: 'Lato', sans-serif; }
 .online { color: #1A7F4B; font-weight: 700; }
 
-.consult-now { width: 100%; margin-top: 12px; padding: 12px; border-radius: 12px; border: none; background: #25328B; color: #FFFFFF; font-weight: 700; cursor: pointer; position: static; font-family: 'Lato', sans-serif; }
+.consult-now { width: 100%; margin-top: 12px; padding: 12px; border-radius: 12px; border: none; background: #25328B; color: #FFFFFF; font-weight: 700; cursor: pointer; position: static; font-family: 'Lato', sans-serif; min-height: 44px; }
 .no-results { background: #F2F3F9; border-radius: 12px; padding: 16px; text-align: center; }
 .no-results p { margin: 4px 0; font-size: 15px; }
-.no-results button { margin-top: 10px; background: #1E1B4B; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+.no-results button { margin-top: 10px; background: #1E1B4B; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; min-height: 44px; }
+
+/* Focus - same as Home + CareAi + DoctorDetails */
+.doc-page :focus-visible {
+  outline: 2px solid #25328B;
+  outline-offset: 2px;
+}

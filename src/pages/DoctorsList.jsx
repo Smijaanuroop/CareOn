@@ -18,22 +18,22 @@ export default function DoctorsList() {
   return (
     <div className="doc-page">
       <div className="doc-top">
-        <span onClick={() => {
+        <button type="button" className="doc-back" onClick={() => {
           if (from === "in-person") navigate("/in-person");
           else navigate(`/consult?spec=${encodeURIComponent(spec)}`);
-        }} style={{ cursor: "pointer" }}>←</span>
+        }}>←</button>
         <b>Doctors for {spec} in {location || "Bangalore"}</b>
       </div>
 
       <div className="doc-tabs">
-        <button className={mode === "physical" ? "tab active" : "tab"} onClick={() => setMode("physical")}>🏠 Physical Appointment</button>
-        <button className={mode === "video" ? "tab active" : "tab"} onClick={() => setMode("video")}>🎥 Video Consult <small>+ Connect Instantly!</small></button>
+        <button type="button" className={mode === "physical" ? "tab active" : "tab"} onClick={() => setMode("physical")}>🏠 Physical Appointment</button>
+        <button type="button" className={mode === "video" ? "tab active" : "tab"} onClick={() => setMode("video")}>🎥 Video Consult <small>+ Connect Instantly!</small></button>
       </div>
 
       <div className="doc-filters">
-        <button>☰ Filters</button>
-        <button>{mode === "physical" ? "Female Doctor" : "Now or Later"}</button>
-        <button>{mode === "physical" ? "20+ Patient Stories" : "Available Today"}</button>
+        <button type="button">☰ Filters</button>
+        <button type="button">{mode === "physical" ? "Female Doctor" : "Now or Later"}</button>
+        <button type="button">{mode === "physical" ? "20+ Patient Stories" : "Available Today"}</button>
       </div>
 
       {mode === "physical" ? (
@@ -45,8 +45,8 @@ export default function DoctorsList() {
             <p>▲ {ad.rating} • {ad.stories}</p>
             <p>{ad.area} • {ad.fees}</p>
             <div className="doc-ad-btns">
-            <button onClick={(e) => { e.stopPropagation(); navigate(`/doctor/clinic`, { state: { clinic: ad } }); }}>View Profile</button>
-            <button className="primary" onClick={(e) => { e.stopPropagation(); navigate(`/book-appointment`, { state: { clinic: ad.name, spec: ad.spec, fees: ad.fees } }); }}>Book Clinic Visit</button>
+            <button type="button" onClick={(e) => { e.stopPropagation(); navigate(`/doctor/clinic`, { state: { clinic: ad } }); }}>View Profile</button>
+            <button type="button" className="primary" onClick={(e) => { e.stopPropagation(); navigate(`/book-appointment`, { state: { clinic: ad.name, spec: ad.spec, fees: ad.fees } }); }}>Book Clinic Visit</button>
             </div>
             <span className="ad-badge">AD</span>
           </div>
@@ -58,7 +58,7 @@ export default function DoctorsList() {
               </div>
             )}
           {physicalDoctors.map((d) => (
-            <div className="doc-card" key={d.id} onClick={() => navigate(`/doctor/${d.id}`)} style={{ cursor: "pointer" }}>
+            <div className="doc-card" key={d.id}>
               <b>{d.name}</b>
               <p>{d.spec}</p>
               <p>{d.exp} Years Experience</p>
@@ -72,12 +72,12 @@ export default function DoctorsList() {
               <p>{d.area}, {d.city}</p>
               <p style={{ display: "flex", justifyContent: "space-between" }}>
                 <span>₹{d.feesPhysical} Consultation Fees</span>
-                <span className="view-slots">View Slots →</span>
+                <button type="button" className="view-slots" onClick={() => navigate(`/doctor/${d.id}`)}>View Slots →</button>
               </p>
               {d.nextAvailable && <p className="next">🕒 {d.nextAvailable}</p>}
               <div className="doc-btns">
-                <button onClick={(e) => e.stopPropagation()}>📞 Call Hospital</button>
-                <button className="primary" onClick={(e) => { e.stopPropagation(); navigate(`/doctor/${d.id}`); }}>Book Hospital Visit</button>
+                <button type="button" onClick={(e) => e.stopPropagation()}>📞 Call Hospital</button>
+                <button type="button" className="primary" onClick={(e) => { e.stopPropagation(); navigate(`/doctor/${d.id}`); }}>Book Hospital Visit</button>
               </div>
             </div>
           ))}
@@ -88,7 +88,7 @@ export default function DoctorsList() {
           {videoDoctors.length === 0 && <p style={{ padding: 16 }}>No video doctors found for {spec}</p>}
 
           {videoDoctors.map((d) => (
-            <div className="doc-card" key={d.id} onClick={() => navigate(`/doctor/${d.id}`)} style={{ cursor: "pointer" }}>
+            <div className="doc-card" key={d.id}>
               <b>{d.name}</b>
               <p>{d.spec}</p>
               <p>{d.exp} Years Experience</p>
@@ -97,7 +97,7 @@ export default function DoctorsList() {
               <p>👥 {d.patients} Patients Treated</p>
               <p>₹{d.feesVideo} Video Fees • {d.nextAvailable}</p>
               <p>{(d.languages || []).join(", ")}</p>
-              <button className="consult-now" onClick={(e) => { e.stopPropagation(); navigate(`/doctor/${d.id}`); }}>Book Video Consult</button>
+              <button type="button" className="consult-now" onClick={(e) => { e.stopPropagation(); navigate(`/doctor/${d.id}`); }}>Book Video Consult</button>
             </div>
           ))}
         </div>

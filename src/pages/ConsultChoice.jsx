@@ -8,13 +8,13 @@ export default function ConsultChoice() {
 
   return (
     <div className="consult-page">
-      <span className="consult-back" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>←</span>
+      <button type="button" className="consult-back" onClick={() => navigate("/")}>←</button>
 
       <h1 className="consult-title">
         How would you like to consult your {spec}?
       </h1>
 
-      <div className="consult-card blue-card" onClick={() => navigate(`/find?spec=${encodeURIComponent(spec)}&type=clinic`)} style={{ cursor: "pointer" }}>
+      <button type="button" className="consult-card blue-card" onClick={() => navigate(`/find?spec=${encodeURIComponent(spec)}&type=clinic`)}>
         <div className="consult-icon">🏥</div>
         <div>
           <b>Book In-clinic Appointment</b>
@@ -22,8 +22,8 @@ export default function ConsultChoice() {
           <span className="consult-badge">📍 120+ clinics nearby • Today slots</span>
         </div>
         <span className="consult-arrow">›</span>
-      </div>
-      <div className="consult-card purple-card" onClick={() => navigate(`/video-summary?spec=${encodeURIComponent(spec)}&from=consult-choice`)} style={{ cursor: "pointer" }}>
+      </button>
+      <button type="button" className="consult-card purple-card" onClick={() => navigate(`/video-summary?spec=${encodeURIComponent(spec)}&from=consult-choice`)}>
         <div className="consult-icon">📹</div>
         <div>
           <b>Video Consultation</b>
@@ -31,7 +31,7 @@ export default function ConsultChoice() {
           <span className="consult-badge">⚡ Starts at ₹299 • Available in 15 mins</span>
         </div>
         <span className="consult-arrow">›</span>
-      </div>
+      </button>
 
       <p className="consult-footer">100% Verified Specialists • Instant Confirmation</p>
     </div>

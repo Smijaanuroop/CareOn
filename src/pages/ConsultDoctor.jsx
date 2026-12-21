@@ -91,12 +91,17 @@ export default function ConsultDoctor() {
     navigate(`/video-summary?spec=${encodeURIComponent(spec)}&from=video`);
   };
 
+  const scrollToAllSpec = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById("all-spec")?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  };
+
   return (
     <div className="find-doctors consult-doctor">
       <div className="fd-topbar">
-        <button className="fd-back" onClick={() => navigate("/")}>←</button>
+        <button type="button" className="fd-back" onClick={() => navigate("/")}>←</button>
         <span className="fd-top-title">Consult a doctor</span>
-        <button className="fd-location" onClick={() => navigate("/help")}>HELP</button>
+        <button type="button" className="fd-location" onClick={() => navigate("/help")}>HELP</button>
       </div>
 
       <PromoCarousel slides={videoSlides} />
@@ -111,7 +116,7 @@ export default function ConsultDoctor() {
       <IconGrid title="MOST SEARCHED SPECIALITIES" items={specialties} onSelect={goToVideoSummary} />
 
       {/* SAME as FindDoctors Line 158 - Goes DOWN, not to VideoSummary */}
-      <p className="view-all" onClick={() => document.getElementById("all-spec").scrollIntoView({ behavior: "smooth" })}>View All Specialties ↓</p>
+      <button type="button" className="view-all" onClick={scrollToAllSpec}>View All Specialties ↓</button>
 
       {/* 2. MOST COMMON SYMPTOMS - Same as FindDoctors - 9 now, not 4 */}
       <IconGrid title="MOST COMMON SYMPTOMS" items={symptoms} onSelect={goToVideoSummary} />

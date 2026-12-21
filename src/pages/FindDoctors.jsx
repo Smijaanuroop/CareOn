@@ -127,12 +127,17 @@ function FindDoctors() {
     navigate(`/find?spec=${encodeURIComponent(spec)}&from=in-person`);
   };
 
+  const scrollToAllSpec = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById("all-spec")?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  };
+
   return (
     <div className="find-doctors" onContextMenu={(e) => e.preventDefault()}>
       <div className="fd-topbar">
-        <button className="fd-back" onClick={() => navigate("/")}>←</button>
+        <button type="button" className="fd-back" onClick={() => navigate("/")}>←</button>
         <span className="fd-top-title">Find Doctors</span>
-        <button className="fd-location" onClick={() => navigate("/location", { state: { returnTo: window.location.pathname + window.location.search } })}>
+        <button type="button" className="fd-location" onClick={() => navigate("/location", { state: { returnTo: window.location.pathname + window.location.search } })}>
          {location || "Bangalore"} ∨
         </button>
       </div>
@@ -149,23 +154,23 @@ function FindDoctors() {
       <h2>Most searched specialties</h2>
       <div className="specialty-grid">
         {specialties.map((s) => (
-          <div key={s.name} className="specialty-card" onClick={() => goToDoctors(s.name)}>
+          <button type="button" key={s.name} className="specialty-card" onClick={() => goToDoctors(s.name)}>
             <img src={s.img} alt={s.name} className="spec-photo" />
             <p>{s.name}</p>
-          </div>
+          </button>
         ))}
       </div>
-      <p className="view-all" onClick={() => document.getElementById("all-spec").scrollIntoView({ behavior: "smooth" })}>View All Specialties ↓</p>
+      <button type="button" className="view-all" onClick={scrollToAllSpec}>View All Specialties ↓</button>
 
       <div className="surgery-section">
         <h2>Conditions that can be treated through surgeries</h2>
         <p>Find top surgeons near you for your surgical procedure</p>
         <div className="surgery-grid">
           {surgeries.map((item, i) => (
-            <div className="surgery-card" key={i} onClick={() => goToDoctors(item.name)}>
+            <button type="button" className="surgery-card" key={i} onClick={() => goToDoctors(item.name)}>
               <img src={item.img} alt={item.name} />
               <p>{item.name}</p>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -173,33 +178,33 @@ function FindDoctors() {
       <h2>Most common symptoms</h2>
       <div className="symptom-grid">
         {symptoms.map((s) => (
-          <div key={s.name} className="symptom-card" onClick={() => goToDoctors(s.name)}>
+          <button type="button" key={s.name} className="symptom-card" onClick={() => goToDoctors(s.name)}>
             <img src={s.img} alt={s.name} className="symptom-photo" />
             <p>{s.name}</p>
-          </div>
+          </button>
         ))}
       </div>
 
       <h2>Categories</h2>
       <div className="category-grid">
         {categories.map((c) => (
-          <div key={c.title} className="category-card" onClick={() => setSelectedCat(c)}>
+          <button type="button" key={c.title} className="category-card" onClick={() => setSelectedCat(c)}>
             <img src={c.img} alt={c.title} className="category-photo" />
             <b>{c.title}</b>
             <p>{c.desc}</p>
-          </div>
+          </button>
         ))}
       </div>
 
       {selectedCat && (
         <div className="cat-popup-overlay" onClick={() => setSelectedCat(null)}>
           <div className="cat-popup" onClick={(e) => e.stopPropagation()}>
-            <button className="cat-close" onClick={() => setSelectedCat(null)}>✕</button>
+            <button type="button" className="cat-close" onClick={() => setSelectedCat(null)}>✕</button>
             <h3>{selectedCat.title}</h3>
             <p>{selectedCat.desc}</p>
             <div className="cat-sub-list">
               {selectedCat.subs.map((sub) => (
-                <button key={sub} onClick={() => goToDoctors(selectedCat.spec)}>{sub} ›</button>
+                <button type="button" key={sub} onClick={() => goToDoctors(selectedCat.spec)}>{sub} ›</button>
               ))}
             </div>
           </div>
@@ -216,10 +221,10 @@ function FindDoctors() {
       <h2 id="all-spec">All specialties</h2>
       <div className="all-spec-grid">
         {allSpecialties.map((s) => (
-          <div key={s.name} className="all-spec-card" onClick={() => goToDoctors(s.name)}>
+          <button type="button" key={s.name} className="all-spec-card" onClick={() => goToDoctors(s.name)}>
             <img src={s.img} alt={s.name} className="all-spec-photo" />
             <p>{s.name}</p>
-          </div>
+          </button>
         ))}
       </div>
     </div>

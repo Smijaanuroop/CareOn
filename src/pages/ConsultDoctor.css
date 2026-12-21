@@ -1,5 +1,25 @@
 /* ConsultDoctor.css - ONLY new styles. Rest reused from FindDoctors.css + PromoCarousel.css */
 .consult-doctor { padding-bottom: 110px; }
 .vc-search { margin-top: 16px; }
-.vc-search-hint { font-family: 'Lato'; font-size: 12px; color: #858999; margin: 6px 0 0; }
-.consult-doctor .view-all { margin-top: 16px; }
+.vc-search-hint { font-family: 'Lato'; font-size: 12px; color: #595959; margin: 6px 0 0; }
+.consult-doctor .view-all {
+  margin-top: 16px;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Hover - colour only, no jump */
+.consult-doctor .view-all:hover {
+  color: #25328B;
+  text-decoration: underline;
+}

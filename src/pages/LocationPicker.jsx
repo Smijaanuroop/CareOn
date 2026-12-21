@@ -22,23 +22,23 @@ export default function LocationPicker() {
   return (
     <div className="loc-page">
       <div className="loc-top">
-        <span className="loc-close" onClick={() => navigate(locState.state?.returnTo || "/", { replace: true })}>X</span>
+        <button type="button" className="close-btn" onClick={() => navigate(locState.state?.returnTo || "/", { replace: true })}>X</button>
         <b>Enter your city or locality</b>
       </div>
       <input className="loc-search" placeholder="Search your location here" value={q} onChange={e=>setQ(e.target.value)} />
-      <p className="loc-blue" onClick={()=>pick("Bangaluru")}>📍 Use current location</p>
-      <p className="loc-blue" onClick={()=>pick("Bangaluru")}>Search in entire Bangaluru</p>
-      <div className="loc-sec">Recent Search <span className="loc-clear" onClick={() => setRecent([])}>CLEAR</span></div>
+      <button type="button" className="loc-blue" onClick={()=>pick("Bangaluru")}>📍 Use current location</button>
+      <button type="button" className="loc-blue" onClick={()=>pick("Bangaluru")}>Search in entire Bangaluru</button>
+      <div className="loc-sec">Recent Search <button type="button" className="loc-clear" onClick={() => setRecent([])}>CLEAR</button></div>
       {recent.map(r => (
-        <div key={r} className="loc-item" onClick={()=>pick(r)}>
+        <button type="button" key={r} className="loc-item" onClick={()=>pick(r)}>
           <b>{r}</b><small>Bangaluru</small>
-        </div>
+        </button>
       ))}
       <div className="loc-sec">Top Localities in Bangaluru</div>
       {list.map(l => (
-        <div key={l} className="loc-item" onClick={()=>pick(l)}>
+        <button type="button" key={l} className="loc-item" onClick={()=>pick(l)}>
           <b>{l}</b><small>Bangaluru</small>
-        </div>
+        </button>
       ))}
     </div>
   );
