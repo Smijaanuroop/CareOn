@@ -4,7 +4,7 @@ html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #fafbfc;
+  background: #606161;
   font-family: 'Lato', system-ui, sans-serif;
 }
 
@@ -13,7 +13,6 @@ html, body, #root {
   position: relative;
   padding: 16px;
   padding-bottom: 100px;
-  font-family: 'Lato', system-ui, sans-serif;
   background: #fff;
   min-height: 100%;
   box-sizing: border-box;

@@ -207,14 +207,15 @@ border-radius: 50%;}
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  border: none;
+  border: 1px solid transparent;
   font: inherit;
   color: inherit;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .category-photo {
   width: 100%;
-  height: 110px;
+  height: 120px;
   object-fit: cover;
   border-radius: 8px;
   margin-bottom: 10px;
@@ -222,14 +223,12 @@ border-radius: 50%;}
 }
 
 .category-card b {
-  font-family: 'Lato';
   font-weight: 700;
   font-size: 16px;
   color: #060A0D;
 }
 
 .category-card p {
-  font-family: 'Lato';
   font-weight: 400;
   font-size: 13px;
   line-height: 18px;
@@ -354,12 +353,26 @@ border-radius: 50%;}
 .surgery-card:hover,
 .surgery-card:active,
 .all-spec-card:hover,
-.all-spec-card:active,
-.category-card:hover,
-.category-card:active {
+.all-spec-card:active {
   background: #F3EFFF;
   box-shadow: none;
   transform: none;
+}
+
+/* Categories - Separate - Darker Purple, Visible Hover */
+.category-card:hover,
+.category-card:active {
+  background: #EDE9FE;
+  border-color: #8B5CF6;
+  box-shadow: none;
+  transform: none;
+}
+
+.category-card:hover b,
+.category-card:active b,
+.category-card:hover p,
+.category-card:active p {
+  color: #25328B;
 }
 
 .specialty-card:hover .spec-photo,

@@ -4,6 +4,7 @@ import PromoCarousel from "../components/PromoCarousel";
 import IconGrid from "../components/IconGrid";
 import "./ConsultDoctor.css";
 import "./FindDoctors.css"; // Reuse FindDoctors styles - NO new CSS
+import BloodDonationPopup from "../components/BloodDonationPopup";
 
 // Same images as FindDoctors.jsx - NO new images
 import generalPhysicianImg from "../assets/general-physician.jpg";
@@ -98,6 +99,7 @@ export default function ConsultDoctor() {
 
   return (
     <div className="find-doctors consult-doctor">
+       <BloodDonationPopup /> {/* Popup*/}
       <div className="fd-topbar">
         <button type="button" className="fd-back" onClick={() => navigate("/")}>←</button>
         <span className="fd-top-title">Consult a doctor</span>

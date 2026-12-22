@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import SurgeryForm from "../components/SurgeryForm";
 import StickyCallBar from "../components/StickyCallBar";
@@ -8,6 +7,7 @@ const treatments = ["Piles", "Hernia", "Appendicitis", "Gallstones", "Kidney Sto
 
 export default function Surgeries() {
   const navigate = useNavigate();
+
   return (
     <div className="page page-nopad">
       <div className="top-actions" style={{ padding: "16px 16px 0" }}>
@@ -17,7 +17,7 @@ export default function Surgeries() {
       </div>
 
       <div style={{ padding: 16 }}>
-        <h1 className="page-title">India's Growing Surgery Network. Trusted. Guided. Safe</h1>
+        <h1 className="page-title">India&apos;s Growing Surgery Network. Trusted. Guided. Safe</h1>
         <p className="text-muted" style={{ margin: 0, fontSize: 13 }}>1 Crore+ Patients | 10,000+ Surgeons | 1,000+ Assured Hospitals | 25+ Cities</p>
       </div>
 
@@ -31,7 +31,7 @@ export default function Surgeries() {
           <EmptyState icon="🏥" title="No surgeries found" subtitle="Try Piles, Hernia or Gallstones." buttonText="View All Surgeries" onButtonClick={() => window.scrollTo(0, 0)} />
         ) : (
           <div className="treat-grid">
-            {treatments.map(t => (
+            {treatments.map((t) => (
               <button key={t} type="button" className="treat-card" onClick={() => navigate(`/surgeries/${t.toLowerCase()}`)}>
                 <span style={{ fontSize: 28 }}>🏥</span>
                 <p>{t}</p>

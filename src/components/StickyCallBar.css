@@ -1,4 +1,22 @@
 /* src/components/StickyCallBar.css - Only Surgeries page uses this */
+
+/* WhatsApp - Round Symbol, Not Rectangle - Stays INSIDE phone frame */
+.whatsapp-circle {
+  position: fixed;
+  right: calc(50% - 206px + 16px); /* 412px phone - stays inside, not browser edge */
+  bottom: 150px; /* Above StickyCallBar, so it doesn't overlap Call button */
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  text-decoration: none;
+}
+
 .sticky-call-bar {
   position: sticky;
   bottom: 0;
@@ -16,12 +34,14 @@
   gap: 12px;
   z-index: 50;
   box-sizing: border-box;
-  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
 }
+
 .sticky-call-text {
   flex: 1;
   min-width: 0;
 }
+
 .sticky-call-title {
   margin: 0;
   font-weight: 700;
@@ -31,16 +51,20 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .sticky-call-sub {
   margin: 0;
   font-size: 12px;
   color: #595959;
 }
+
 .sticky-call-actions {
   display: flex;
   gap: 8px;
   flex-shrink: 0;
+  align-items: center;
 }
+
 .sticky-call-btn {
   min-height: 44px;
   min-width: 44px;
@@ -57,13 +81,23 @@
   color: #fff;
   text-decoration: none;
 }
+
+/* ✅ UPDATED - WhatsApp in StickyCallBar also circle now, not rectangle */
 .sticky-call-whatsapp {
-  background: #22C55E;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #25D366;
+  font-size: 22px;
 }
+
 .sticky-call-call {
   background: #202D81;
   padding: 0 18px;
 }
+
 .sticky-call-btn:hover {
   opacity: 0.9;
 }
