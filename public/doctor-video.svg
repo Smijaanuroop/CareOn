@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background - mint like your card -->
+  <rect width="200" height="200" rx="28" fill="#E6F7EE"/>
+  
+  <!-- Video Screen -->
+  <rect x="22" y="28" width="156" height="108" rx="14" fill="#FFFFFF" stroke="#0B7A4B" stroke-width="5"/>
+  
+  <!-- Doctor - Head -->
+  <circle cx="100" cy="70" r="24" fill="#F1C27D"/>
+  
+  <!-- Hair - Female Doctor -->
+  <path d="M76 70 C76 48 84 38 100 38 C116 38 124 48 124 70 C124 62 118 52 110 50 C104 48 96 48 90 50 C82 52 76 62 76 70 Z" fill="#2D1A12"/>
+  <path d="M76 66 C76 54 86 44 100 44 C114 44 124 54 124 66 L124 60 C124 44 114 34 100 34 C86 34 76 44 76 60 Z" fill="#2D1A12"/>
+  
+  <!-- Eyes -->
+  <circle cx="91" cy="70" r="2.8" fill="#1A1A1A"/>
+  <circle cx="109" cy="70" r="2.8" fill="#1A1A1A"/>
+  <circle cx="92" cy="69" r="0.9" fill="#FFFFFF"/>
+  <circle cx="110" cy="69" r="0.9" fill="#FFFFFF"/>
+  
+  <!-- Eyebrows -->
+  <path d="M86 63 Q91 60 96 63" stroke="#2D1A12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M104 63 Q109 60 114 63" stroke="#2D1A12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  
+  <!-- Nose + Smile -->
+  <path d="M100 72 Q101 76 99 78" stroke="#D9A066" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <path d="M92 80 Q100 87 108 80" stroke="#8A3B2E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  
+  <!-- Earrings -->
+  <circle cx="76" cy="74" r="2" fill="#FFD700"/>
+  <circle cx="124" cy="74" r="2" fill="#FFD700"/>
+  
+  <!-- Neck + White Coat in Video -->
+  <rect x="92" y="92" width="16" height="12" fill="#F1C27D"/>
+  <path d="M72 136 L72 118 C72 108 84 100 100 100 C116 100 128 108 128 118 L128 136 Z" fill="#FFFFFF" stroke="#D9E2E8" stroke-width="1.5"/>
+  <path d="M100 100 L92 118 L100 136 L108 118 Z" fill="#E6F0F5"/>
+  
+  <!-- Stethoscope in Video -->
+  <path d="M86 112 C86 124 114 124 114 112" stroke="#1A1A1A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <circle cx="100" cy="126" r="4" fill="#1A1A1A"/>
+  <circle cx="100" cy="126" r="1.6" fill="#FFFFFF"/>
+  
+  <!-- Laptop Base / Stand -->
+  <rect x="58" y="152" width="84" height="10" rx="5" fill="#1E3A8A"/>
+  <rect x="88" y="136" width="24" height="16" rx="2" fill="#1E3A8A"/>
+</svg>

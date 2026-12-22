@@ -98,30 +98,11 @@
 .stats-num-small { font-size: 38px; }
 .stats-label { font-family: "Familjen Grotesk", Lato, sans-serif; font-size: 16px; font-weight: 600; color: #000000; line-height: 120%; letter-spacing: 2.8px; margin: 6px 0 0; text-transform: uppercase; }
 .stats-logo { width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; font-family: Lato, sans-serif; font-size: 44px; font-weight: 800; color: #25328B; line-height: 1; margin: 40px auto 56px; }
-
-/* FIX - Remove rectangle INSIDE search, keep outer pill ring ONLY */
-.home-search-input:focus,
-.home-search-input:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-.search-row:focus-within {
-  border-color: #1D63ED !important;
-  box-shadow: 0 0 0 2px rgba(29, 99, 237, 0.15) !important;
-}
-
-/* NOTE: Promo styles live in PromoCarousel.css now - DO NOT add them here again */
-
-/* Hover - colour only, no jump, no size change */
 .top:hover {
   background: #F1F5F9;
   border-radius: 12px;
 }
-.search-btn:hover {
-  background: #F1F5F9;
-  border-radius: 50%;
-}
+
 .consult-card:hover {
   filter: brightness(0.95);
 }

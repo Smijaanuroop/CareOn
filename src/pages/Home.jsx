@@ -3,10 +3,12 @@ import { useState, useRef } from "react";
 import { useNavigate } from 'react-router-dom';
 import PromoCarousel from "../components/PromoCarousel";
 import './Home.css';
+import HomeSearchBar from "../components/HomeSearchBar";
+import "../components/HomeSearchBar.css";
 
 const homeSlides = [
   { className: "promo-teal", title: "Ask Care AI", sub: "Get trustworthy, instant & free answers to your health queries", button: "Ask Now", emoji: "✦" },
-  { className: "promo-dark", pill: "✦ CareOn", title: "Explore CareOn's services & features", button: "Learn More", img: "/doctor2.jpg" },
+  { className: "promo-dark", pill: "✦ CareOn", title: "Explore CareOn's services & features", button: "Learn More", img: "/doctor-inperson.jpeg" },
   { className: "promo-blue", title: "Affordable Procedures by Expert Doctors", button: "Get Cost Estimate", small: "All insurances accepted & No Cost EMI available" },
   { className: "promo-light", title: "All things Men", sub: "Expert sexual health. Safe. Private.", button: "Learn More" },
 ];
@@ -39,8 +41,10 @@ export default function Home() {
   };
 
   const doSearch = () => {
-    if (searchText.trim()) navigate(`/search?q=${encodeURIComponent(searchText)}`);
-  };
+  const q = searchText.trim();
+      if (!q) return;
+      navigate(`/find?q=${encodeURIComponent(q)}`);
+      };
 
   const onTabKeyDown = (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -61,37 +65,33 @@ export default function Home() {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#101120" strokeWidth="2.5" strokeLinecap="round"/></svg>
         </button>
 
-        <form className="search-row" onSubmit={(e) => { e.preventDefault(); doSearch(); }}>
-          <span className="search-icon">🔍</span>
-          <input
-            id="home-search"
-            className="home-search-input"
-            type="search"
-            placeholder='Describe symptoms, Ex."fever and sore throat"...'
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-            autoComplete="off"
-          />
-          <button type="submit" className="search-btn"><span>✨</span></button>
-        </form>
+        <HomeSearchBar value={searchText} onChange={setSearchText} onSubmit={doSearch} />
 
         <main id="main-content" className="home-white-box" tabIndex={-1}>
           <div className="consult-row">
             <button type="button" className="consult-card in-person" onClick={() => navigate("/in-person")}>
               <p>In-Person<br/>Consultation</p>
-              <img src="https://i.pravatar.cc/100?img=13" alt="Doctor for in-person consultation" className="consult-img"/>
+             <img src="/doctor-inperson.jpeg" alt="Doctor for video consultation" className="consult-img"/>
             </button>
             <button type="button" className="consult-card video" onClick={() => navigate("/consult-doctor")}>
               <p>Video<br/>Consultation</p>
-              <img src="https://i.pravatar.cc/100?img=32" alt="Doctor for video consultation" className="consult-img"/>
+              <img src="/doctor-video.jpg" alt="Doctor for video consultation" className="consult-img"/>
             </button>
           </div>
+        
           <div className="quick-actions">
-            <button type="button" className="quick-item" onClick={() => navigate("/lab-tests")}><div className="quick-content"><div className="quick-icon">🧪</div><p>Book<br/>Lab Tests</p></div></button>
-            <button type="button" className="quick-item" onClick={() => navigate("/surgeries")}><div className="quick-content">
-              <div className="quick-icon">🩺</div><p>Plan<br/>Surgeries</p></div></button>
-            <button type="button" className="quick-item" onClick={() => navigate("/medicines")}><div className="quick-content"><div className="quick-icon">💊</div><p>Order<br/>Medicines</p></div></button>
-            <button type="button" className="quick-item" onClick={() => navigate("/subscriptions")}><div className="quick-content"><div className="quick-icon">💙</div><p>Buy<br/>Subscriptions</p></div></button>
+            <button type="button" className="quick-item" onClick={() => navigate("/lab-tests")}>
+              <div className="quick-content"><div className="quick-icon">🧪</div><p>Book<br/>Lab Tests</p></div>
+            </button>
+            <button type="button" className="quick-item" onClick={() => navigate("/surgeries")}>
+              <div className="quick-content"><div className="quick-icon">🩺</div><p>Plan<br/>Surgeries</p></div>
+            </button>
+            <button type="button" className="quick-item" onClick={() => navigate("/medicines")}>
+              <div className="quick-content"><div className="quick-icon">💊</div><p>Order<br/>Medicines</p></div>
+            </button>
+            <button type="button" className="quick-item" onClick={() => navigate("/subscriptions")}>
+              <div className="quick-content"><div className="quick-icon">💙</div><p>Buy<br/>Subscriptions</p></div>
+            </button>
           </div>
         </main>
 

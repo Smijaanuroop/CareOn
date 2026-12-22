@@ -36,7 +36,6 @@ export default function Account() {
       <a href="#main-content" className="skip-link">Skip to content</a>
 
       <div className="top-actions">
-        <button type="button" className="home-btn" onClick={() => navigate("/")}>← Home</button>
         <button type="button" className="close-btn" onClick={() => navigate("/")}>✕</button>
       </div>
 
@@ -49,7 +48,7 @@ export default function Account() {
             <p className="account-name">{user.name}</p>
             <p className="account-phone">+91 {user.phone}</p>
           </div>
-          <button type="button" onClick={() => go("/edit-profile")} className="account-edit-btn">EDIT</button>
+          <button type="button" onClick={() => go("/edit-person")} className="account-edit-btn">EDIT</button>
         </div>
 
         <div className="account-shield">

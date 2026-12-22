@@ -1,5 +1,5 @@
 .doc-page { background: #F2F3F8; min-height: 100vh; padding-bottom: 20px; font-family: 'Lato', sans-serif; }
-.doc-top { background: #FFFFFF; padding: 16px; display: flex; gap: 12px; align-items: center; font-size: 16px; position: sticky; top: 0; z-index: 10; color: #040716; font-family: 'Familjen Grotesk', 'Lato', sans-serif; }
+.doc-top { background: #FFFFFF; padding: 16px; display: flex; gap: 12px; align-items: center; font-size: 16px; position: sticky; top: 0; z-index: 10; color: #040716; font-family: 'Familjen Grotesk', 'Lato', sans-serif; justify-content: space-between; }
 .doc-back {
   width: 44px;
   height: 44px;

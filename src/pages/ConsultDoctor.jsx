@@ -35,7 +35,7 @@ import viralFluImg from "../assets/viral-flu.jpg";
 const videoSlides = [
   { className: "vc-blue", title: "Take a step towards better health.", sub: "SAVE 10%* on Instant Consults!", code: "HEALTH10", button: "Consult Now" },
   { className: "vc-teal", title: "Free follow-up for 7 days", sub: "With every consultation. No extra charge.", button: "Know More" },
-  { className: "vc-dark", pill: "✦ CareOn", title: "How video consultation works?", sub: "Select a speciality • Complete payment • Start your consultation", button: "Learn More" },
+  { className: "vc-dark", pill: "✦ CareOn", title: "How video consultation works?", sub: "Select a speciality • Complete payment • Start your consultation", button: "Learn More", img: "/doctor-video.jpg" },
 ];
 
 // COPY EXACT from FindDoctors.jsx - Most searched specialties - 8
@@ -105,12 +105,6 @@ export default function ConsultDoctor() {
       </div>
 
       <PromoCarousel slides={videoSlides} />
-
-      {/* <div className="fd-search vc-search">
-        <span>🔍</span>
-        <input placeholder="Search Health Problem / Symptoms" readOnly />
-      </div>
-      <p className="vc-search-hint">Search symptoms Eg: Cold, cough, fever</p> */}
 
       {/* 1. MOST SEARCHED - Same as FindDoctors */}
       <IconGrid title="Most searched specialities" items={specialties} onSelect={goToVideoSummary} />

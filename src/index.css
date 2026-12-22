@@ -4,7 +4,7 @@ html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #E4E7F6;
+  background: #fafbfc;
   font-family: 'Lato', system-ui, sans-serif;
 }
 
@@ -441,6 +441,7 @@ textarea:focus-visible,
   color: #202D81;
   white-space: nowrap;
 }
+
 .search-bar {
   display: flex;
   align-items: center;

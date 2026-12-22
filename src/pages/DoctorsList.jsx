@@ -1,4 +1,4 @@
-import { getPhysicalDoctors, getVideoDoctors, getClinicAd } from "../data/doctors";
+import { getPhysicalDoctors, getVideoDoctors, getClinicAd, normalizeSpec } from "../data/doctors";
 import "./DoctorsList.css";
 import { useNavigate, useSearchParams, useOutletContext } from "react-router-dom";
 import { useState } from "react";
@@ -6,24 +6,34 @@ import { useState } from "react";
 export default function DoctorsList() {
   const navigate = useNavigate();
   const { location } = useOutletContext();
-  const [searchParams] = useSearchParams();
-  const typeFromPrev = searchParams.get("type") || "clinic";
-  const [mode, setMode] = useState(typeFromPrev === "video" ? "video" : "physical");
-  const spec = searchParams.get("spec") || "General Physician";
-  const from = searchParams.get("from") || "consult";
-  const physicalDoctors = getPhysicalDoctors(spec);
-  const videoDoctors = getVideoDoctors(spec);
-  const ad = getClinicAd(spec);
+const [searchParams] = useSearchParams();
+const typeFromPrev = searchParams.get("type") || "clinic";
+const q = (searchParams.get("q") || "").toLowerCase().trim();
+const [mode, setMode] = useState(typeFromPrev === "video" ? "video" : "physical");
+const spec = q ? "" : (searchParams.get("spec") || "General Physician");
+const from = searchParams.get("from") || "consult";
 
+const matchesQ = (d) => {
+  if (!q) return true;
+  if (d.name.toLowerCase().includes(q)) return true;
+  if (d.spec.toLowerCase().includes(q)) return true;
+  if (d.clinics?.some((c) => c.area?.toLowerCase().includes(q) || c.clinic?.toLowerCase().includes(q))) return true;
+  return false;
+};
+const physicalDoctors = q ? getPhysicalDoctors("").filter(matchesQ) : getPhysicalDoctors(spec).filter(matchesQ);
+const videoDoctors = q ? getVideoDoctors("").filter(matchesQ) : getVideoDoctors(spec).filter(matchesQ);
+const ad = getClinicAd(spec || "General Physician");
   return (
     <div className="doc-page">
       <div className="doc-top">
-        <button type="button" className="doc-back" onClick={() => {
-          if (from === "in-person") navigate("/in-person");
-          else navigate(`/consult?spec=${encodeURIComponent(spec)}`);
-        }}>←</button>
-        <b>Doctors for {spec} in {location || "Bangalore"}</b>
-      </div>
+  <button type="button" className="doc-back home-btn" onClick={() => {
+    if (q) navigate("/");
+    else if (from === "in-person") navigate("/in-person");
+    else navigate(`/consult?spec=${encodeURIComponent(spec)}`);
+  }}>←</button>
+  <b>{q ? `Doctors for "${q}"` : `Doctors for ${spec} in ${location || "Bangalore"}`}</b>
+  <button type="button" className="home-btn" onClick={() => navigate("/")}>Home</button>
+</div>
 
       <div className="doc-tabs">
         <button type="button" className={mode === "physical" ? "tab active" : "tab"} onClick={() => setMode("physical")}>🏠 Physical Appointment</button>

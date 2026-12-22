@@ -138,10 +138,12 @@ export const doctors = [
 
 export const getPhysicalDoctors = (rawSpec) => {
   const spec = normalizeSpec(rawSpec);
+  if (!spec) return doctors.filter(d => d.physical === true);
   return doctors.filter(d => d.spec === spec && d.physical === true);
 };
 export const getVideoDoctors = (rawSpec) => {
   const spec = normalizeSpec(rawSpec);
+  if (!spec) return doctors.filter(d => d.video === true);
   return doctors.filter(d => d.spec === spec && d.video === true);
 };
 export const getOnlineDoctors = (rawSpec) => {

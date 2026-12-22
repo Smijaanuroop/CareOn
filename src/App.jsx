@@ -18,13 +18,15 @@ import Surgeries from "./pages/Surgeries";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Account from "./pages/Account";
+import EditPerson from "./pages/EditPerson";
 import "./App.css";
 
 // LAYOUT - Phone + BottomNav + Outlet - 412 x 917 Android
 function Layout() {
   const [location, setLocation] = useState(localStorage.getItem("location") || "Whitefield");
   const { pathname } = useLocation();
-  const showNav = ["/", "/in-person", "/video-consult", "/account", "/find-doctors"].includes(pathname);
+  const showNav = ["/", "/account"].includes(pathname);
+  // const showNav = ["/", "/in-person", "/video-consult", "/account", "/find-doctors"].includes(pathname);
 
   return (
     <div className="phone-shell" style={{ position: "relative" }}>
@@ -69,6 +71,7 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
           <Route path="/account" element={<Account />} />
+          <Route path="/edit-person" element={<EditPerson />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
